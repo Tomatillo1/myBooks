@@ -1,0 +1,76 @@
+// ==============================
+// Prisma Client Generator
+// ==============================
+generator client {
+  provider = "prisma-client"
+  output   = "../generated"
+}
+
+// ==============================
+// Database Connection
+// ==============================
+datasource db {
+  provider = "postgresql"
+}
+
+// ==============================
+// USER
+// ==============================
+model User {
+  id              String    @id @default(cuid())
+  email           String    @unique
+  /// Unicité insensible à la casse garantie aussi par l'index SQL "User_username_lower_key"
+  username        String    @unique
+  passwordHash    String
+  avatar          Bytes?
+  avatarMime      String?
+  avatarUpdatedAt DateTime?
+  termsAcceptedAt DateTime?
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+
+  sessions        Session[]
+  resetTokens     PasswordResetToken[]
+}
+
+// ==============================
+// SESSION (id = sha256 du jeton du cookie)
+// ==============================
+model Session {
+  id        String   @id
+  userId    String
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+}
+
+// ==============================
+// RÉINITIALISATION DU MOT DE PASSE (jeton à usage unique, haché)
+// ==============================
+model PasswordResetToken {
+  id        String    @id @default(cuid())
+  userId    String
+  tokenHash String    @unique
+  expiresAt DateTime
+  usedAt    DateTime?
+  createdAt DateTime  @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, createdAt])
+}
+
+// ==============================
+// LIMITATION DES TENTATIVES (partagée entre toutes les instances Vercel)
+// Fenêtre fixe : `count` tentatives jusqu'à `resetAt`, puis remise à zéro.
+// ==============================
+model RateLimit {
+  key     String   @id
+  count   Int
+  resetAt DateTime
+
+  @@index([resetAt])
+}
