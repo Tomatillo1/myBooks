@@ -1,6 +1,15 @@
 import { z } from 'zod';
 import { PASSWORD_MAX, isPasswordValid } from '$lib/rules/password';
-import { BOOK_ID_RE, SORTS, STATUSES, VIEWS, type ListFilters, type ViewSlug } from '$lib/books';
+import {
+	BOOK_ID_RE,
+	FOLDER_COLORS,
+	FOLDER_ICONS,
+	SORTS,
+	STATUSES,
+	VIEWS,
+	type ListFilters,
+	type ViewSlug
+} from '$lib/books';
 
 export const USERNAME_RE = /^[A-Za-z0-9_]{3,20}$/;
 
@@ -88,12 +97,30 @@ export function fieldErrors(error: z.ZodError): Record<string, string> {
 // ---------------------------------------------------------------------
 export const bookIdSchema = z.string().regex(BOOK_ID_RE);
 
-export const entrySchema = z.object({
-	bookId: bookIdSchema,
+export const folderIdSchema = z.string().regex(/^[a-z0-9]{20,32}$/);
+
+const entryFields = {
 	status: z.enum(STATUSES).nullable(),
 	owned: z.boolean(),
-	wishlist: z.boolean()
+	wishlist: z.boolean(),
+	folders: z.array(folderIdSchema).max(100).default([])
+};
+export const entrySchema = z.object({ bookId: bookIdSchema, ...entryFields });
+
+/** Création / modification d'un dossier. */
+export const folderSchema = z.object({
+	name: z.string().trim().min(1, 'Donne un nom au dossier').max(40, '40 caractères maximum'),
+	icon: z.enum(FOLDER_ICONS),
+	color: z.enum(FOLDER_COLORS),
+	visibility: z.enum(['FRIENDS', 'PRIVATE'])
 });
+
+/** « Ajouter la saga » : tomes choisis + réglages communs. */
+export const sagaAddSchema = z.object({
+	positions: z.array(z.number().int().min(1).max(500)).min(1).max(100),
+	...entryFields
+});
+export const sagaIdSchema = z.string().regex(/^Q\d{1,12}$/);
 
 const exploreSchema = z.object({
 	q: z.string().trim().max(120).catch(''),
@@ -119,7 +146,8 @@ const listSchema = z.object({
 	sort: z.enum(SORTS).catch('added'),
 	order: z.enum(['asc', 'desc']).catch('desc'),
 	genre: z.string().trim().min(1).max(80).nullable().catch(null),
-	lang: z.string().trim().min(2).max(8).nullable().catch(null)
+	lang: z.string().trim().min(2).max(8).nullable().catch(null),
+	folder: folderIdSchema.nullable().catch(null)
 });
 
 /** Filtres d'une liste de ma bibliothèque (« /?vue=lu&sort=title… »). */
@@ -130,6 +158,7 @@ export function parseList(params: URLSearchParams): ListFilters {
 		sort: params.get('sort') ?? undefined,
 		order: params.get('order') ?? undefined,
 		genre: params.get('genre'),
-		lang: params.get('lang')
+		lang: params.get('lang'),
+		folder: params.get('dossier')
 	});
 }

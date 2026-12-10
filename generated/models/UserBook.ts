@@ -15,7 +15,7 @@ import type * as Prisma from "../internal/prismaNamespace.ts"
 /**
  * Model UserBook
  * Un livre dans la bibliothèque d'un utilisateur. Supprimé dès qu'il n'a plus ni statut,
- * ni « Possédé », ni « Wishlist » (les dossiers arriveront à l'étape 2).
+ * ni « Possédé », ni « Wishlist », ni dossier.
  */
 export type UserBookModel = runtime.Types.Result.DefaultSelection<Prisma.$UserBookPayload>
 
@@ -217,6 +217,7 @@ export type UserBookWhereInput = {
   updatedAt?: Prisma.DateTimeFilter<"UserBook"> | Date | string
   user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
   book?: Prisma.XOR<Prisma.BookScalarRelationFilter, Prisma.BookWhereInput>
+  folders?: Prisma.FolderBookListRelationFilter
 }
 
 export type UserBookOrderByWithRelationInput = {
@@ -231,6 +232,7 @@ export type UserBookOrderByWithRelationInput = {
   updatedAt?: Prisma.SortOrder
   user?: Prisma.UserOrderByWithRelationInput
   book?: Prisma.BookOrderByWithRelationInput
+  folders?: Prisma.FolderBookOrderByRelationAggregateInput
 }
 
 export type UserBookWhereUniqueInput = Prisma.AtLeast<{
@@ -249,6 +251,7 @@ export type UserBookWhereUniqueInput = Prisma.AtLeast<{
   updatedAt?: Prisma.DateTimeFilter<"UserBook"> | Date | string
   user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
   book?: Prisma.XOR<Prisma.BookScalarRelationFilter, Prisma.BookWhereInput>
+  folders?: Prisma.FolderBookListRelationFilter
 }, "id" | "userId_bookId">
 
 export type UserBookOrderByWithAggregationInput = {
@@ -291,6 +294,7 @@ export type UserBookCreateInput = {
   updatedAt?: Date | string
   user: Prisma.UserCreateNestedOneWithoutBooksInput
   book: Prisma.BookCreateNestedOneWithoutEntriesInput
+  folders?: Prisma.FolderBookCreateNestedManyWithoutUserBookInput
 }
 
 export type UserBookUncheckedCreateInput = {
@@ -303,6 +307,7 @@ export type UserBookUncheckedCreateInput = {
   statusChangedAt?: Date | string | null
   addedAt?: Date | string
   updatedAt?: Date | string
+  folders?: Prisma.FolderBookUncheckedCreateNestedManyWithoutUserBookInput
 }
 
 export type UserBookUpdateInput = {
@@ -315,6 +320,7 @@ export type UserBookUpdateInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   user?: Prisma.UserUpdateOneRequiredWithoutBooksNestedInput
   book?: Prisma.BookUpdateOneRequiredWithoutEntriesNestedInput
+  folders?: Prisma.FolderBookUpdateManyWithoutUserBookNestedInput
 }
 
 export type UserBookUncheckedUpdateInput = {
@@ -327,6 +333,7 @@ export type UserBookUncheckedUpdateInput = {
   statusChangedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   addedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  folders?: Prisma.FolderBookUncheckedUpdateManyWithoutUserBookNestedInput
 }
 
 export type UserBookCreateManyInput = {
@@ -412,6 +419,11 @@ export type UserBookMinOrderByAggregateInput = {
   statusChangedAt?: Prisma.SortOrder
   addedAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+}
+
+export type UserBookScalarRelationFilter = {
+  is?: Prisma.UserBookWhereInput
+  isNot?: Prisma.UserBookWhereInput
 }
 
 export type UserBookCreateNestedManyWithoutUserInput = {
@@ -506,6 +518,20 @@ export type BoolFieldUpdateOperationsInput = {
   set?: boolean
 }
 
+export type UserBookCreateNestedOneWithoutFoldersInput = {
+  create?: Prisma.XOR<Prisma.UserBookCreateWithoutFoldersInput, Prisma.UserBookUncheckedCreateWithoutFoldersInput>
+  connectOrCreate?: Prisma.UserBookCreateOrConnectWithoutFoldersInput
+  connect?: Prisma.UserBookWhereUniqueInput
+}
+
+export type UserBookUpdateOneRequiredWithoutFoldersNestedInput = {
+  create?: Prisma.XOR<Prisma.UserBookCreateWithoutFoldersInput, Prisma.UserBookUncheckedCreateWithoutFoldersInput>
+  connectOrCreate?: Prisma.UserBookCreateOrConnectWithoutFoldersInput
+  upsert?: Prisma.UserBookUpsertWithoutFoldersInput
+  connect?: Prisma.UserBookWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserBookUpdateToOneWithWhereWithoutFoldersInput, Prisma.UserBookUpdateWithoutFoldersInput>, Prisma.UserBookUncheckedUpdateWithoutFoldersInput>
+}
+
 export type UserBookCreateWithoutUserInput = {
   id?: string
   status?: $Enums.ReadingStatus | null
@@ -515,6 +541,7 @@ export type UserBookCreateWithoutUserInput = {
   addedAt?: Date | string
   updatedAt?: Date | string
   book: Prisma.BookCreateNestedOneWithoutEntriesInput
+  folders?: Prisma.FolderBookCreateNestedManyWithoutUserBookInput
 }
 
 export type UserBookUncheckedCreateWithoutUserInput = {
@@ -526,6 +553,7 @@ export type UserBookUncheckedCreateWithoutUserInput = {
   statusChangedAt?: Date | string | null
   addedAt?: Date | string
   updatedAt?: Date | string
+  folders?: Prisma.FolderBookUncheckedCreateNestedManyWithoutUserBookInput
 }
 
 export type UserBookCreateOrConnectWithoutUserInput = {
@@ -578,6 +606,7 @@ export type UserBookCreateWithoutBookInput = {
   addedAt?: Date | string
   updatedAt?: Date | string
   user: Prisma.UserCreateNestedOneWithoutBooksInput
+  folders?: Prisma.FolderBookCreateNestedManyWithoutUserBookInput
 }
 
 export type UserBookUncheckedCreateWithoutBookInput = {
@@ -589,6 +618,7 @@ export type UserBookUncheckedCreateWithoutBookInput = {
   statusChangedAt?: Date | string | null
   addedAt?: Date | string
   updatedAt?: Date | string
+  folders?: Prisma.FolderBookUncheckedCreateNestedManyWithoutUserBookInput
 }
 
 export type UserBookCreateOrConnectWithoutBookInput = {
@@ -617,6 +647,70 @@ export type UserBookUpdateManyWithWhereWithoutBookInput = {
   data: Prisma.XOR<Prisma.UserBookUpdateManyMutationInput, Prisma.UserBookUncheckedUpdateManyWithoutBookInput>
 }
 
+export type UserBookCreateWithoutFoldersInput = {
+  id?: string
+  status?: $Enums.ReadingStatus | null
+  owned?: boolean
+  wishlist?: boolean
+  statusChangedAt?: Date | string | null
+  addedAt?: Date | string
+  updatedAt?: Date | string
+  user: Prisma.UserCreateNestedOneWithoutBooksInput
+  book: Prisma.BookCreateNestedOneWithoutEntriesInput
+}
+
+export type UserBookUncheckedCreateWithoutFoldersInput = {
+  id?: string
+  userId: string
+  bookId: string
+  status?: $Enums.ReadingStatus | null
+  owned?: boolean
+  wishlist?: boolean
+  statusChangedAt?: Date | string | null
+  addedAt?: Date | string
+  updatedAt?: Date | string
+}
+
+export type UserBookCreateOrConnectWithoutFoldersInput = {
+  where: Prisma.UserBookWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserBookCreateWithoutFoldersInput, Prisma.UserBookUncheckedCreateWithoutFoldersInput>
+}
+
+export type UserBookUpsertWithoutFoldersInput = {
+  update: Prisma.XOR<Prisma.UserBookUpdateWithoutFoldersInput, Prisma.UserBookUncheckedUpdateWithoutFoldersInput>
+  create: Prisma.XOR<Prisma.UserBookCreateWithoutFoldersInput, Prisma.UserBookUncheckedCreateWithoutFoldersInput>
+  where?: Prisma.UserBookWhereInput
+}
+
+export type UserBookUpdateToOneWithWhereWithoutFoldersInput = {
+  where?: Prisma.UserBookWhereInput
+  data: Prisma.XOR<Prisma.UserBookUpdateWithoutFoldersInput, Prisma.UserBookUncheckedUpdateWithoutFoldersInput>
+}
+
+export type UserBookUpdateWithoutFoldersInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.NullableEnumReadingStatusFieldUpdateOperationsInput | $Enums.ReadingStatus | null
+  owned?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  wishlist?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  statusChangedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  addedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  user?: Prisma.UserUpdateOneRequiredWithoutBooksNestedInput
+  book?: Prisma.BookUpdateOneRequiredWithoutEntriesNestedInput
+}
+
+export type UserBookUncheckedUpdateWithoutFoldersInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  userId?: Prisma.StringFieldUpdateOperationsInput | string
+  bookId?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.NullableEnumReadingStatusFieldUpdateOperationsInput | $Enums.ReadingStatus | null
+  owned?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  wishlist?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  statusChangedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  addedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
 export type UserBookCreateManyUserInput = {
   id?: string
   bookId: string
@@ -637,6 +731,7 @@ export type UserBookUpdateWithoutUserInput = {
   addedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   book?: Prisma.BookUpdateOneRequiredWithoutEntriesNestedInput
+  folders?: Prisma.FolderBookUpdateManyWithoutUserBookNestedInput
 }
 
 export type UserBookUncheckedUpdateWithoutUserInput = {
@@ -648,6 +743,7 @@ export type UserBookUncheckedUpdateWithoutUserInput = {
   statusChangedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   addedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  folders?: Prisma.FolderBookUncheckedUpdateManyWithoutUserBookNestedInput
 }
 
 export type UserBookUncheckedUpdateManyWithoutUserInput = {
@@ -681,6 +777,7 @@ export type UserBookUpdateWithoutBookInput = {
   addedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   user?: Prisma.UserUpdateOneRequiredWithoutBooksNestedInput
+  folders?: Prisma.FolderBookUpdateManyWithoutUserBookNestedInput
 }
 
 export type UserBookUncheckedUpdateWithoutBookInput = {
@@ -692,6 +789,7 @@ export type UserBookUncheckedUpdateWithoutBookInput = {
   statusChangedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   addedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  folders?: Prisma.FolderBookUncheckedUpdateManyWithoutUserBookNestedInput
 }
 
 export type UserBookUncheckedUpdateManyWithoutBookInput = {
@@ -706,6 +804,35 @@ export type UserBookUncheckedUpdateManyWithoutBookInput = {
 }
 
 
+/**
+ * Count Type UserBookCountOutputType
+ */
+
+export type UserBookCountOutputType = {
+  folders: number
+}
+
+export type UserBookCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  folders?: boolean | UserBookCountOutputTypeCountFoldersArgs
+}
+
+/**
+ * UserBookCountOutputType without action
+ */
+export type UserBookCountOutputTypeDefaultArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the UserBookCountOutputType
+   */
+  select?: Prisma.UserBookCountOutputTypeSelect<ExtArgs> | null
+}
+
+/**
+ * UserBookCountOutputType without action
+ */
+export type UserBookCountOutputTypeCountFoldersArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.FolderBookWhereInput
+}
+
 
 export type UserBookSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -719,6 +846,8 @@ export type UserBookSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs
   updatedAt?: boolean
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   book?: boolean | Prisma.BookDefaultArgs<ExtArgs>
+  folders?: boolean | Prisma.UserBook$foldersArgs<ExtArgs>
+  _count?: boolean | Prisma.UserBookCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["userBook"]>
 
 export type UserBookSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -765,6 +894,8 @@ export type UserBookOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs =
 export type UserBookInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   book?: boolean | Prisma.BookDefaultArgs<ExtArgs>
+  folders?: boolean | Prisma.UserBook$foldersArgs<ExtArgs>
+  _count?: boolean | Prisma.UserBookCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type UserBookIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
@@ -780,6 +911,7 @@ export type $UserBookPayload<ExtArgs extends runtime.Types.Extensions.InternalAr
   objects: {
     user: Prisma.$UserPayload<ExtArgs>
     book: Prisma.$BookPayload<ExtArgs>
+    folders: Prisma.$FolderBookPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1187,6 +1319,7 @@ export interface Prisma__UserBookClient<T, Null = never, ExtArgs extends runtime
   readonly [Symbol.toStringTag]: "PrismaPromise"
   user<T extends Prisma.UserDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.UserDefaultArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   book<T extends Prisma.BookDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.BookDefaultArgs<ExtArgs>>): Prisma.Prisma__BookClient<runtime.Types.Result.GetResult<Prisma.$BookPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+  folders<T extends Prisma.UserBook$foldersArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.UserBook$foldersArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$FolderBookPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1618,6 +1751,30 @@ export type UserBookDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.Inte
    * Limit how many UserBooks to delete.
    */
   limit?: number
+}
+
+/**
+ * UserBook.folders
+ */
+export type UserBook$foldersArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the FolderBook
+   */
+  select?: Prisma.FolderBookSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the FolderBook
+   */
+  omit?: Prisma.FolderBookOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.FolderBookInclude<ExtArgs> | null
+  where?: Prisma.FolderBookWhereInput
+  orderBy?: Prisma.FolderBookOrderByWithRelationInput | Prisma.FolderBookOrderByWithRelationInput[]
+  cursor?: Prisma.FolderBookWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.FolderBookScalarFieldEnum | Prisma.FolderBookScalarFieldEnum[]
 }
 
 /**

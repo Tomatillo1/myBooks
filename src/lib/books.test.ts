@@ -3,10 +3,11 @@ import { BOOK_ID_RE, babelioLink, isKept, shopLinks } from './books';
 
 describe('règles des livres', () => {
 	it('un livre reste dans la bibliothèque avec un statut, Possédé ou Wishlist', () => {
-		expect(isKept({ status: null, owned: false, wishlist: false })).toBe(false);
-		expect(isKept({ status: 'LU', owned: false, wishlist: false })).toBe(true);
-		expect(isKept({ status: null, owned: true, wishlist: false })).toBe(true);
-		expect(isKept({ status: null, owned: false, wishlist: true })).toBe(true);
+		expect(isKept({ status: null, owned: false, wishlist: false, folders: [] })).toBe(false);
+		expect(isKept({ status: 'LU', owned: false, wishlist: false, folders: [] })).toBe(true);
+		expect(isKept({ status: null, owned: true, wishlist: false, folders: [] })).toBe(true);
+		expect(isKept({ status: null, owned: false, wishlist: true, folders: [] })).toBe(true);
+		expect(isKept({ status: null, owned: false, wishlist: false, folders: ['c1'] })).toBe(true);
 	});
 
 	it('identifiants de livres acceptés dans les adresses', () => {

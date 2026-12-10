@@ -1,3 +1,4 @@
+import { listFolders } from '$lib/server/services/folders';
 import type { LayoutServerLoad } from './$types';
 
 export const load: LayoutServerLoad = async ({ locals }) => {
@@ -8,6 +9,8 @@ export const load: LayoutServerLoad = async ({ locals }) => {
 			email: user.email,
 			createdAt: user.createdAt,
 			avatarVersion: user.avatarVersion
-		}
+		},
+		// Mes dossiers : pastilles de la feuille d'ajout, tuiles de la bibliothèque
+		folders: await listFolders(user.id)
 	};
 };

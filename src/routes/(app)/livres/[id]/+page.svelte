@@ -1,13 +1,24 @@
 <script lang="ts">
 	import { resolve } from '$app/paths';
 	import { navMemory } from '$lib/nav-memory.svelte';
-	import { STATUS_META, authorsLabel, shopLinks, type BookSummary, type Entry } from '$lib/books';
+	import {
+		EMPTY_ENTRY,
+		STATUS_META,
+		authorsLabel,
+		sagaSlug,
+		shopLinks,
+		type BookSagaInfo,
+		type BookSummary,
+		type Entry
+	} from '$lib/books';
 	import { saveWithUndo } from '$lib/library.svelte';
 	import AddSheet from '$lib/components/AddSheet.svelte';
 	import BookTile from '$lib/components/BookTile.svelte';
 	import Cover from '$lib/components/Cover.svelte';
 	import Icon from '$lib/components/Icon.svelte';
+	import FolderPills from '$lib/components/FolderPills.svelte';
 	import PlusButton from '$lib/components/PlusButton.svelte';
+	import SagaSheet from '$lib/components/SagaSheet.svelte';
 	import Sheet from '$lib/components/Sheet.svelte';
 	import type { PageProps } from './$types';
 
@@ -19,11 +30,34 @@
 	let menu = $state(false);
 	let confirmRemove = $state(false);
 	let expanded = $state(false);
+	let saga = $state<BookSagaInfo | null>(null);
+	let sagaOpen = $state<string | null>(null);
+	let foldersOpen = $state(false);
+	let folderDraft = $state<string[]>([]);
 
 	$effect(() => {
 		entry = data.entry;
 		expanded = false;
+		saga = null;
+		const p = data.saga;
+		p.then((s) => {
+			if (data.saga === p) saga = s;
+		});
 	});
+
+	/** Après « Ajouter la saga » : recompte des tomes manquants et de ma place pour ce livre. */
+	function refreshSaga() {
+		const p = data.saga;
+		p.then((s) => {
+			if (data.saga === p) saga = s;
+		});
+	}
+
+	function saveFolders() {
+		foldersOpen = false;
+		const cur = entry ?? EMPTY_ENTRY;
+		saveWithUndo(b, entry, { ...cur, folders: folderDraft }, (e) => (entry = e));
+	}
 
 	const b = $derived(data.book);
 	const LANGS: Record<string, string> = {
@@ -45,7 +79,7 @@
 	);
 
 	function toggle(key: 'owned' | 'wishlist') {
-		const cur = entry ?? { status: null, owned: false, wishlist: false };
+		const cur = entry ?? EMPTY_ENTRY;
 		saveWithUndo(b, entry, { ...cur, [key]: !cur[key] }, (e) => (entry = e));
 	}
 
@@ -87,6 +121,13 @@
 		<h1>{b.title}</h1>
 		{#if b.subtitle}<p class="subtitle">{b.subtitle}</p>{/if}
 		<p class="author">{authorsLabel(b.authors)}</p>
+		{#if saga}
+			<a class="saga-badge" href={resolve(`/sagas/${sagaSlug(saga.id)}`)}
+				><Icon name="stack" />{saga.name}{saga.position
+					? ` · tome ${saga.position} sur ${saga.total}`
+					: ` · ${saga.total} tomes`}</a
+			>
+		{/if}
 	</div>
 
 	<div class="fiche-actions">
@@ -118,10 +159,27 @@
 			onclick={() => toggle('wishlist')}
 			><Icon name="heart" fill={entry?.wishlist} />Wishlist</button
 		>
-		<button type="button" class="toggle-tile" disabled title="Étape 2"
-			><Icon name="folder" />Dossiers</button
+		<button
+			type="button"
+			class="toggle-tile"
+			class:on={!!entry?.folders.length}
+			onclick={() => {
+				folderDraft = [...(entry?.folders ?? [])];
+				foldersOpen = true;
+			}}
+			><Icon name="folder" fill={!!entry?.folders.length} />{entry?.folders.length
+				? `${entry.folders.length} dossier${entry.folders.length > 1 ? 's' : ''}`
+				: 'Dossiers'}</button
 		>
 	</div>
+	{#if saga && saga.missing > 0}
+		<button class="btn btn-secondary saga-btn" type="button" onclick={() => (sagaOpen = saga!.id)}
+			><Icon name="stack" />Ajouter la saga · {saga.missing} tome{saga.missing > 1 ? 's' : ''} manquant{saga.missing >
+			1
+				? 's'
+				: ''}</button
+		>
+	{/if}
 
 	{#if b.description}
 		<div class="section-head"><h2>Résumé</h2></div>
@@ -218,6 +276,11 @@
 
 <AddSheet
 	book={adding}
+	saga={adding?.id === b.id ? saga : null}
+	onsaga={() => {
+		adding = null;
+		sagaOpen = saga?.id ?? null;
+	}}
 	entry={adding && adding.id === b.id ? entry : addingEntry}
 	onclose={() => (adding = null)}
 	onsaved={(id, e) => {
@@ -264,13 +327,17 @@
 			type="button"
 			onclick={async () => {
 				confirmRemove = false;
-				await saveWithUndo(
-					b,
-					entry,
-					{ status: null, owned: false, wishlist: false },
-					(e) => (entry = e)
-				);
+				await saveWithUndo(b, entry, EMPTY_ENTRY, (e) => (entry = e));
 			}}>Retirer</button
 		>
 	</div>
+</Sheet>
+
+<SagaSheet sagaId={sagaOpen} onclose={() => (sagaOpen = null)} onadded={refreshSaga} />
+
+<Sheet open={foldersOpen} label="Dossiers" onclose={() => (foldersOpen = false)}>
+	<h3 class="sheet-title">Dossiers</h3>
+	<FolderPills bind:selected={folderDraft} />
+	<div style="height:16px"></div>
+	<button class="btn btn-primary" type="button" onclick={saveFolders}>Enregistrer</button>
 </Sheet>

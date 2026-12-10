@@ -2,7 +2,7 @@
  * Côté navigateur : enregistrement de la place d'un livre, avec toast et « Annuler ».
  */
 import { invalidateAll } from '$app/navigation';
-import { STATUS_META, type BookSummary, type Entry } from '$lib/books';
+import { EMPTY_ENTRY, STATUS_META, type BookSummary, type Entry } from '$lib/books';
 import { showToast } from '$lib/toast.svelte';
 
 export async function postEntry(bookId: string, e: Entry): Promise<Entry | null> {
@@ -46,10 +46,7 @@ export async function saveWithUndo(
 			action: {
 				label: 'Annuler',
 				run: async () => {
-					const restored = await postEntry(
-						book.id,
-						before ?? { status: null, owned: false, wishlist: false }
-					);
+					const restored = await postEntry(book.id, before ?? EMPTY_ENTRY);
 					apply(restored);
 					if (refresh) await invalidateAll();
 				}

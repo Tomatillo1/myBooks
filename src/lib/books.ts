@@ -44,7 +44,13 @@ export type ListFilters = {
 	order: 'asc' | 'desc';
 	genre: string | null;
 	lang: string | null;
+	/** Dossier (page d'un dossier ou filtre de la bibliothèque) */
+	folder: string | null;
 };
+
+/** Affichages des listes ; l'étagère range par auteur ou par saga. */
+export type Display = 'grid' | 'list' | 'shelf';
+export type ShelfBy = 'author' | 'saga';
 
 /** Fiche courte d'un livre (résultats de recherche, listes). */
 export type BookSummary = {
@@ -68,15 +74,121 @@ export type BookDetail = BookSummary & {
 	language: string | null;
 };
 
-/** Place d'un livre dans ma bibliothèque. */
-export type Entry = { status: Status | null; owned: boolean; wishlist: boolean };
+/** Place d'un livre dans ma bibliothèque (folders = ids de mes dossiers). */
+export type Entry = { status: Status | null; owned: boolean; wishlist: boolean; folders: string[] };
 
-export const EMPTY_ENTRY: Entry = { status: null, owned: false, wishlist: false };
+export const EMPTY_ENTRY: Entry = { status: null, owned: false, wishlist: false, folders: [] };
 
-/** Un livre reste dans la bibliothèque tant qu'il a au moins un statut, « Possédé » ou « Wishlist ». */
+/** Un livre reste dans la bibliothèque tant qu'il a un statut, « Possédé », « Wishlist » ou un dossier. */
 export function isKept(e: Entry): boolean {
-	return e.status !== null || e.owned || e.wishlist;
+	return e.status !== null || e.owned || e.wishlist || e.folders.length > 0;
 }
+
+// ---------------------------------------------------------------------
+// Dossiers
+// ---------------------------------------------------------------------
+export type Visibility = 'FRIENDS' | 'PRIVATE';
+export type FolderSummary = {
+	id: string;
+	name: string;
+	icon: string;
+	color: string;
+	visibility: Visibility;
+	count: number;
+};
+
+/** Icônes proposées pour un dossier (noms du sprite, préfixe « f-»). */
+export const FOLDER_ICONS = [
+	'book',
+	'books',
+	'heart',
+	'star',
+	'sparkle',
+	'moon-stars',
+	'sun',
+	'flower',
+	'tree',
+	'leaf',
+	'globe',
+	'airplane',
+	'mountains',
+	'coffee',
+	'ghost',
+	'skull',
+	'sword',
+	'magic-wand',
+	'rocket',
+	'planet',
+	'brain',
+	'lightbulb',
+	'palette',
+	'music',
+	'film',
+	'graduation',
+	'baby',
+	'cat',
+	'dog',
+	'crown',
+	'fire',
+	'gift',
+	'house',
+	'briefcase',
+	'game',
+	'detective',
+	'mask'
+] as const;
+export type FolderIcon = (typeof FOLDER_ICONS)[number];
+
+/** Couleurs des tuiles de dossier (sombres, accordées à la palette Nuit). */
+export const FOLDER_COLORS = [
+	'#3E5C8A',
+	'#2F6F73',
+	'#5F7F5A',
+	'#8A7A3A',
+	'#9A6A2E',
+	'#8A4B3A',
+	'#7A3E5C',
+	'#5A4B8A'
+] as const;
+
+// ---------------------------------------------------------------------
+// Sagas
+// ---------------------------------------------------------------------
+/** Saga d'un livre (badge de la fiche). */
+export type BookSagaInfo = {
+	id: string;
+	name: string;
+	position: number | null;
+	total: number;
+	/** Tomes pas encore dans ma bibliothèque */
+	missing: number;
+};
+
+/** Un tome d'une saga, vu par l'utilisateur connecté. */
+export type SagaTome = {
+	position: number;
+	title: string;
+	year: string | null;
+	/** Livre du catalogue pour ce tome (null = introuvable) */
+	book: BookSummary | null;
+	/** Ma place pour ce tome (null = pas chez moi) */
+	entry: Entry | null;
+};
+
+/** Progression d'une saga dans ma bibliothèque. */
+export type SagaProgress = {
+	id: string;
+	name: string;
+	author: string | null;
+	total: number;
+	read: number;
+	owned: number;
+	have: number;
+	covers: string[];
+};
+
+/** Lien vers une saga : /sagas/<id sans préfixe>. */
+export const sagaSlug = (id: string) => id.replace(/^wd_/, '');
 
 /** Identifiant de livre accepté dans les adresses : g_<id Google> ou ol_<id Open Library>. */
 export const BOOK_ID_RE = /^(g_[A-Za-z0-9_-]{4,40}|ol_OL\d{1,12}[WM])$/;

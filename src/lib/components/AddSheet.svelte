@@ -1,21 +1,20 @@
 <script lang="ts">
 	import {
-		STATUSES,
-		STATUS_META,
+		EMPTY_ENTRY,
 		authorsLabel,
+		isKept,
+		type BookSagaInfo,
 		type BookSummary,
 		type Entry,
 		type Status
 	} from '$lib/books';
 	import { saveWithUndo } from '$lib/library.svelte';
 	import Cover from './Cover.svelte';
+	import EntryFields from './EntryFields.svelte';
 	import Icon from './Icon.svelte';
 	import Sheet from './Sheet.svelte';
 
-	/**
-	 * Feuille d'ajout / modification rapide : statut (facultatif), Possédé, Wishlist.
-	 * Les dossiers arrivent à l'étape 2.
-	 */
+	/** Feuille d'ajout / modification rapide : statut (facultatif), Possédé, Wishlist, dossiers. */
 	type Props = {
 		book: BookSummary | null;
 		entry: Entry | null;
@@ -23,23 +22,30 @@
 		onsaved: (bookId: string, e: Entry | null) => void;
 		/** Recharger les données de la page après l'enregistrement (compteurs, listes). */
 		refresh?: boolean;
+		/** Saga du livre (fiche) : encart « N tomes pas encore chez toi · Ajouter » */
+		saga?: BookSagaInfo | null;
+		onsaga?: () => void;
 	};
-	let { book, entry, onclose, onsaved, refresh = true }: Props = $props();
+	let { book, entry, onclose, onsaved, refresh = true, saga = null, onsaga }: Props = $props();
 
 	let status = $state<Status | null>(null);
 	let owned = $state(false);
 	let wishlist = $state(false);
+	let folders = $state<string[]>([]);
 	let busy = $state(false);
 
 	// Brouillon réinitialisé à chaque ouverture
 	$effect(() => {
 		if (!book) return;
-		status = entry?.status ?? null;
-		owned = entry?.owned ?? false;
-		wishlist = entry?.wishlist ?? false;
+		const e = entry ?? EMPTY_ENTRY;
+		status = e.status;
+		owned = e.owned;
+		wishlist = e.wishlist;
+		folders = [...e.folders];
 	});
 
-	const empty = $derived(!status && !owned && !wishlist);
+	const draft = $derived<Entry>({ status, owned, wishlist, folders });
+	const empty = $derived(!isKept(draft));
 
 	async function save(next: Entry) {
 		if (!book) return;
@@ -61,64 +67,41 @@
 			</div>
 		</div>
 
-		<div class="label-row">
-			Statut <span>· facultatif, touche à nouveau pour l’enlever</span>
-		</div>
-		<div class="status-grid">
-			{#each STATUSES as s (s)}
-				{@const m = STATUS_META[s]}
-				<button
-					type="button"
-					class="status-tile"
-					class:on={status === s}
-					style:--st={m.color}
-					aria-pressed={status === s}
-					onclick={() => (status = status === s ? null : s)}
-				>
-					<Icon name={m.icon} />
-					<span>{m.label}</span>
-				</button>
-			{/each}
-		</div>
-		<div class="toggle-row">
-			<button
-				type="button"
-				class="toggle-tile"
-				class:on={owned}
-				aria-pressed={owned}
-				onclick={() => (owned = !owned)}><Icon name="books" fill={owned} />Possédé</button
-			>
-			<button
-				type="button"
-				class="toggle-tile"
-				class:on={wishlist}
-				aria-pressed={wishlist}
-				onclick={() => (wishlist = !wishlist)}><Icon name="heart" fill={wishlist} />Wishlist</button
-			>
-		</div>
-		<p class="sheet-note"><Icon name="folder" />Les dossiers arrivent à la prochaine étape.</p>
+		<EntryFields bind:status bind:owned bind:wishlist bind:folders />
 
+		{#if entry && saga && saga.missing > 0 && onsaga}
+			<button type="button" class="saga-encart" onclick={onsaga}>
+				<Icon name="stack" />
+				<span
+					><b>{saga.name}</b> · {saga.missing} tome{saga.missing > 1 ? 's' : ''} pas encore chez toi</span
+				>
+				<span class="link">Ajouter</span>
+			</button>
+		{/if}
+
+		<div style="height:16px"></div>
 		{#if entry}
 			<button
 				class="btn btn-primary"
 				type="button"
 				disabled={busy || empty}
-				onclick={() => save({ status, owned, wishlist })}>Enregistrer</button
+				onclick={() => save(draft)}>Enregistrer</button
 			>
 			<button
 				class="btn btn-link danger"
 				type="button"
 				disabled={busy}
-				onclick={() => save({ status: null, owned: false, wishlist: false })}
-				><Icon name="trash" />Retirer de ma bibliothèque</button
+				onclick={() => save(EMPTY_ENTRY)}><Icon name="trash" />Retirer de ma bibliothèque</button
 			>
 		{:else}
 			<button
 				class="btn btn-primary"
 				type="button"
 				disabled={busy || empty}
-				onclick={() => save({ status, owned, wishlist })}
-				>{empty ? 'Choisis un statut, Possédé ou Wishlist' : 'Ajouter à ma bibliothèque'}</button
+				onclick={() => save(draft)}
+				>{empty
+					? 'Choisis un statut, Possédé, Wishlist ou un dossier'
+					: 'Ajouter à ma bibliothèque'}</button
 			>
 		{/if}
 	{/if}

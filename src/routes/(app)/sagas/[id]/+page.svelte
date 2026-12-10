@@ -1,0 +1,90 @@
+<script lang="ts">
+	import { resolve } from '$app/paths';
+	import { navMemory } from '$lib/nav-memory.svelte';
+	import type { BookSummary } from '$lib/books';
+	import AddSheet from '$lib/components/AddSheet.svelte';
+	import Cover from '$lib/components/Cover.svelte';
+	import Icon from '$lib/components/Icon.svelte';
+	import PlusButton from '$lib/components/PlusButton.svelte';
+	import SagaSheet from '$lib/components/SagaSheet.svelte';
+	import StatusPill from '$lib/components/StatusPill.svelte';
+	import type { PageProps } from './$types';
+
+	let { data }: PageProps = $props();
+	let adding = $state<BookSummary | null>(null);
+	let sagaOpen = $state<string | null>(null);
+
+	const have = $derived(data.tomes.filter((t) => t.entry).length);
+	const read = $derived(data.tomes.filter((t) => t.entry?.status === 'LU').length);
+	const owned = $derived(data.tomes.filter((t) => t.entry?.owned).length);
+	const missing = $derived(data.tomes.filter((t) => !t.entry && t.book).length);
+
+	function back(e: MouseEvent) {
+		if (navMemory.inApp && history.length > 1) {
+			e.preventDefault();
+			history.back();
+		}
+	}
+</script>
+
+<svelte:head><title>{data.saga.name} · myBooks</title></svelte:head>
+
+<main class="content">
+	<header class="sub-head">
+		<a class="ico-btn" href={resolve('/sagas')} aria-label="Retour" onclick={back}
+			><Icon name="back" /></a
+		>
+		<h1>{data.saga.name}</h1>
+	</header>
+	{#if data.saga.author}<p class="saga-author">{data.saga.author}</p>{/if}
+
+	<div class="saga-stats">
+		<div><b>{read}/{data.saga.total}</b><span>lus</span></div>
+		<div><b>{owned}/{data.saga.total}</b><span>possédés</span></div>
+		<div><b>{have}/{data.saga.total}</b><span>chez moi</span></div>
+	</div>
+	<span class="progress big"><span style:width="{(read / data.saga.total) * 100}%"></span></span>
+
+	{#if missing}
+		<button
+			class="btn btn-secondary"
+			type="button"
+			style="margin-top:16px"
+			onclick={() => (sagaOpen = data.saga.id)}
+			><Icon name="stack" />Ajouter les tomes manquants · {missing}</button
+		>
+	{/if}
+
+	<div style="margin-top:10px">
+		{#each data.tomes as t (t.position)}
+			<div class="book-row" class:ghost={!t.entry}>
+				{#if t.book}
+					<a class="book-row-link" href={resolve(`/livres/${t.book.id}`)}>
+						<Cover book={t.book} width={50} />
+						<span class="book-row-txt">
+							<small class="tome-num">Tome {t.position}</small>
+							<b>{t.title}</b>
+							<span>{t.year ?? ''}</span>
+						</span>
+					</a>
+				{:else}
+					<span class="book-row-link">
+						<span class="cover-ghost"></span>
+						<span class="book-row-txt">
+							<small class="tome-num">Tome {t.position}</small>
+							<b>{t.title}</b>
+							<span>Introuvable dans le catalogue</span>
+						</span>
+					</span>
+				{/if}
+				{#if t.entry?.status}<StatusPill status={t.entry.status} small />
+				{:else if t.entry}<small class="muted">Chez moi</small>
+				{:else if t.book}<PlusButton onclick={() => (adding = t.book)} />{/if}
+			</div>
+		{/each}
+	</div>
+	<p class="sheet-note"><Icon name="external" />Liste des tomes : Wikidata.</p>
+</main>
+
+<AddSheet book={adding} entry={null} onclose={() => (adding = null)} onsaved={() => {}} />
+<SagaSheet sagaId={sagaOpen} onclose={() => (sagaOpen = null)} />

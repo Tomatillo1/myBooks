@@ -14,9 +14,16 @@ import {
 import { prisma } from '$lib/server/prisma';
 import { DomainError } from '$lib/server/errors';
 import { ensureBook } from '$lib/server/books/catalog';
+import { ownFolderIds } from './folders';
 import type { Prisma } from '../../../../generated/client';
 
-export type LibraryBook = BookSummary & Entry & { addedAt: Date; statusChangedAt: Date | null };
+export type LibraryBook = BookSummary &
+	Entry & {
+		addedAt: Date;
+		statusChangedAt: Date | null;
+		/** Saga du livre (affichage étagère par saga) */
+		saga?: { name: string; position: number | null } | null;
+	};
 
 const SELECT = {
 	status: true,
@@ -24,6 +31,7 @@ const SELECT = {
 	wishlist: true,
 	addedAt: true,
 	statusChangedAt: true,
+	folders: { select: { folderId: true } },
 	book: {
 		select: {
 			id: true,
@@ -49,6 +57,7 @@ function toLibraryBook(r: Row): LibraryBook {
 		status: r.status,
 		owned: r.owned,
 		wishlist: r.wishlist,
+		folders: r.folders.map((f) => f.folderId),
 		addedAt: r.addedAt,
 		statusChangedAt: r.statusChangedAt
 	};
@@ -139,6 +148,7 @@ export async function list(userId: string, f: ListFilters) {
 	if (f.genre) book.categories = { has: f.genre };
 	if (f.lang) book.language = f.lang;
 	if (Object.keys(book).length) where.book = book;
+	if (f.folder) where.folders = { some: { folderId: f.folder } };
 
 	let ids: string[] | null = null;
 	if (f.q.trim()) {
@@ -164,6 +174,16 @@ export async function list(userId: string, f: ListFilters) {
 	if (ids && f.sort === 'added' && f.order === 'desc') {
 		const rank = new Map(ids.map((id, i) => [id, i]));
 		items = items.sort((a, b) => (rank.get(a.id) ?? 0) - (rank.get(b.id) ?? 0));
+	}
+	// Saga de chaque livre (étagère rangée par saga)
+	const sagas = await prisma.bookSaga.findMany({
+		where: { bookId: { in: items.map((b) => b.id) }, sagaId: { not: null } },
+		select: { bookId: true, position: true, saga: { select: { name: true } } }
+	});
+	const bySaga = new Map(sagas.map((x) => [x.bookId, x]));
+	for (const b of items) {
+		const x = bySaga.get(b.id);
+		b.saga = x?.saga ? { name: x.saga.name, position: x.position } : null;
 	}
 	return items;
 }
@@ -196,10 +216,24 @@ export async function entriesFor(
 	if (!bookIds.length) return {};
 	const rows = await prisma.userBook.findMany({
 		where: { userId, bookId: { in: bookIds } },
-		select: { bookId: true, status: true, owned: true, wishlist: true }
+		select: {
+			bookId: true,
+			status: true,
+			owned: true,
+			wishlist: true,
+			folders: { select: { folderId: true } }
+		}
 	});
 	return Object.fromEntries(
-		rows.map((r) => [r.bookId, { status: r.status, owned: r.owned, wishlist: r.wishlist }])
+		rows.map((r) => [
+			r.bookId,
+			{
+				status: r.status,
+				owned: r.owned,
+				wishlist: r.wishlist,
+				folders: r.folders.map((f) => f.folderId)
+			}
+		])
 	);
 }
 
@@ -208,10 +242,15 @@ export async function entryOf(userId: string, bookId: string): Promise<Entry | n
 }
 
 /**
- * Enregistre la place d'un livre. Sans statut, ni « Possédé », ni « Wishlist », il est retiré.
+ * Enregistre la place d'un livre. Sans statut, ni « Possédé », ni « Wishlist », ni dossier, il est retiré.
  * Renvoie l'état final (null = plus dans la bibliothèque).
  */
-export async function saveEntry(userId: string, bookId: string, e: Entry): Promise<Entry | null> {
+export async function saveEntry(
+	userId: string,
+	bookId: string,
+	input: Entry
+): Promise<Entry | null> {
+	const e: Entry = { ...input, folders: await ownFolderIds(userId, input.folders) };
 	if (!isKept(e)) {
 		await prisma.userBook.deleteMany({ where: { userId, bookId } });
 		return null;
@@ -223,10 +262,20 @@ export async function saveEntry(userId: string, bookId: string, e: Entry): Promi
 		select: { status: true }
 	});
 	const statusChangedAt = !before || before.status !== e.status ? new Date() : undefined;
-	await prisma.userBook.upsert({
-		where: { userId_bookId: { userId, bookId } },
-		create: { userId, bookId, ...e, statusChangedAt: e.status ? new Date() : null },
-		update: { ...e, ...(statusChangedAt ? { statusChangedAt } : {}) }
+	const { folders, ...fields } = e;
+	await prisma.$transaction(async (tx) => {
+		const ub = await tx.userBook.upsert({
+			where: { userId_bookId: { userId, bookId } },
+			create: { userId, bookId, ...fields, statusChangedAt: e.status ? new Date() : null },
+			update: { ...fields, ...(statusChangedAt ? { statusChangedAt } : {}) },
+			select: { id: true }
+		});
+		await tx.folderBook.deleteMany({ where: { userBookId: ub.id, folderId: { notIn: folders } } });
+		if (folders.length)
+			await tx.folderBook.createMany({
+				data: folders.map((folderId) => ({ folderId, userBookId: ub.id })),
+				skipDuplicates: true
+			});
 	});
 	return e;
 }

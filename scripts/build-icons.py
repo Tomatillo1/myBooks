@@ -18,8 +18,22 @@ ICONS = {
     'quotes': 'quotes', 'chart': 'chart-bar', 'import': 'download-simple', 'grid': 'squares-four',
     'rows': 'rows', 'flashlight': 'flashlight', 'external': 'arrow-up-right', 'warning': 'warning',
     'feed': 'newspaper', 'paper-plane': 'paper-plane-tilt', 'dots': 'dots-three',
+    'square': 'square', 'check-square': 'check-square', 'lock-open': 'lock-simple-open',
+    'shelf': 'books', 'undo': 'arrow-counter-clockwise',
 }
-FILL = {'heart', 'books', 'users', 'user-circle', 'star', 'star-half', 'search', 'bookmark', 'folder', 'check-circle'}
+# Icônes des dossiers (préfixe f-)
+FOLDER = {
+    'book': 'book', 'books': 'books', 'heart': 'heart', 'star': 'star', 'sparkle': 'sparkle',
+    'moon-stars': 'moon-stars', 'sun': 'sun', 'flower': 'flower', 'tree': 'tree', 'leaf': 'leaf',
+    'globe': 'globe-hemisphere-west', 'airplane': 'airplane-tilt', 'mountains': 'mountains',
+    'coffee': 'coffee', 'ghost': 'ghost', 'skull': 'skull', 'sword': 'sword', 'magic-wand': 'magic-wand',
+    'rocket': 'rocket', 'planet': 'planet', 'brain': 'brain', 'lightbulb': 'lightbulb', 'palette': 'palette',
+    'music': 'music-notes', 'film': 'film-strip', 'graduation': 'graduation-cap', 'baby': 'baby',
+    'cat': 'cat', 'dog': 'dog', 'crown': 'crown', 'fire': 'fire', 'gift': 'gift', 'house': 'house',
+    'briefcase': 'briefcase', 'game': 'game-controller', 'detective': 'detective', 'mask': 'mask-happy',
+}
+ICONS.update({f'f-{k}': v for k, v in FOLDER.items()})
+FILL = {'check-square', 'heart', 'books', 'users', 'user-circle', 'star', 'star-half', 'search', 'bookmark', 'folder', 'check-circle'}
 
 
 def inner(kind, name):

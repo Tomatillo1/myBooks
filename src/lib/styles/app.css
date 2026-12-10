@@ -2612,3 +2612,546 @@
 		}
 	}
 }
+
+/* =========================================================
+   myBooks — dossiers et sagas (étape 2)
+   ========================================================= */
+@layer components {
+	.sheet-title {
+		font-size: 19px;
+		font-weight: 700;
+		letter-spacing: -0.01em;
+	}
+	.muted {
+		color: var(--text-muted);
+		font-size: 12.5px;
+		white-space: nowrap;
+	}
+	.inline-error {
+		margin-top: 6px;
+		font-size: 13px;
+		color: var(--danger);
+	}
+
+	/* Pastilles de dossiers (feuille d'ajout) */
+	.folder-chip .folder-dot {
+		width: 20px;
+		height: 20px;
+		margin-left: -4px;
+		display: grid;
+		place-items: center;
+		border-radius: 50%;
+		background: var(--fc);
+		color: #f2ebdd;
+	}
+	.folder-chip .folder-dot .ico {
+		width: 12px;
+		height: 12px;
+	}
+	.select-chip.dashed {
+		background: none;
+		box-shadow: inset 0 0 0 1.5px var(--border);
+		border: 1.5px dashed var(--text-muted);
+		box-shadow: none;
+		color: var(--text-muted);
+	}
+	.new-folder {
+		display: flex;
+		align-items: center;
+		gap: 6px;
+		height: 34px;
+		padding: 0 4px 0 12px;
+		border-radius: 17px;
+		background: var(--surface-2);
+		box-shadow: inset 0 0 0 1.5px var(--gold);
+	}
+	.new-folder input {
+		width: 150px;
+		border: 0;
+		outline: none;
+		background: none;
+		color: var(--text);
+		font-size: 16px;
+	}
+	.new-folder button {
+		width: 28px;
+		height: 28px;
+		display: grid;
+		place-items: center;
+		border-radius: 50%;
+		background: var(--gold);
+		color: var(--on-gold);
+	}
+	.new-folder button[disabled] {
+		opacity: 0.4;
+	}
+	.new-folder .ico {
+		width: 15px;
+		height: 15px;
+	}
+
+	/* Tuiles de dossier */
+	.folder-rail {
+		gap: 10px;
+	}
+	.folder-tile {
+		flex: none;
+		width: 128px;
+		height: 112px;
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
+		justify-content: flex-end;
+		gap: 1px;
+		padding: 12px;
+		border-radius: 16px;
+		background: linear-gradient(160deg, var(--fc), color-mix(in srgb, var(--fc) 55%, #0e1521));
+		color: #f2ebdd;
+		text-align: left;
+		position: relative;
+		overflow: hidden;
+	}
+	.folder-tile .folder-ico {
+		position: absolute;
+		top: 12px;
+		left: 12px;
+	}
+	.folder-ico {
+		width: 34px;
+		height: 34px;
+		display: grid;
+		place-items: center;
+		border-radius: 10px;
+		background: rgba(255, 255, 255, 0.16);
+	}
+	.folder-ico .ico {
+		width: 20px;
+		height: 20px;
+	}
+	.folder-tile b {
+		font-size: 14.5px;
+		font-weight: 700;
+		line-height: 1.2;
+		display: -webkit-box;
+		-webkit-line-clamp: 2;
+		line-clamp: 2;
+		-webkit-box-orient: vertical;
+		overflow: hidden;
+	}
+	.folder-tile small {
+		display: inline-flex;
+		align-items: center;
+		gap: 4px;
+		font-size: 12px;
+		opacity: 0.8;
+	}
+	.folder-tile small .ico {
+		width: 12px;
+		height: 12px;
+	}
+	.folder-tile.new {
+		background: none;
+		border: 1.5px dashed var(--border-strong, #3a4763);
+		color: var(--text-muted);
+	}
+	.folder-tile.new .folder-ico {
+		background: var(--surface-2);
+		color: var(--gold);
+	}
+	.folder-grid {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		gap: 12px;
+		margin-top: 16px;
+	}
+	.folder-grid .folder-tile {
+		width: auto;
+		height: 120px;
+	}
+
+	/* Création / modification d'un dossier */
+	.folder-preview {
+		display: flex;
+		align-items: center;
+		gap: 12px;
+		margin-bottom: 14px;
+		padding: 12px;
+		border-radius: 16px;
+		background: linear-gradient(160deg, var(--fc), color-mix(in srgb, var(--fc) 55%, #0e1521));
+		color: #f2ebdd;
+		font-size: 16px;
+	}
+	.swatches {
+		display: flex;
+		gap: 10px;
+		margin-top: 8px;
+	}
+	.swatch {
+		width: 32px;
+		height: 32px;
+		border-radius: 50%;
+	}
+	.swatch.on {
+		box-shadow:
+			0 0 0 2px var(--bg),
+			0 0 0 4px var(--gold);
+	}
+	.icon-grid {
+		display: grid;
+		grid-template-columns: repeat(8, 1fr);
+		gap: 6px;
+		margin-top: 8px;
+	}
+	.icon-grid button {
+		aspect-ratio: 1;
+		display: grid;
+		place-items: center;
+		border-radius: 10px;
+		background: var(--surface-2);
+		color: var(--text-muted);
+	}
+	.icon-grid button.on {
+		background: var(--gold);
+		color: var(--on-gold);
+	}
+	.icon-grid .ico {
+		width: 19px;
+		height: 19px;
+	}
+
+	/* Bannière d'un dossier */
+	.folder-banner {
+		margin: -8px -16px 0;
+		padding: 8px 16px 18px;
+		background: linear-gradient(
+			180deg,
+			var(--fc),
+			color-mix(in srgb, var(--fc) 35%, #0e1521) 75%,
+			var(--bg)
+		);
+		color: #f2ebdd;
+		text-align: center;
+	}
+	.folder-banner .fiche-top {
+		text-align: left;
+	}
+	.folder-ico.big {
+		width: 64px;
+		height: 64px;
+		margin: 6px auto 0;
+		border-radius: 18px;
+	}
+	.folder-ico.big .ico {
+		width: 34px;
+		height: 34px;
+	}
+	.folder-banner h1 {
+		margin-top: 10px;
+		font-size: 24px;
+		font-weight: 700;
+		letter-spacing: -0.01em;
+	}
+	.folder-banner p {
+		margin-top: 4px;
+		font-size: 13.5px;
+		opacity: 0.85;
+	}
+	.folder-banner p .ico {
+		width: 13px;
+		height: 13px;
+		vertical-align: -2px;
+	}
+	.folder-banner .add-books {
+		margin: 14px auto 0;
+		width: auto;
+		display: inline-flex;
+		padding: 0 18px;
+		height: 40px;
+		color: #f2ebdd;
+		border-color: rgba(242, 235, 221, 0.7);
+	}
+
+	/* Sagas */
+	.saga-list {
+		display: flex;
+		flex-direction: column;
+		gap: 10px;
+		margin-top: 12px;
+	}
+	.saga-card {
+		display: flex;
+		align-items: center;
+		gap: 14px;
+		padding: 12px;
+		border-radius: 16px;
+		background: var(--surface);
+	}
+	.saga-card.skeleton {
+		height: 104px;
+		margin-top: 12px;
+		animation: pulse 1.2s ease-in-out infinite;
+	}
+	.saga-card > .ico {
+		flex: none;
+		color: var(--text-muted);
+	}
+	.saga-mosaic {
+		flex: none;
+		width: 62px;
+		height: 80px;
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		gap: 2px;
+		border-radius: 6px;
+		overflow: hidden;
+	}
+	.saga-mosaic img,
+	.saga-mosaic span {
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		background: var(--surface-2);
+	}
+	.saga-txt {
+		flex: 1;
+		min-width: 0;
+		display: flex;
+		flex-direction: column;
+		gap: 3px;
+	}
+	.saga-txt b {
+		font-size: 15.5px;
+		font-weight: 700;
+		white-space: nowrap;
+		overflow: hidden;
+		text-overflow: ellipsis;
+	}
+	.saga-line {
+		font-size: 13px;
+		color: var(--text-muted);
+	}
+	.saga-line strong {
+		color: var(--gold);
+	}
+	.saga-txt small {
+		font-size: 12px;
+		color: var(--text-muted);
+	}
+	.progress {
+		display: block;
+		height: 5px;
+		border-radius: 3px;
+		background: var(--surface-2);
+		overflow: hidden;
+	}
+	.progress > span {
+		display: block;
+		height: 100%;
+		border-radius: 3px;
+		background: var(--gold);
+	}
+	.progress.big {
+		height: 7px;
+		margin-top: 12px;
+	}
+	.saga-author {
+		margin-top: 2px;
+		color: var(--text-muted);
+		font-size: 14px;
+	}
+	.saga-stats {
+		display: grid;
+		grid-template-columns: repeat(3, 1fr);
+		gap: 8px;
+		margin-top: 16px;
+	}
+	.saga-stats div {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		padding: 10px 0;
+		border-radius: 14px;
+		background: var(--surface);
+	}
+	.saga-stats b {
+		font-size: 19px;
+		font-weight: 700;
+		color: var(--gold);
+	}
+	.saga-stats span {
+		font-size: 12px;
+		color: var(--text-muted);
+	}
+	.book-row.ghost .cover,
+	.book-row.ghost .book-row-txt b {
+		opacity: 0.45;
+	}
+	.tome-num {
+		font-size: 11.5px;
+		font-weight: 600;
+		letter-spacing: 0.06em;
+		text-transform: uppercase;
+		color: var(--gold);
+	}
+	.cover-ghost {
+		flex: none;
+		width: 42px;
+		aspect-ratio: 2 / 3;
+		border-radius: 3px;
+		border: 1.5px dashed var(--border);
+	}
+	.saga-badge {
+		margin-top: 10px;
+		display: inline-flex;
+		align-items: center;
+		gap: 6px;
+		padding: 5px 12px;
+		border-radius: 14px;
+		background: rgba(232, 199, 122, 0.14);
+		color: var(--gold);
+		font-size: 13px;
+		font-weight: 600;
+	}
+	.saga-badge .ico {
+		width: 15px;
+		height: 15px;
+	}
+	.saga-btn {
+		margin-top: 10px;
+		height: 44px;
+	}
+	.saga-encart {
+		display: flex;
+		align-items: center;
+		gap: 10px;
+		width: 100%;
+		margin-top: 14px;
+		padding: 12px;
+		border-radius: 14px;
+		background: rgba(232, 199, 122, 0.1);
+		box-shadow: inset 0 0 0 1px rgba(232, 199, 122, 0.35);
+		font-size: 13.5px;
+		text-align: left;
+	}
+	.saga-encart > span:first-of-type {
+		flex: 1;
+	}
+	.saga-encart .ico,
+	.saga-encart .link {
+		color: var(--gold);
+		font-weight: 600;
+	}
+
+	/* Feuille « Ajouter la saga » */
+	.tome-head {
+		display: flex;
+		justify-content: space-between;
+		align-items: center;
+		margin-top: 12px;
+		font-size: 13px;
+		color: var(--text-muted);
+	}
+	.tome-head .more-link {
+		margin: 0;
+	}
+	.tome-list {
+		margin-top: 4px;
+		max-height: 42vh;
+		overflow-y: auto;
+	}
+	.tome-row {
+		display: flex;
+		align-items: center;
+		gap: 12px;
+		width: 100%;
+		padding: 8px 0;
+		border-bottom: 1px solid var(--border);
+		text-align: left;
+	}
+	.tome-row > .ico {
+		flex: none;
+		width: 22px;
+		height: 22px;
+		color: var(--gold);
+	}
+	.tome-row.mine > .ico {
+		color: var(--text-muted);
+	}
+	.tome-row[disabled]:not(.mine) {
+		opacity: 0.5;
+	}
+	.tome-txt {
+		flex: 1;
+		min-width: 0;
+		display: flex;
+		flex-direction: column;
+	}
+	.tome-txt b {
+		font-size: 14px;
+		font-weight: 600;
+		white-space: nowrap;
+		overflow: hidden;
+		text-overflow: ellipsis;
+	}
+	.tome-txt small {
+		font-size: 11.5px;
+		color: var(--text-muted);
+	}
+
+	/* Étagère */
+	.shelf-group {
+		margin-top: 18px;
+	}
+	.shelf-group h3 {
+		font-size: 15px;
+		font-weight: 700;
+	}
+	.shelf-group h3 small {
+		font-weight: 500;
+		color: var(--text-muted);
+		font-size: 13px;
+	}
+	.shelf-row {
+		display: flex;
+		align-items: flex-end;
+		gap: 8px;
+		margin: 8px -16px 0;
+		padding: 0 16px;
+		overflow-x: auto;
+		scrollbar-width: none;
+		border-bottom: 7px solid #2a3550;
+		box-shadow: 0 10px 14px -8px rgba(0, 0, 0, 0.7);
+	}
+	.shelf-row::-webkit-scrollbar {
+		display: none;
+	}
+	.shelf-row .book-tile-cover {
+		margin-bottom: 0;
+	}
+}
+
+@layer components {
+	/* En-tête des pages secondaires : retour + titre */
+	.sub-head {
+		display: flex;
+		align-items: center;
+		gap: 8px;
+		margin: 6px 0 4px;
+	}
+	.sub-head h1 {
+		min-width: 0;
+		font-size: 24px;
+		font-weight: 700;
+		letter-spacing: -0.01em;
+		line-height: 1.15;
+	}
+	.sub-head .ico-btn {
+		flex: none;
+		margin-left: -8px;
+	}
+	.folder-banner .vis {
+		display: inline-flex;
+		align-items: center;
+		gap: 4px;
+	}
+}

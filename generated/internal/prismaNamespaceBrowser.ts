@@ -56,7 +56,12 @@ export const ModelName = {
   PasswordResetToken: 'PasswordResetToken',
   RateLimit: 'RateLimit',
   Book: 'Book',
-  UserBook: 'UserBook'
+  UserBook: 'UserBook',
+  Folder: 'Folder',
+  FolderBook: 'FolderBook',
+  Saga: 'Saga',
+  SagaVolume: 'SagaVolume',
+  BookSaga: 'BookSaga'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -156,6 +161,64 @@ export const UserBookScalarFieldEnum = {
 } as const
 
 export type UserBookScalarFieldEnum = (typeof UserBookScalarFieldEnum)[keyof typeof UserBookScalarFieldEnum]
+
+
+export const FolderScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  name: 'name',
+  icon: 'icon',
+  color: 'color',
+  visibility: 'visibility',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type FolderScalarFieldEnum = (typeof FolderScalarFieldEnum)[keyof typeof FolderScalarFieldEnum]
+
+
+export const FolderBookScalarFieldEnum = {
+  folderId: 'folderId',
+  userBookId: 'userBookId',
+  addedAt: 'addedAt'
+} as const
+
+export type FolderBookScalarFieldEnum = (typeof FolderBookScalarFieldEnum)[keyof typeof FolderBookScalarFieldEnum]
+
+
+export const SagaScalarFieldEnum = {
+  id: 'id',
+  name: 'name',
+  author: 'author',
+  total: 'total',
+  updatedAt: 'updatedAt'
+} as const
+
+export type SagaScalarFieldEnum = (typeof SagaScalarFieldEnum)[keyof typeof SagaScalarFieldEnum]
+
+
+export const SagaVolumeScalarFieldEnum = {
+  sagaId: 'sagaId',
+  position: 'position',
+  title: 'title',
+  year: 'year',
+  wikidataId: 'wikidataId',
+  bookId: 'bookId',
+  coverUrl: 'coverUrl',
+  matchedAt: 'matchedAt'
+} as const
+
+export type SagaVolumeScalarFieldEnum = (typeof SagaVolumeScalarFieldEnum)[keyof typeof SagaVolumeScalarFieldEnum]
+
+
+export const BookSagaScalarFieldEnum = {
+  bookId: 'bookId',
+  sagaId: 'sagaId',
+  position: 'position',
+  checkedAt: 'checkedAt'
+} as const
+
+export type BookSagaScalarFieldEnum = (typeof BookSagaScalarFieldEnum)[keyof typeof BookSagaScalarFieldEnum]
 
 
 export const SortOrder = {

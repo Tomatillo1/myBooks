@@ -17,3 +17,11 @@ export const ReadingStatus = {
 } as const
 
 export type ReadingStatus = (typeof ReadingStatus)[keyof typeof ReadingStatus]
+
+
+export const Visibility = {
+  FRIENDS: 'FRIENDS',
+  PRIVATE: 'PRIVATE'
+} as const
+
+export type Visibility = (typeof Visibility)[keyof typeof Visibility]

@@ -68,6 +68,31 @@ export type Book = Prisma.BookModel
 /**
  * Model UserBook
  * Un livre dans la bibliothèque d'un utilisateur. Supprimé dès qu'il n'a plus ni statut,
- * ni « Possédé », ni « Wishlist » (les dossiers arriveront à l'étape 2).
+ * ni « Possédé », ni « Wishlist », ni dossier.
  */
 export type UserBook = Prisma.UserBookModel
+/**
+ * Model Folder
+ * Dossier libre créé par l'utilisateur (titre + icône + couleur).
+ */
+export type Folder = Prisma.FolderModel
+/**
+ * Model FolderBook
+ * Livre rangé dans un dossier (supprimé avec le dossier ou avec le livre).
+ */
+export type FolderBook = Prisma.FolderBookModel
+/**
+ * Model Saga
+ * Saga trouvée sur Wikidata. id = « wd_<Q…> ».
+ */
+export type Saga = Prisma.SagaModel
+/**
+ * Model SagaVolume
+ * Un tome d'une saga, dans l'ordre. bookId = livre du catalogue trouvé pour ce tome (à la demande).
+ */
+export type SagaVolume = Prisma.SagaVolumeModel
+/**
+ * Model BookSaga
+ * Saga d'un livre du catalogue (sagaId null = vérifié, pas de saga trouvée).
+ */
+export type BookSaga = Prisma.BookSagaModel

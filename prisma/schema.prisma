@@ -29,9 +29,10 @@ model User {
   createdAt       DateTime  @default(now())
   updatedAt       DateTime  @updatedAt
 
-  sessions        Session[]
-  resetTokens     PasswordResetToken[]
-  books           UserBook[]
+  sessions    Session[]
+  resetTokens PasswordResetToken[]
+  books       UserBook[]
+  folders     Folder[]
 }
 
 // ==============================
@@ -76,7 +77,6 @@ model RateLimit {
   @@index([resetAt])
 }
 
-
 // ==============================
 // LIVRES
 // ==============================
@@ -113,7 +113,7 @@ model Book {
 }
 
 /// Un livre dans la bibliothèque d'un utilisateur. Supprimé dès qu'il n'a plus ni statut,
-/// ni « Possédé », ni « Wishlist » (les dossiers arriveront à l'étape 2).
+/// ni « Possédé », ni « Wishlist », ni dossier.
 model UserBook {
   id              String         @id @default(cuid())
   userId          String
@@ -125,10 +125,95 @@ model UserBook {
   addedAt         DateTime       @default(now())
   updatedAt       DateTime       @updatedAt
 
-  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
-  book Book @relation(fields: [bookId], references: [id], onDelete: Cascade)
+  user    User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  book    Book         @relation(fields: [bookId], references: [id], onDelete: Cascade)
+  folders FolderBook[]
 
   @@unique([userId, bookId])
   @@index([userId, status])
   @@index([userId, addedAt])
+}
+
+// ==============================
+// DOSSIERS PERSO
+// ==============================
+/// Qui voit un dossier (les amis arrivent à l'étape 6 ; pas de dossier public).
+enum Visibility {
+  FRIENDS
+  PRIVATE
+}
+
+/// Dossier libre créé par l'utilisateur (titre + icône + couleur).
+model Folder {
+  id         String     @id @default(cuid())
+  userId     String
+  name       String
+  icon       String
+  color      String
+  visibility Visibility @default(FRIENDS)
+  createdAt  DateTime   @default(now())
+  updatedAt  DateTime   @updatedAt
+
+  user  User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  books FolderBook[]
+
+  @@index([userId])
+}
+
+/// Livre rangé dans un dossier (supprimé avec le dossier ou avec le livre).
+model FolderBook {
+  folderId   String
+  userBookId String
+  addedAt    DateTime @default(now())
+
+  folder   Folder   @relation(fields: [folderId], references: [id], onDelete: Cascade)
+  userBook UserBook @relation(fields: [userBookId], references: [id], onDelete: Cascade)
+
+  @@id([folderId, userBookId])
+  @@index([userBookId])
+}
+
+// ==============================
+// SAGAS (données Wikidata, partagées entre tous les utilisateurs)
+// ==============================
+/// Saga trouvée sur Wikidata. id = « wd_<Q…> ».
+model Saga {
+  id        String   @id
+  name      String
+  author    String?
+  /// Nombre de tomes numérotés
+  total     Int
+  updatedAt DateTime @updatedAt
+
+  volumes SagaVolume[]
+  books   BookSaga[]
+}
+
+/// Un tome d'une saga, dans l'ordre. bookId = livre du catalogue trouvé pour ce tome (à la demande).
+model SagaVolume {
+  sagaId     String
+  position   Int
+  title      String
+  year       String?
+  wikidataId String
+  bookId     String?
+  coverUrl   String?
+  /// Recherche du livre déjà tentée (évite de rechercher en boucle un tome introuvable)
+  matchedAt  DateTime?
+
+  saga Saga @relation(fields: [sagaId], references: [id], onDelete: Cascade)
+
+  @@id([sagaId, position])
+}
+
+/// Saga d'un livre du catalogue (sagaId null = vérifié, pas de saga trouvée).
+model BookSaga {
+  bookId    String   @id
+  sagaId    String?
+  position  Int?
+  checkedAt DateTime @default(now())
+
+  saga Saga? @relation(fields: [sagaId], references: [id], onDelete: SetNull)
+
+  @@index([sagaId])
 }
