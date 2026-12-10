@@ -9,10 +9,10 @@
 
 	// Onglet actif : la Bibliothèque couvre aussi ses sous-pages (dossiers, sagas…)
 	const active = $derived({
-		lib: !['/explorer', '/scanner', '/amis', '/u/', '/moi'].some((p) => path.startsWith(p)),
+		lib: !['/explorer', '/scanner', '/amis', '/u/', '/profil'].some((p) => path.startsWith(p)),
 		exp: path.startsWith('/explorer'),
 		amis: path.startsWith('/amis') || path.startsWith('/u/'),
-		moi: path.startsWith('/moi')
+		profil: path.startsWith('/profil')
 	});
 </script>
 
@@ -48,10 +48,10 @@
 	</a>
 	<a
 		class="nav-item"
-		class:active={active.moi}
-		href={resolve('/moi')}
-		aria-current={active.moi ? 'page' : undefined}
+		class:active={active.profil}
+		href={resolve('/profil')}
+		aria-current={active.profil ? 'page' : undefined}
 	>
-		<Icon name="user-circle" fill={active.moi} />Moi
+		<Icon name="user-circle" fill={active.profil} />Profil
 	</a>
 </nav>

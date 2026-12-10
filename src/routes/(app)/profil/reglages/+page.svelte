@@ -54,7 +54,7 @@
 
 <svelte:head><title>Réglages · myBooks</title></svelte:head>
 
-<Topbar title="Réglages" back={resolve('/moi')} />
+<Topbar title="Réglages" back={resolve('/profil')} />
 <main class="content">
 	<OfflineBanner />
 	<form

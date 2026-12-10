@@ -22,7 +22,7 @@ const ASSETS = [
 	...files.filter((f) => !f.startsWith('/splash/') && !f.endsWith('.DS_Store'))
 ];
 const OFFLINE_PAGE = '/offline.html';
-const NO_CACHE = /^\/(login|register|forgot-password|reset-password|logout|moi\/avatar)/;
+const NO_CACHE = /^\/(login|register|forgot-password|reset-password|logout|profil\/avatar)/;
 
 sw.addEventListener('install', (event) => {
 	event.waitUntil(

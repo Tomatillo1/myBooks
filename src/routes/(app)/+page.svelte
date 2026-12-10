@@ -46,7 +46,7 @@
 				><Icon name="barcode" />Scanner un livre</a
 			>
 			<a class="btn btn-secondary" href={resolve('/explorer')}><Icon name="search" />Rechercher</a>
-			<a class="btn btn-link" href={resolve('/moi')}
+			<a class="btn btn-link" href={resolve('/profil')}
 				><Icon name="import" />Importer depuis Babelio</a
 			>
 		</div>

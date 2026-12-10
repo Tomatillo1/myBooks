@@ -59,14 +59,14 @@
 	];
 </script>
 
-<svelte:head><title>Moi · myBooks</title></svelte:head>
+<svelte:head><title>Profil · myBooks</title></svelte:head>
 
 <main class="content">
 	<OfflineBanner />
 	<header class="lib-head">
-		<h1>Moi</h1>
+		<h1>Profil</h1>
 		<div class="head-actions">
-			<a class="ico-btn" href={resolve('/moi/reglages')} aria-label="Réglages"
+			<a class="ico-btn" href={resolve('/profil/reglages')} aria-label="Réglages"
 				><Icon name="gear" /></a
 			>
 		</div>
@@ -122,7 +122,7 @@
 	{/each}
 
 	<div class="rows" style="margin-top:22px">
-		<a class="row-link" href={resolve('/moi/reglages')}
+		<a class="row-link" href={resolve('/profil/reglages')}
 			><Icon name="gear" /><span>Réglages et compte</span><Icon name="chev" class="chev" /></a
 		>
 	</div>

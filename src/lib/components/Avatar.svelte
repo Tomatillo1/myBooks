@@ -6,7 +6,7 @@
 </script>
 
 {#if version}
-	<img src="/moi/avatar?v={version}" alt="" width={xl ? 96 : 44} height={xl ? 96 : 44} />
+	<img src="/profil/avatar?v={version}" alt="" width={xl ? 96 : 44} height={xl ? 96 : 44} />
 {:else}
 	{initials(username)}
 {/if}
