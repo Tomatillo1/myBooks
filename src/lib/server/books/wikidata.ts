@@ -67,8 +67,11 @@ async function searchItems(text: string): Promise<string[]> {
 
 export type FoundSaga = { qid: string; name: string; position: number | null };
 
-/** Saga d'un livre (titre + auteur), ou null si le livre n'en fait pas partie. */
-export async function findSaga(title: string, author: string | null): Promise<FoundSaga | null> {
+/**
+ * Saga d'un livre (titre + auteurs), ou null s'il n'en fait pas partie.
+ * Tous les auteurs comptent : les éditions illustrées citent souvent l'illustrateur en premier.
+ */
+export async function findSaga(title: string, authors: string[]): Promise<FoundSaga | null> {
 	const lists = await Promise.all(titleVariants(title).map((t) => searchItems(t).catch(() => [])));
 	// Ordre de pertinence : premier résultat de chaque variante d'abord
 	const ids: string[] = [];
@@ -86,12 +89,14 @@ export async function findSaga(title: string, author: string | null): Promise<Fo
 			OPTIONAL { ?w wdt:P50 ?a. }
 			SERVICE wikibase:label { bd:serviceParam wikibase:language "fr,en,mul". }
 		}`);
-	const sn = author ? surname(author) : '';
+	const names = authors.map(surname).filter((x) => x.length > 1);
 	for (const id of ids) {
 		const mine = rows.filter((r) => qid(r.w?.value) === id);
 		if (!mine.length) continue;
 		// Même auteur (évite les jeux vidéo, films… qui portent le même titre)
-		const authorOk = !sn || mine.some((r) => normalize(r.aLabel?.value ?? '').includes(sn));
+		const authorOk =
+			!names.length ||
+			mine.some((r) => names.some((n) => normalize(r.aLabel?.value ?? '').includes(n)));
 		if (!authorOk) continue;
 		const r = mine[0];
 		const ord = Number(r.ord?.value);

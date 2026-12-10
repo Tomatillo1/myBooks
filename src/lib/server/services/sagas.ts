@@ -60,11 +60,13 @@ async function positionByTitle(sagaId: string, title: string): Promise<number | 
 
 /** Tome d'une saga déjà en base dont le titre est contenu dans celui du livre (même auteur). */
 async function knownVolume(book: BookRef): Promise<{ sagaId: string; position: number } | null> {
-	const sn = book.authors[0] ? surname(book.authors[0]) : '';
-	if (!sn) return null;
+	const names = book.authors.map(surname).filter((x) => x.length > 1);
+	if (!names.length) return null;
 	const t = normalize(book.title);
 	const vols = await prisma.sagaVolume.findMany({
-		where: { saga: { author: { contains: sn, mode: 'insensitive' } } },
+		where: {
+			saga: { OR: names.map((n) => ({ author: { contains: n, mode: 'insensitive' as const } })) }
+		},
 		select: { sagaId: true, position: true, title: true }
 	});
 	const hit = vols
@@ -95,7 +97,7 @@ export async function resolveBookSaga(
 		return known;
 	}
 
-	const found = await findSaga(book.title, book.authors[0] ?? null);
+	const found = await findSaga(book.title, book.authors);
 	const ok = found ? await ensureSaga(found.qid) : false;
 	const sagaId = found && ok ? `wd_${found.qid}` : null;
 	const position = sagaId ? ((await positionByTitle(sagaId, book.title)) ?? found!.position) : null;
