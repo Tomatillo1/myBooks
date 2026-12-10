@@ -220,8 +220,8 @@
 		<p class="corrected">
 			{#if pending}<span class="searching">Recherche…</span>
 			{:else if failed}Le catalogue ne répond pas, réessaie dans un instant.
-			{:else if result}{#if result.corrected}Corrigé en <b>{result.corrected}</b>&nbsp;·
-				{/if}{total > 0
+			{:else if result}{#if result.corrected}Corrigé en <b>{result.corrected}</b
+					>&nbsp;·&nbsp;{/if}{total > 0
 					? `${total.toLocaleString('fr-FR')} livre${total > 1 ? 's' : ''}`
 					: 'Aucun livre'}{/if}
 		</p>

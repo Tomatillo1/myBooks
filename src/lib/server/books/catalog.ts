@@ -60,7 +60,15 @@ export async function search(input: Omit<SearchParams, 'start' | 'limit'>): Prom
 		return { total: 0, items: [], query: base.q, corrected: null, source: primary };
 	}
 
-	// Rien de pertinent : Open Library (tolérant) fournit le vocabulaire pour corriger la requête.
+	// Rien de pertinent mot pour mot. Google tolère déjà les fautes (« hary poter » → Harry Potter) :
+	// ses propres résultats suffisent pour afficher « Corrigé en … », sans requête de plus.
+	if (first?.items.length) {
+		const fromFirst = correctQuery(base.q, textsOf(first));
+		if (fromFirst && primary === 'google') {
+			return { ...first, query: base.q, corrected: fromFirst, source: primary };
+		}
+	}
+	// Sinon, Open Library (tolérant) fournit le vocabulaire pour corriger la requête.
 	const ol = primary === 'ol' && first ? first : await trySearch('ol', base);
 	const corrected = ol
 		? correctQuery(base.q, [...textsOf(ol), ...(first ? textsOf(first) : [])])
