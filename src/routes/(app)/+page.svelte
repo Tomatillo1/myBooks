@@ -2,7 +2,7 @@
 	import { goto } from '$app/navigation';
 	import { resolve } from '$app/paths';
 	import { page } from '$app/state';
-	import { onMount } from 'svelte';
+	import { onMount, untrack } from 'svelte';
 	import { formatBooks } from '$lib/domain';
 	import { SORT_LABELS, SORTS, VIEWS, type BookSummary, type Entry, type Sort } from '$lib/books';
 	import { saveWithUndo } from '$lib/library.svelte';
@@ -22,7 +22,16 @@
 	let editing = $state<(BookSummary & Entry) | null>(null);
 	let sheet = $state<'sort' | 'filter' | null>(null);
 	// Champ de recherche : suit l'adresse, modifiable par la frappe
-	let q = $derived(data.mode === 'list' ? data.filters.q : '');
+	let q = $state('');
+	/** Dernière recherche envoyée par la frappe : ne pas réécrire le champ pendant qu'on tape. */
+	let sentQ: string | null = null;
+	$effect(() => {
+		const fq = data.mode === 'list' ? data.filters.q : '';
+		untrack(() => {
+			if (fq !== sentQ) q = fq;
+			sentQ = fq;
+		});
+	});
 	let timer: ReturnType<typeof setTimeout> | undefined;
 
 	onMount(() => {
@@ -43,6 +52,7 @@
 
 	/** Change un paramètre de la liste en gardant les autres. */
 	function go(changes: Record<string, string | null>, replace = false) {
+		if ('q' in changes) sentQ = changes.q ?? '';
 		const u = new URL(page.url);
 		for (const [k, v] of Object.entries(changes)) {
 			if (v) u.searchParams.set(k, v);

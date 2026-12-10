@@ -20,11 +20,41 @@ export class CatalogError extends Error {}
 
 const TIMEOUT = 8000;
 
-async function getJson(url: string): Promise<unknown> {
-	const r = await fetch(url, { signal: AbortSignal.timeout(TIMEOUT) });
+/**
+ * Petit cache mémoire (30 min, 300 réponses) : une instance Vercel sert plusieurs requêtes,
+ * donc « Afficher 20 de plus », retour arrière ou même recherche = instantané.
+ */
+const CACHE_TTL = 30 * 60_000;
+const CACHE_MAX = 300;
+const cache = new Map<string, { at: number; data: Promise<unknown> }>();
+
+async function fetchJson(url: string): Promise<unknown> {
+	const r = await fetch(url, {
+		signal: AbortSignal.timeout(TIMEOUT),
+		headers: { 'User-Agent': 'myBooks (https://mybooks-tomatillo.vercel.app)' }
+	});
 	if (r.status === 404) return null;
 	if (!r.ok) throw new CatalogError(`${new URL(url).host} : HTTP ${r.status}`);
 	return r.json();
+}
+
+function getJson(url: string): Promise<unknown> {
+	const hit = cache.get(url);
+	if (hit && Date.now() - hit.at < CACHE_TTL) return hit.data;
+	// Promesse partagée : deux demandes identiques en même temps = un seul appel
+	const data = fetchJson(url);
+	cache.set(url, { at: Date.now(), data });
+	data.catch(() => cache.delete(url));
+	if (cache.size > CACHE_MAX) cache.delete(cache.keys().next().value!);
+	return data;
+}
+
+/** Livres vus dans les résultats Open Library : la fiche s'ouvre sans refaire la recherche lente. */
+const seenOL = new Map<string, BookDetail>();
+function rememberOL(b: BookDetail) {
+	seenOL.delete(b.id);
+	seenOL.set(b.id, b);
+	if (seenOL.size > 2000) seenOL.delete(seenOL.keys().next().value!);
 }
 
 const yearOf = (d: string | null | undefined) => d?.match(/\d{4}/)?.[0] ?? null;
@@ -211,21 +241,26 @@ export async function olSearch(p: SearchParams): Promise<SearchPage> {
 		numFound?: number;
 		docs?: OLDoc[];
 	} | null;
-	return { total: d?.numFound ?? 0, items: (d?.docs ?? []).map(fromOL) };
+	const items = (d?.docs ?? []).map(fromOL);
+	items.forEach(rememberOL);
+	return { total: d?.numFound ?? 0, items };
 }
 
 export async function olGet(workId: string): Promise<BookDetail | null> {
+	const known = seenOL.get(`ol_${workId}`);
 	const [s, w] = await Promise.all([
-		getJson(
-			`https://openlibrary.org/search.json?q=key:${encodeURIComponent(`/works/${workId}`)}&fields=${OL_FIELDS}&limit=1&lang=fr`
-		) as Promise<{ docs?: OLDoc[] } | null>,
+		known
+			? Promise.resolve({ docs: [] })
+			: (getJson(
+					`https://openlibrary.org/search.json?q=key:${encodeURIComponent(`/works/${workId}`)}&fields=${OL_FIELDS}&limit=1&lang=fr`
+				) as Promise<{ docs?: OLDoc[] } | null>),
 		getJson(`https://openlibrary.org/works/${workId}.json`) as Promise<{
 			description?: string | { value?: string };
 		} | null>
 	]);
 	const doc = s?.docs?.[0];
-	if (!doc) return null;
-	const book = fromOL(doc);
+	if (!known && !doc) return null;
+	const book = known ? { ...known } : fromOL(doc!);
 	const desc = typeof w?.description === 'string' ? w.description : w?.description?.value;
 	book.description = desc?.trim() || null;
 	return book;

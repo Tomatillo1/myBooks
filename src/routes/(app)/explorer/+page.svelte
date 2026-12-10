@@ -25,15 +25,40 @@
 	let recent = $state<string[]>([]);
 	let timer: ReturnType<typeof setTimeout> | undefined;
 
-	// Résultats serveur → état local (complété par « Afficher 20 de plus »)
+	type Loaded = Awaited<NonNullable<PageProps['data']['result']>>;
+	let result = $state<Loaded | null>(null);
+	let pending = $state(false);
+	let failed = $state(false);
+	/** Dernière requête envoyée par la frappe : ne pas réécrire le champ pendant qu'on tape. */
+	let sentQ: string | null = null;
+
+	// Résultats serveur (arrivent après l'affichage) → état local, complété par « Afficher 20 de plus »
 	$effect(() => {
 		const d = data;
 		untrack(() => {
-			q = d.params.q;
-			items = d.result?.items ?? [];
-			entries = { ...d.entries };
-			tab = 'books';
-			if (d.params.q && d.result?.items.length) remember(d.result.corrected ?? d.params.q);
+			if (d.params.q !== sentQ) q = d.params.q;
+			sentQ = d.params.q;
+			failed = false;
+			if (!d.result) {
+				result = null;
+				items = [];
+				pending = false;
+				return;
+			}
+			pending = true;
+			const p = d.result;
+			p.then((r) => {
+				if (data.result !== p) return; // une recherche plus récente a pris le relais
+				result = r;
+				items = r.items;
+				entries = { ...r.entries };
+				tab = 'books';
+				pending = false;
+			}).catch(() => {
+				if (data.result !== p) return;
+				pending = false;
+				failed = true;
+			});
 		});
 	});
 
@@ -64,6 +89,7 @@
 
 	/** Met à jour l'adresse : le serveur relance la recherche. */
 	function go(changes: Record<string, string>, replace = false) {
+		if ('q' in changes) sentQ = changes.q;
 		const u = new URL(page.url);
 		for (const [k, v] of Object.entries(changes)) {
 			if (v) u.searchParams.set(k, v);
@@ -86,14 +112,14 @@
 	}
 
 	async function more() {
-		if (!data.result) return;
+		if (!result) return;
 		loadingMore = true;
 		const u = new URLSearchParams({
-			q: data.result.query,
+			q: result.query,
 			type: data.params.type,
 			lang: data.params.lang,
 			sort: data.params.sort,
-			src: data.result.source,
+			src: result.source,
 			start: String(items.length)
 		});
 		try {
@@ -109,9 +135,9 @@
 		}
 	}
 
-	const total = $derived(data.result?.total ?? 0);
+	const total = $derived(result?.total ?? 0);
 	const canMore = $derived(
-		!!data.result && items.length < total && items.length < data.max && items.length % 20 === 0
+		!!result && items.length < total && items.length < data.max && items.length % 20 === 0
 	);
 	const authors = $derived.by(() => {
 		const m: Record<string, number> = {};
@@ -133,7 +159,9 @@
 		onsubmit={(e) => {
 			e.preventDefault();
 			clearTimeout(timer);
+			remember(q);
 			go({ q: q.trim() });
+			(document.activeElement as HTMLElement | null)?.blur(); // ferme le clavier
 		}}
 	>
 		<Icon name="search" />
@@ -190,10 +218,12 @@
 		</div>
 	{:else if data.result}
 		<p class="corrected">
-			{#if data.result.corrected}Corrigé en <b>{data.result.corrected}</b>&nbsp;·
-			{/if}{total > 0
-				? `${total.toLocaleString('fr-FR')} livre${total > 1 ? 's' : ''}`
-				: 'Aucun livre'}
+			{#if pending}<span class="searching">Recherche…</span>
+			{:else if failed}Le catalogue ne répond pas, réessaie dans un instant.
+			{:else if result}{#if result.corrected}Corrigé en <b>{result.corrected}</b>&nbsp;·
+				{/if}{total > 0
+					? `${total.toLocaleString('fr-FR')} livre${total > 1 ? 's' : ''}`
+					: 'Aucun livre'}{/if}
 		</p>
 
 		<nav class="tabs" aria-label="Type de résultats">
@@ -246,8 +276,14 @@
 		</div>
 
 		{#if tab === 'books'}
-			{#if items.length}
-				<div style="margin-top:6px">
+			{#if pending && !items.length}
+				<div style="margin-top:6px" aria-hidden="true">
+					{#each [0, 1, 2, 3, 4, 5] as i (i)}
+						<div class="book-row skeleton-row"><span></span><span></span></div>
+					{/each}
+				</div>
+			{:else if items.length}
+				<div style="margin-top:6px" class:stale={pending}>
 					{#each items as book (book.id)}
 						<BookRow {book} entry={entries[book.id] ?? null} onedit={() => (editing = book)} />
 					{/each}
@@ -264,7 +300,7 @@
 						</p>
 					{/if}
 				</div>
-			{:else}
+			{:else if !failed}
 				<div class="empty">
 					<div class="big-icon"><Icon name="search" /></div>
 					<h3>On ne trouve pas ce livre</h3>

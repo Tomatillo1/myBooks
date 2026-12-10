@@ -2581,3 +2581,34 @@
 		position: relative;
 	}
 }
+@layer components {
+	/* Chargement des résultats */
+	.searching {
+		animation: pulse 1.2s ease-in-out infinite;
+	}
+	.stale {
+		opacity: 0.5;
+		transition: opacity 0.2s;
+	}
+	.skeleton-row span:first-child {
+		flex: none;
+		width: 50px;
+		height: 75px;
+		border-radius: 3px;
+		background: var(--surface);
+		animation: pulse 1.2s ease-in-out infinite;
+	}
+	.skeleton-row span:last-child {
+		flex: 1;
+		height: 14px;
+		max-width: 60%;
+		border-radius: 7px;
+		background: var(--surface);
+		animation: pulse 1.2s ease-in-out infinite;
+	}
+	@keyframes pulse {
+		50% {
+			opacity: 0.45;
+		}
+	}
+}

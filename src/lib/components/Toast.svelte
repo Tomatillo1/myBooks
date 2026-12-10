@@ -1,6 +1,13 @@
 <script lang="ts">
 	import { toast, hideToast } from '$lib/toast.svelte';
 	import Icon from './Icon.svelte';
+
+	/** Lit l'action AVANT de masquer le toast (sinon elle est déjà effacée). */
+	function undo() {
+		const run = toast.current?.action?.run;
+		hideToast();
+		run?.();
+	}
 </script>
 
 {#if toast.current}
@@ -12,8 +19,7 @@
 					>{/if}</span
 			>
 			{#if toast.current.action}
-				{@const a = toast.current.action}
-				<button type="button" onclick={() => (hideToast(), a.run())}>{a.label}</button>
+				<button type="button" onclick={undo}>{toast.current.action.label}</button>
 			{/if}
 		</div>
 	{/key}
