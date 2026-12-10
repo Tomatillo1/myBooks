@@ -17,7 +17,7 @@ ICONS = {
     'check-circle': 'check-circle', 'x-circle': 'x-circle', 'trophy': 'trophy', 'target': 'target',
     'quotes': 'quotes', 'chart': 'chart-bar', 'import': 'download-simple', 'grid': 'squares-four',
     'rows': 'rows', 'flashlight': 'flashlight', 'external': 'arrow-up-right', 'warning': 'warning',
-    'sparkle': 'compass', 'feed': 'newspaper', 'paper-plane': 'paper-plane-tilt',
+    'feed': 'newspaper', 'paper-plane': 'paper-plane-tilt', 'dots': 'dots-three',
 }
 FILL = {'heart', 'books', 'users', 'user-circle', 'star', 'star-half', 'search', 'bookmark', 'folder', 'check-circle'}
 

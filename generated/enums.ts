@@ -9,7 +9,11 @@
 * 🟢 You can import this file directly.
 */
 
+export const ReadingStatus = {
+  A_LIRE: 'A_LIRE',
+  EN_COURS: 'EN_COURS',
+  LU: 'LU',
+  ABANDONNE: 'ABANDONNE'
+} as const
 
-
-// This file is empty because there are no enums in the schema.
-export {}
+export type ReadingStatus = (typeof ReadingStatus)[keyof typeof ReadingStatus]

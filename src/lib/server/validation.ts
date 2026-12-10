@@ -1,5 +1,6 @@
 import { z } from 'zod';
 import { PASSWORD_MAX, isPasswordValid } from '$lib/rules/password';
+import { BOOK_ID_RE, SORTS, STATUSES, VIEWS, type ListFilters, type ViewSlug } from '$lib/books';
 
 export const USERNAME_RE = /^[A-Za-z0-9_]{3,20}$/;
 
@@ -80,4 +81,55 @@ export function fieldErrors(error: z.ZodError): Record<string, string> {
 		out[key] ??= issue.message;
 	}
 	return out;
+}
+
+// ---------------------------------------------------------------------
+// Livres
+// ---------------------------------------------------------------------
+export const bookIdSchema = z.string().regex(BOOK_ID_RE);
+
+export const entrySchema = z.object({
+	bookId: bookIdSchema,
+	status: z.enum(STATUSES).nullable(),
+	owned: z.boolean(),
+	wishlist: z.boolean()
+});
+
+const exploreSchema = z.object({
+	q: z.string().trim().max(120).catch(''),
+	type: z.enum(['all', 'title', 'author', 'isbn']).catch('all'),
+	lang: z.enum(['fr', 'all']).catch('fr'),
+	sort: z.enum(['relevance', 'newest']).catch('relevance')
+});
+export type ExploreParams = z.infer<typeof exploreSchema>;
+
+/** Paramètres de recherche d'Explorer (valeurs invalides remplacées par les valeurs par défaut). */
+export function parseExplore(params: URLSearchParams): ExploreParams {
+	return exploreSchema.parse({
+		q: params.get('q') ?? '',
+		type: params.get('type') ?? undefined,
+		lang: params.get('lang') ?? undefined,
+		sort: params.get('sort') ?? undefined
+	});
+}
+
+const listSchema = z.object({
+	view: z.enum(VIEWS.map((v) => v.slug) as [ViewSlug, ...ViewSlug[]]).catch('tous'),
+	q: z.string().trim().max(80).catch(''),
+	sort: z.enum(SORTS).catch('added'),
+	order: z.enum(['asc', 'desc']).catch('desc'),
+	genre: z.string().trim().min(1).max(80).nullable().catch(null),
+	lang: z.string().trim().min(2).max(8).nullable().catch(null)
+});
+
+/** Filtres d'une liste de ma bibliothèque (« /?vue=lu&sort=title… »). */
+export function parseList(params: URLSearchParams): ListFilters {
+	return listSchema.parse({
+		view: params.get('vue') ?? undefined,
+		q: params.get('q') ?? '',
+		sort: params.get('sort') ?? undefined,
+		order: params.get('order') ?? undefined,
+		genre: params.get('genre'),
+		lang: params.get('lang')
+	});
 }

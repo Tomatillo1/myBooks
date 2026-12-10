@@ -7,7 +7,7 @@ export class DomainError extends Error {
 		super(message);
 	}
 }
-export const notFound = (m = 'Set introuvable') => new DomainError(404, m);
+export const notFound = (m = 'Livre introuvable') => new DomainError(404, m);
 export const conflict = (m: string) => new DomainError(409, m);
 
 export function isUniqueViolation(e: unknown): boolean {

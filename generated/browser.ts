@@ -37,3 +37,15 @@ export type PasswordResetToken = Prisma.PasswordResetTokenModel
  * 
  */
 export type RateLimit = Prisma.RateLimitModel
+/**
+ * Model Book
+ * Fiche d'un livre, copiée depuis le catalogue (Google Books ou Open Library) au premier ajout.
+ * id = « g_<id Google> » ou « ol_<id Open Library> » (sert aussi dans l'adresse /livres/<id>).
+ */
+export type Book = Prisma.BookModel
+/**
+ * Model UserBook
+ * Un livre dans la bibliothèque d'un utilisateur. Supprimé dès qu'il n'a plus ni statut,
+ * ni « Possédé », ni « Wishlist » (les dossiers arriveront à l'étape 2).
+ */
+export type UserBook = Prisma.UserBookModel

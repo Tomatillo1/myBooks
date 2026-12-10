@@ -31,6 +31,7 @@ model User {
 
   sessions        Session[]
   resetTokens     PasswordResetToken[]
+  books           UserBook[]
 }
 
 // ==============================
@@ -73,4 +74,61 @@ model RateLimit {
   resetAt DateTime
 
   @@index([resetAt])
+}
+
+
+// ==============================
+// LIVRES
+// ==============================
+/// Statut de lecture (facultatif : un livre peut être seulement possédé ou en wishlist)
+enum ReadingStatus {
+  A_LIRE
+  EN_COURS
+  LU
+  ABANDONNE
+}
+
+/// Fiche d'un livre, copiée depuis le catalogue (Google Books ou Open Library) au premier ajout.
+/// id = « g_<id Google> » ou « ol_<id Open Library> » (sert aussi dans l'adresse /livres/<id>).
+model Book {
+  id            String   @id
+  isbn13        String?
+  isbn10        String?
+  title         String
+  subtitle      String?
+  authors       String[]
+  publisher     String?
+  publishedDate String?
+  pageCount     Int?
+  description   String?
+  categories    String[]
+  language      String?
+  coverUrl      String?
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  entries UserBook[]
+
+  @@index([isbn13])
+}
+
+/// Un livre dans la bibliothèque d'un utilisateur. Supprimé dès qu'il n'a plus ni statut,
+/// ni « Possédé », ni « Wishlist » (les dossiers arriveront à l'étape 2).
+model UserBook {
+  id              String         @id @default(cuid())
+  userId          String
+  bookId          String
+  status          ReadingStatus?
+  owned           Boolean        @default(false)
+  wishlist        Boolean        @default(false)
+  statusChangedAt DateTime?
+  addedAt         DateTime       @default(now())
+  updatedAt       DateTime       @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  book Book @relation(fields: [bookId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, bookId])
+  @@index([userId, status])
+  @@index([userId, addedAt])
 }

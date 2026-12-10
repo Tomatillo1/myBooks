@@ -54,7 +54,9 @@ export const ModelName = {
   User: 'User',
   Session: 'Session',
   PasswordResetToken: 'PasswordResetToken',
-  RateLimit: 'RateLimit'
+  RateLimit: 'RateLimit',
+  Book: 'Book',
+  UserBook: 'UserBook'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -118,6 +120,42 @@ export const RateLimitScalarFieldEnum = {
 } as const
 
 export type RateLimitScalarFieldEnum = (typeof RateLimitScalarFieldEnum)[keyof typeof RateLimitScalarFieldEnum]
+
+
+export const BookScalarFieldEnum = {
+  id: 'id',
+  isbn13: 'isbn13',
+  isbn10: 'isbn10',
+  title: 'title',
+  subtitle: 'subtitle',
+  authors: 'authors',
+  publisher: 'publisher',
+  publishedDate: 'publishedDate',
+  pageCount: 'pageCount',
+  description: 'description',
+  categories: 'categories',
+  language: 'language',
+  coverUrl: 'coverUrl',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type BookScalarFieldEnum = (typeof BookScalarFieldEnum)[keyof typeof BookScalarFieldEnum]
+
+
+export const UserBookScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  bookId: 'bookId',
+  status: 'status',
+  owned: 'owned',
+  wishlist: 'wishlist',
+  statusChangedAt: 'statusChangedAt',
+  addedAt: 'addedAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type UserBookScalarFieldEnum = (typeof UserBookScalarFieldEnum)[keyof typeof UserBookScalarFieldEnum]
 
 
 export const SortOrder = {
