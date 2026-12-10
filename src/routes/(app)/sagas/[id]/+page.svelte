@@ -14,7 +14,7 @@
 	let adding = $state<BookSummary | null>(null);
 	let sagaOpen = $state<string | null>(null);
 
-	const have = $derived(data.tomes.filter((t) => t.entry).length);
+	const wished = $derived(data.tomes.filter((t) => t.entry?.wishlist).length);
 	const read = $derived(data.tomes.filter((t) => t.entry?.status === 'LU').length);
 	const owned = $derived(data.tomes.filter((t) => t.entry?.owned).length);
 	const missing = $derived(data.tomes.filter((t) => !t.entry && t.book).length);
@@ -41,7 +41,7 @@
 	<div class="saga-stats">
 		<div><b>{read}/{data.saga.total}</b><span>lus</span></div>
 		<div><b>{owned}/{data.saga.total}</b><span>possédés</span></div>
-		<div><b>{have}/{data.saga.total}</b><span>chez moi</span></div>
+		<div><b>{wished}/{data.saga.total}</b><span>wishlist</span></div>
 	</div>
 	<span class="progress big"><span style:width="{(read / data.saga.total) * 100}%"></span></span>
 

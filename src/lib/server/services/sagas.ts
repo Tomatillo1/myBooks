@@ -58,6 +58,21 @@ async function positionByTitle(sagaId: string, title: string): Promise<number | 
 	return hits[0]?.position ?? null;
 }
 
+/** Tome d'une saga déjà en base dont le titre est contenu dans celui du livre (même auteur). */
+async function knownVolume(book: BookRef): Promise<{ sagaId: string; position: number } | null> {
+	const sn = book.authors[0] ? surname(book.authors[0]) : '';
+	if (!sn) return null;
+	const t = normalize(book.title);
+	const vols = await prisma.sagaVolume.findMany({
+		where: { saga: { author: { contains: sn, mode: 'insensitive' } } },
+		select: { sagaId: true, position: true, title: true }
+	});
+	const hit = vols
+		.filter((v) => normalize(v.title).length >= 6 && t.includes(normalize(v.title)))
+		.sort((a, b) => b.title.length - a.title.length)[0];
+	return hit ? { sagaId: hit.sagaId, position: hit.position } : null;
+}
+
 /**
  * Saga d'un livre du catalogue, calculée une fois puis gardée en base.
  * Les erreurs Wikidata ne sont pas enregistrées (on réessaiera plus tard).
@@ -68,6 +83,17 @@ export async function resolveBookSaga(
 	const row = await prisma.bookSaga.findUnique({ where: { bookId: book.id } });
 	if (row?.sagaId) return { sagaId: row.sagaId, position: row.position };
 	if (row && row.checkedAt > daysAgo(RECHECK_DAYS)) return null;
+
+	// Édition absente de Wikidata : son titre contient-il celui d'un tome déjà connu (même auteur) ?
+	const known = await knownVolume(book);
+	if (known) {
+		await prisma.bookSaga.upsert({
+			where: { bookId: book.id },
+			create: { bookId: book.id, ...known },
+			update: { ...known, checkedAt: new Date() }
+		});
+		return known;
+	}
 
 	const found = await findSaga(book.title, book.authors[0] ?? null);
 	const ok = found ? await ensureSaga(found.qid) : false;
