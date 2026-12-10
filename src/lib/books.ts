@@ -93,7 +93,8 @@ export function shopLinks(b: Pick<BookSummary, 'isbn13' | 'title' | 'authors'>) 
 	];
 }
 
-export function babelioLink(b: Pick<BookSummary, 'isbn13' | 'title' | 'authors'>) {
-	const q = encodeURIComponent(b.isbn13 ?? `${b.title} ${b.authors[0] ?? ''}`.trim());
-	return `https://www.babelio.com/resrecherche.php?Recherche=${q}`;
+/** Secours si la page Babelio n'est pas trouvée : recherche Google limitée à babelio.com. */
+export function babelioLink(b: Pick<BookSummary, 'title' | 'authors'>) {
+	const q = encodeURIComponent(`site:babelio.com ${b.title} ${b.authors[0] ?? ''}`.trim());
+	return `https://www.google.com/search?q=${q}`;
 }

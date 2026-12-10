@@ -1,14 +1,7 @@
 <script lang="ts">
 	import { resolve } from '$app/paths';
 	import { navMemory } from '$lib/nav-memory.svelte';
-	import {
-		STATUS_META,
-		authorsLabel,
-		babelioLink,
-		shopLinks,
-		type BookSummary,
-		type Entry
-	} from '$lib/books';
+	import { STATUS_META, authorsLabel, shopLinks, type BookSummary, type Entry } from '$lib/books';
 	import { saveWithUndo } from '$lib/library.svelte';
 	import AddSheet from '$lib/components/AddSheet.svelte';
 	import BookTile from '$lib/components/BookTile.svelte';
@@ -133,9 +126,9 @@
 	{#if b.description}
 		<div class="section-head"><h2>Résumé</h2></div>
 		<p class="fiche-text" class:clamped={!expanded}>{b.description}</p>
-		{#if !expanded && b.description.length > 280}
-			<button class="more-link" type="button" onclick={() => (expanded = true)}
-				>Lire la suite</button
+		{#if b.description.length > 280}
+			<button class="more-link" type="button" onclick={() => (expanded = !expanded)}
+				>{expanded ? 'Réduire' : 'Lire la suite'}</button
 			>
 		{/if}
 	{/if}
@@ -215,8 +208,11 @@
 		{/each}
 	</div>
 	<!-- eslint-disable-next-line svelte/no-navigation-without-resolve -- lien externe -->
-	<a class="btn btn-link" href={babelioLink(b)} target="_blank" rel="noopener noreferrer"
-		>Voir les avis sur Babelio<Icon name="external" /></a
+	<a
+		class="btn btn-link"
+		href={resolve(`/livres/${b.id}/babelio`)}
+		target="_blank"
+		rel="noopener noreferrer">Voir les avis sur Babelio<Icon name="external" /></a
 	>
 </main>
 

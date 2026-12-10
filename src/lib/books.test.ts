@@ -20,8 +20,8 @@ describe('règles des livres', () => {
 		const withIsbn = { isbn13: '9782070584642', title: 'Harry Potter', authors: ['J.K. Rowling'] };
 		expect(shopLinks(withIsbn).map((s) => s.label)).toEqual(['Fnac', 'Cultura', 'Amazon']);
 		expect(shopLinks(withIsbn)[0].href).toContain('9782070584642');
-		expect(babelioLink({ isbn13: null, title: 'Dune', authors: ['Frank Herbert'] })).toContain(
-			'Dune%20Frank%20Herbert'
+		expect(babelioLink({ title: 'Dune', authors: ['Frank Herbert'] })).toContain(
+			'site%3Ababelio.com%20Dune%20Frank%20Herbert'
 		);
 	});
 });
