@@ -19,7 +19,8 @@ ICONS = {
     'rows': 'rows', 'flashlight': 'flashlight', 'external': 'arrow-up-right', 'warning': 'warning',
     'feed': 'newspaper', 'paper-plane': 'paper-plane-tilt', 'dots': 'dots-three',
     'square': 'square', 'check-square': 'check-square', 'lock-open': 'lock-simple-open',
-    'shelf': 'books', 'undo': 'arrow-counter-clockwise',
+    'shelf': 'books', 'undo': 'arrow-counter-clockwise', 'image': 'image', 'minus': 'minus',
+    'keyboard': 'keyboard', 'speaker': 'speaker-high', 'speaker-off': 'speaker-slash',
 }
 # Icônes des dossiers (préfixe f-)
 FOLDER = {
@@ -33,7 +34,7 @@ FOLDER = {
     'briefcase': 'briefcase', 'game': 'game-controller', 'detective': 'detective', 'mask': 'mask-happy',
 }
 ICONS.update({f'f-{k}': v for k, v in FOLDER.items()})
-FILL = {'check-square', 'heart', 'books', 'users', 'user-circle', 'star', 'star-half', 'search', 'bookmark', 'folder', 'check-circle'}
+FILL = {'flashlight', 'check-square', 'heart', 'books', 'users', 'user-circle', 'star', 'star-half', 'search', 'bookmark', 'folder', 'check-circle'}
 
 
 def inner(kind, name):

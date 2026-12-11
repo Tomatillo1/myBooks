@@ -6,6 +6,7 @@
 import type { BookSummary, Status, Visibility } from '$lib/books';
 import { ensureBook } from '$lib/server/books/catalog';
 import { DomainError, notFound } from '$lib/server/errors';
+import { dropImage, imageUrl, ownImage } from '$lib/server/images';
 import { prisma } from '$lib/server/prisma';
 import {
 	challengePace,
@@ -66,11 +67,14 @@ const toQuote = (q: {
 	id: string;
 	text: string;
 	page: number | null;
+	imageId: string | null;
 	createdAt: Date;
 }): QuoteItem => ({
 	id: q.id,
 	text: q.text,
 	page: q.page,
+	imageId: q.imageId,
+	imageUrl: q.imageId ? imageUrl(q.imageId) : null,
 	createdAt: q.createdAt.toISOString()
 });
 
@@ -238,23 +242,30 @@ export async function finishBook(
 // ---------------------------------------------------------------------
 // Citations
 // ---------------------------------------------------------------------
-type QuoteInput = { text: string; page: number | null };
+type QuoteInput = { text: string; page: number | null; imageId: string | null };
 
 export async function addQuote(userId: string, bookId: string, q: QuoteInput) {
 	await mustHaveBook(bookId);
 	if ((await prisma.quote.count({ where: { userId, bookId } })) >= MAX_QUOTES)
 		throw new DomainError(409, `${MAX_QUOTES} citations maximum par livre`);
-	return toQuote(await prisma.quote.create({ data: { userId, bookId, ...q } }));
+	const imageId = await ownImage(userId, q.imageId, 'QUOTE');
+	return toQuote(await prisma.quote.create({ data: { userId, bookId, ...q, imageId } }));
 }
 
 export async function updateQuote(userId: string, id: string, q: QuoteInput) {
-	const res = await prisma.quote.updateMany({ where: { id, userId }, data: q });
-	if (!res.count) throw notFound('Citation introuvable');
+	const before = await prisma.quote.findFirst({ where: { id, userId }, select: { imageId: true } });
+	if (!before) throw notFound('Citation introuvable');
+	const imageId =
+		q.imageId === before.imageId ? before.imageId : await ownImage(userId, q.imageId, 'QUOTE');
+	await prisma.quote.update({ where: { id }, data: { ...q, imageId } });
+	if (before.imageId !== imageId) await dropImage(userId, before.imageId);
 }
 
 export async function deleteQuote(userId: string, id: string) {
-	const res = await prisma.quote.deleteMany({ where: { id, userId } });
-	if (!res.count) throw notFound('Citation introuvable');
+	const before = await prisma.quote.findFirst({ where: { id, userId }, select: { imageId: true } });
+	if (!before) throw notFound('Citation introuvable');
+	await prisma.quote.delete({ where: { id } });
+	await dropImage(userId, before.imageId);
 }
 
 export type QuoteWithBook = QuoteItem & { book: BookSummary };

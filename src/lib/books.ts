@@ -108,6 +108,9 @@ export type FolderSummary = {
 	icon: string;
 	color: string;
 	visibility: Visibility;
+	/** Image perso (remplace l'icône) */
+	imageId: string | null;
+	imageUrl: string | null;
 	count: number;
 };
 
@@ -204,8 +207,8 @@ export type SagaProgress = {
 /** Lien vers une saga : /sagas/<id sans préfixe>. */
 export const sagaSlug = (id: string) => id.replace(/^wd_/, '');
 
-/** Identifiant de livre accepté dans les adresses : g_<id Google> ou ol_<id Open Library>. */
-export const BOOK_ID_RE = /^(g_[A-Za-z0-9_-]{4,40}|ol_OL\d{1,12}[WM])$/;
+/** Identifiant de livre : g_<id Google>, ol_<id Open Library> ou m_<id> (ajouté à la main). */
+export const BOOK_ID_RE = /^(g_[A-Za-z0-9_-]{4,40}|ol_OL\d{1,12}[WM]|m_[a-z0-9]{20,32})$/;
 
 export const authorsLabel = (a: string[]) => (a.length ? a.join(', ') : 'Auteur inconnu');
 
@@ -224,3 +227,22 @@ export function babelioLink(b: Pick<BookSummary, 'title' | 'authors'>) {
 	const q = encodeURIComponent(`site:babelio.com ${b.title} ${b.authors[0] ?? ''}`.trim());
 	return `https://www.google.com/search?q=${q}`;
 }
+
+/** Formulaire d'ajout manuel : valeurs de départ (vide, ISBN scanné, ou fiche à modifier). */
+export type ManualInitial = {
+	id?: string;
+	title: string;
+	subtitle: string | null;
+	authors: string[];
+	isbn: string | null;
+	publisher: string | null;
+	year: number | null;
+	pageCount: number | null;
+	genre: string | null;
+	description: string | null;
+	language: 'fr' | 'en' | 'es' | 'de' | 'it' | 'other';
+	coverImageId: string | null;
+	coverUrl: string | null;
+	saga: { id: string; name: string; position: number } | null;
+};
+export type SagaChoice = { id: string; name: string; author: string | null; total: number };

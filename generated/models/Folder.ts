@@ -31,6 +31,7 @@ export type FolderMinAggregateOutputType = {
   icon: string | null
   color: string | null
   visibility: $Enums.Visibility | null
+  imageId: string | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -42,6 +43,7 @@ export type FolderMaxAggregateOutputType = {
   icon: string | null
   color: string | null
   visibility: $Enums.Visibility | null
+  imageId: string | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -53,6 +55,7 @@ export type FolderCountAggregateOutputType = {
   icon: number
   color: number
   visibility: number
+  imageId: number
   createdAt: number
   updatedAt: number
   _all: number
@@ -66,6 +69,7 @@ export type FolderMinAggregateInputType = {
   icon?: true
   color?: true
   visibility?: true
+  imageId?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -77,6 +81,7 @@ export type FolderMaxAggregateInputType = {
   icon?: true
   color?: true
   visibility?: true
+  imageId?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -88,6 +93,7 @@ export type FolderCountAggregateInputType = {
   icon?: true
   color?: true
   visibility?: true
+  imageId?: true
   createdAt?: true
   updatedAt?: true
   _all?: true
@@ -172,6 +178,7 @@ export type FolderGroupByOutputType = {
   icon: string
   color: string
   visibility: $Enums.Visibility
+  imageId: string | null
   createdAt: Date
   updatedAt: Date
   _count: FolderCountAggregateOutputType | null
@@ -204,6 +211,7 @@ export type FolderWhereInput = {
   icon?: Prisma.StringFilter<"Folder"> | string
   color?: Prisma.StringFilter<"Folder"> | string
   visibility?: Prisma.EnumVisibilityFilter<"Folder"> | $Enums.Visibility
+  imageId?: Prisma.StringNullableFilter<"Folder"> | string | null
   createdAt?: Prisma.DateTimeFilter<"Folder"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Folder"> | Date | string
   user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
@@ -217,6 +225,7 @@ export type FolderOrderByWithRelationInput = {
   icon?: Prisma.SortOrder
   color?: Prisma.SortOrder
   visibility?: Prisma.SortOrder
+  imageId?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   user?: Prisma.UserOrderByWithRelationInput
@@ -233,6 +242,7 @@ export type FolderWhereUniqueInput = Prisma.AtLeast<{
   icon?: Prisma.StringFilter<"Folder"> | string
   color?: Prisma.StringFilter<"Folder"> | string
   visibility?: Prisma.EnumVisibilityFilter<"Folder"> | $Enums.Visibility
+  imageId?: Prisma.StringNullableFilter<"Folder"> | string | null
   createdAt?: Prisma.DateTimeFilter<"Folder"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Folder"> | Date | string
   user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
@@ -246,6 +256,7 @@ export type FolderOrderByWithAggregationInput = {
   icon?: Prisma.SortOrder
   color?: Prisma.SortOrder
   visibility?: Prisma.SortOrder
+  imageId?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   _count?: Prisma.FolderCountOrderByAggregateInput
@@ -263,6 +274,7 @@ export type FolderScalarWhereWithAggregatesInput = {
   icon?: Prisma.StringWithAggregatesFilter<"Folder"> | string
   color?: Prisma.StringWithAggregatesFilter<"Folder"> | string
   visibility?: Prisma.EnumVisibilityWithAggregatesFilter<"Folder"> | $Enums.Visibility
+  imageId?: Prisma.StringNullableWithAggregatesFilter<"Folder"> | string | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Folder"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"Folder"> | Date | string
 }
@@ -273,6 +285,7 @@ export type FolderCreateInput = {
   icon: string
   color: string
   visibility?: $Enums.Visibility
+  imageId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   user: Prisma.UserCreateNestedOneWithoutFoldersInput
@@ -286,6 +299,7 @@ export type FolderUncheckedCreateInput = {
   icon: string
   color: string
   visibility?: $Enums.Visibility
+  imageId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   books?: Prisma.FolderBookUncheckedCreateNestedManyWithoutFolderInput
@@ -297,6 +311,7 @@ export type FolderUpdateInput = {
   icon?: Prisma.StringFieldUpdateOperationsInput | string
   color?: Prisma.StringFieldUpdateOperationsInput | string
   visibility?: Prisma.EnumVisibilityFieldUpdateOperationsInput | $Enums.Visibility
+  imageId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   user?: Prisma.UserUpdateOneRequiredWithoutFoldersNestedInput
@@ -310,6 +325,7 @@ export type FolderUncheckedUpdateInput = {
   icon?: Prisma.StringFieldUpdateOperationsInput | string
   color?: Prisma.StringFieldUpdateOperationsInput | string
   visibility?: Prisma.EnumVisibilityFieldUpdateOperationsInput | $Enums.Visibility
+  imageId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   books?: Prisma.FolderBookUncheckedUpdateManyWithoutFolderNestedInput
@@ -322,6 +338,7 @@ export type FolderCreateManyInput = {
   icon: string
   color: string
   visibility?: $Enums.Visibility
+  imageId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -332,6 +349,7 @@ export type FolderUpdateManyMutationInput = {
   icon?: Prisma.StringFieldUpdateOperationsInput | string
   color?: Prisma.StringFieldUpdateOperationsInput | string
   visibility?: Prisma.EnumVisibilityFieldUpdateOperationsInput | $Enums.Visibility
+  imageId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -343,6 +361,7 @@ export type FolderUncheckedUpdateManyInput = {
   icon?: Prisma.StringFieldUpdateOperationsInput | string
   color?: Prisma.StringFieldUpdateOperationsInput | string
   visibility?: Prisma.EnumVisibilityFieldUpdateOperationsInput | $Enums.Visibility
+  imageId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -364,6 +383,7 @@ export type FolderCountOrderByAggregateInput = {
   icon?: Prisma.SortOrder
   color?: Prisma.SortOrder
   visibility?: Prisma.SortOrder
+  imageId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -375,6 +395,7 @@ export type FolderMaxOrderByAggregateInput = {
   icon?: Prisma.SortOrder
   color?: Prisma.SortOrder
   visibility?: Prisma.SortOrder
+  imageId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -386,6 +407,7 @@ export type FolderMinOrderByAggregateInput = {
   icon?: Prisma.SortOrder
   color?: Prisma.SortOrder
   visibility?: Prisma.SortOrder
+  imageId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -461,6 +483,7 @@ export type FolderCreateWithoutUserInput = {
   icon: string
   color: string
   visibility?: $Enums.Visibility
+  imageId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   books?: Prisma.FolderBookCreateNestedManyWithoutFolderInput
@@ -472,6 +495,7 @@ export type FolderUncheckedCreateWithoutUserInput = {
   icon: string
   color: string
   visibility?: $Enums.Visibility
+  imageId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   books?: Prisma.FolderBookUncheckedCreateNestedManyWithoutFolderInput
@@ -513,6 +537,7 @@ export type FolderScalarWhereInput = {
   icon?: Prisma.StringFilter<"Folder"> | string
   color?: Prisma.StringFilter<"Folder"> | string
   visibility?: Prisma.EnumVisibilityFilter<"Folder"> | $Enums.Visibility
+  imageId?: Prisma.StringNullableFilter<"Folder"> | string | null
   createdAt?: Prisma.DateTimeFilter<"Folder"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Folder"> | Date | string
 }
@@ -523,6 +548,7 @@ export type FolderCreateWithoutBooksInput = {
   icon: string
   color: string
   visibility?: $Enums.Visibility
+  imageId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   user: Prisma.UserCreateNestedOneWithoutFoldersInput
@@ -535,6 +561,7 @@ export type FolderUncheckedCreateWithoutBooksInput = {
   icon: string
   color: string
   visibility?: $Enums.Visibility
+  imageId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -561,6 +588,7 @@ export type FolderUpdateWithoutBooksInput = {
   icon?: Prisma.StringFieldUpdateOperationsInput | string
   color?: Prisma.StringFieldUpdateOperationsInput | string
   visibility?: Prisma.EnumVisibilityFieldUpdateOperationsInput | $Enums.Visibility
+  imageId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   user?: Prisma.UserUpdateOneRequiredWithoutFoldersNestedInput
@@ -573,6 +601,7 @@ export type FolderUncheckedUpdateWithoutBooksInput = {
   icon?: Prisma.StringFieldUpdateOperationsInput | string
   color?: Prisma.StringFieldUpdateOperationsInput | string
   visibility?: Prisma.EnumVisibilityFieldUpdateOperationsInput | $Enums.Visibility
+  imageId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -583,6 +612,7 @@ export type FolderCreateManyUserInput = {
   icon: string
   color: string
   visibility?: $Enums.Visibility
+  imageId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -593,6 +623,7 @@ export type FolderUpdateWithoutUserInput = {
   icon?: Prisma.StringFieldUpdateOperationsInput | string
   color?: Prisma.StringFieldUpdateOperationsInput | string
   visibility?: Prisma.EnumVisibilityFieldUpdateOperationsInput | $Enums.Visibility
+  imageId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   books?: Prisma.FolderBookUpdateManyWithoutFolderNestedInput
@@ -604,6 +635,7 @@ export type FolderUncheckedUpdateWithoutUserInput = {
   icon?: Prisma.StringFieldUpdateOperationsInput | string
   color?: Prisma.StringFieldUpdateOperationsInput | string
   visibility?: Prisma.EnumVisibilityFieldUpdateOperationsInput | $Enums.Visibility
+  imageId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   books?: Prisma.FolderBookUncheckedUpdateManyWithoutFolderNestedInput
@@ -615,6 +647,7 @@ export type FolderUncheckedUpdateManyWithoutUserInput = {
   icon?: Prisma.StringFieldUpdateOperationsInput | string
   color?: Prisma.StringFieldUpdateOperationsInput | string
   visibility?: Prisma.EnumVisibilityFieldUpdateOperationsInput | $Enums.Visibility
+  imageId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -657,6 +690,7 @@ export type FolderSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs =
   icon?: boolean
   color?: boolean
   visibility?: boolean
+  imageId?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
@@ -671,6 +705,7 @@ export type FolderSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extens
   icon?: boolean
   color?: boolean
   visibility?: boolean
+  imageId?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
@@ -683,6 +718,7 @@ export type FolderSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extens
   icon?: boolean
   color?: boolean
   visibility?: boolean
+  imageId?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
@@ -695,11 +731,12 @@ export type FolderSelectScalar = {
   icon?: boolean
   color?: boolean
   visibility?: boolean
+  imageId?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type FolderOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "userId" | "name" | "icon" | "color" | "visibility" | "createdAt" | "updatedAt", ExtArgs["result"]["folder"]>
+export type FolderOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "userId" | "name" | "icon" | "color" | "visibility" | "imageId" | "createdAt" | "updatedAt", ExtArgs["result"]["folder"]>
 export type FolderInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   books?: boolean | Prisma.Folder$booksArgs<ExtArgs>
@@ -725,6 +762,10 @@ export type $FolderPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs
     icon: string
     color: string
     visibility: $Enums.Visibility
+    /**
+     * Image perso à la place de l'icône (table Image)
+     */
+    imageId: string | null
     createdAt: Date
     updatedAt: Date
   }, ExtArgs["result"]["folder"]>
@@ -1158,6 +1199,7 @@ export interface FolderFieldRefs {
   readonly icon: Prisma.FieldRef<"Folder", 'String'>
   readonly color: Prisma.FieldRef<"Folder", 'String'>
   readonly visibility: Prisma.FieldRef<"Folder", 'Visibility'>
+  readonly imageId: Prisma.FieldRef<"Folder", 'String'>
   readonly createdAt: Prisma.FieldRef<"Folder", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"Folder", 'DateTime'>
 }

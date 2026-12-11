@@ -146,7 +146,13 @@
 	</div>
 	{#if sm.lastQuote}
 		<a class="quote-card big" href={resolve(`/livres/${sm.lastQuote.book.id}`)}>
-			<p>« {sm.lastQuote.text} »</p>
+			{#if sm.lastQuote.text}<p>« {sm.lastQuote.text} »</p>{/if}
+			{#if sm.lastQuote.imageUrl}<img
+					class="quote-thumb"
+					src={sm.lastQuote.imageUrl}
+					alt="Page photographiée"
+					loading="lazy"
+				/>{/if}
 			<small
 				>{sm.lastQuote.book.title}{sm.lastQuote.page ? ` · page ${sm.lastQuote.page}` : ''}</small
 			>

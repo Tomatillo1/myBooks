@@ -40,6 +40,7 @@ export type QuoteMinAggregateOutputType = {
   bookId: string | null
   text: string | null
   page: number | null
+  imageId: string | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -50,6 +51,7 @@ export type QuoteMaxAggregateOutputType = {
   bookId: string | null
   text: string | null
   page: number | null
+  imageId: string | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -60,6 +62,7 @@ export type QuoteCountAggregateOutputType = {
   bookId: number
   text: number
   page: number
+  imageId: number
   createdAt: number
   updatedAt: number
   _all: number
@@ -80,6 +83,7 @@ export type QuoteMinAggregateInputType = {
   bookId?: true
   text?: true
   page?: true
+  imageId?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -90,6 +94,7 @@ export type QuoteMaxAggregateInputType = {
   bookId?: true
   text?: true
   page?: true
+  imageId?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -100,6 +105,7 @@ export type QuoteCountAggregateInputType = {
   bookId?: true
   text?: true
   page?: true
+  imageId?: true
   createdAt?: true
   updatedAt?: true
   _all?: true
@@ -197,6 +203,7 @@ export type QuoteGroupByOutputType = {
   bookId: string
   text: string
   page: number | null
+  imageId: string | null
   createdAt: Date
   updatedAt: Date
   _count: QuoteCountAggregateOutputType | null
@@ -230,6 +237,7 @@ export type QuoteWhereInput = {
   bookId?: Prisma.StringFilter<"Quote"> | string
   text?: Prisma.StringFilter<"Quote"> | string
   page?: Prisma.IntNullableFilter<"Quote"> | number | null
+  imageId?: Prisma.StringNullableFilter<"Quote"> | string | null
   createdAt?: Prisma.DateTimeFilter<"Quote"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Quote"> | Date | string
   user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
@@ -242,6 +250,7 @@ export type QuoteOrderByWithRelationInput = {
   bookId?: Prisma.SortOrder
   text?: Prisma.SortOrder
   page?: Prisma.SortOrderInput | Prisma.SortOrder
+  imageId?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   user?: Prisma.UserOrderByWithRelationInput
@@ -257,6 +266,7 @@ export type QuoteWhereUniqueInput = Prisma.AtLeast<{
   bookId?: Prisma.StringFilter<"Quote"> | string
   text?: Prisma.StringFilter<"Quote"> | string
   page?: Prisma.IntNullableFilter<"Quote"> | number | null
+  imageId?: Prisma.StringNullableFilter<"Quote"> | string | null
   createdAt?: Prisma.DateTimeFilter<"Quote"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Quote"> | Date | string
   user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
@@ -269,6 +279,7 @@ export type QuoteOrderByWithAggregationInput = {
   bookId?: Prisma.SortOrder
   text?: Prisma.SortOrder
   page?: Prisma.SortOrderInput | Prisma.SortOrder
+  imageId?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   _count?: Prisma.QuoteCountOrderByAggregateInput
@@ -287,6 +298,7 @@ export type QuoteScalarWhereWithAggregatesInput = {
   bookId?: Prisma.StringWithAggregatesFilter<"Quote"> | string
   text?: Prisma.StringWithAggregatesFilter<"Quote"> | string
   page?: Prisma.IntNullableWithAggregatesFilter<"Quote"> | number | null
+  imageId?: Prisma.StringNullableWithAggregatesFilter<"Quote"> | string | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Quote"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"Quote"> | Date | string
 }
@@ -295,6 +307,7 @@ export type QuoteCreateInput = {
   id?: string
   text: string
   page?: number | null
+  imageId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   user: Prisma.UserCreateNestedOneWithoutQuotesInput
@@ -307,6 +320,7 @@ export type QuoteUncheckedCreateInput = {
   bookId: string
   text: string
   page?: number | null
+  imageId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -315,6 +329,7 @@ export type QuoteUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   text?: Prisma.StringFieldUpdateOperationsInput | string
   page?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  imageId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   user?: Prisma.UserUpdateOneRequiredWithoutQuotesNestedInput
@@ -327,6 +342,7 @@ export type QuoteUncheckedUpdateInput = {
   bookId?: Prisma.StringFieldUpdateOperationsInput | string
   text?: Prisma.StringFieldUpdateOperationsInput | string
   page?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  imageId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -337,6 +353,7 @@ export type QuoteCreateManyInput = {
   bookId: string
   text: string
   page?: number | null
+  imageId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -345,6 +362,7 @@ export type QuoteUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   text?: Prisma.StringFieldUpdateOperationsInput | string
   page?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  imageId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -355,6 +373,7 @@ export type QuoteUncheckedUpdateManyInput = {
   bookId?: Prisma.StringFieldUpdateOperationsInput | string
   text?: Prisma.StringFieldUpdateOperationsInput | string
   page?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  imageId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -375,6 +394,7 @@ export type QuoteCountOrderByAggregateInput = {
   bookId?: Prisma.SortOrder
   text?: Prisma.SortOrder
   page?: Prisma.SortOrder
+  imageId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -389,6 +409,7 @@ export type QuoteMaxOrderByAggregateInput = {
   bookId?: Prisma.SortOrder
   text?: Prisma.SortOrder
   page?: Prisma.SortOrder
+  imageId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -399,6 +420,7 @@ export type QuoteMinOrderByAggregateInput = {
   bookId?: Prisma.SortOrder
   text?: Prisma.SortOrder
   page?: Prisma.SortOrder
+  imageId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -495,6 +517,7 @@ export type QuoteCreateWithoutUserInput = {
   id?: string
   text: string
   page?: number | null
+  imageId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   book: Prisma.BookCreateNestedOneWithoutQuotesInput
@@ -505,6 +528,7 @@ export type QuoteUncheckedCreateWithoutUserInput = {
   bookId: string
   text: string
   page?: number | null
+  imageId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -544,6 +568,7 @@ export type QuoteScalarWhereInput = {
   bookId?: Prisma.StringFilter<"Quote"> | string
   text?: Prisma.StringFilter<"Quote"> | string
   page?: Prisma.IntNullableFilter<"Quote"> | number | null
+  imageId?: Prisma.StringNullableFilter<"Quote"> | string | null
   createdAt?: Prisma.DateTimeFilter<"Quote"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Quote"> | Date | string
 }
@@ -552,6 +577,7 @@ export type QuoteCreateWithoutBookInput = {
   id?: string
   text: string
   page?: number | null
+  imageId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   user: Prisma.UserCreateNestedOneWithoutQuotesInput
@@ -562,6 +588,7 @@ export type QuoteUncheckedCreateWithoutBookInput = {
   userId: string
   text: string
   page?: number | null
+  imageId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -597,6 +624,7 @@ export type QuoteCreateManyUserInput = {
   bookId: string
   text: string
   page?: number | null
+  imageId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -605,6 +633,7 @@ export type QuoteUpdateWithoutUserInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   text?: Prisma.StringFieldUpdateOperationsInput | string
   page?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  imageId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   book?: Prisma.BookUpdateOneRequiredWithoutQuotesNestedInput
@@ -615,6 +644,7 @@ export type QuoteUncheckedUpdateWithoutUserInput = {
   bookId?: Prisma.StringFieldUpdateOperationsInput | string
   text?: Prisma.StringFieldUpdateOperationsInput | string
   page?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  imageId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -624,6 +654,7 @@ export type QuoteUncheckedUpdateManyWithoutUserInput = {
   bookId?: Prisma.StringFieldUpdateOperationsInput | string
   text?: Prisma.StringFieldUpdateOperationsInput | string
   page?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  imageId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -633,6 +664,7 @@ export type QuoteCreateManyBookInput = {
   userId: string
   text: string
   page?: number | null
+  imageId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -641,6 +673,7 @@ export type QuoteUpdateWithoutBookInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   text?: Prisma.StringFieldUpdateOperationsInput | string
   page?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  imageId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   user?: Prisma.UserUpdateOneRequiredWithoutQuotesNestedInput
@@ -651,6 +684,7 @@ export type QuoteUncheckedUpdateWithoutBookInput = {
   userId?: Prisma.StringFieldUpdateOperationsInput | string
   text?: Prisma.StringFieldUpdateOperationsInput | string
   page?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  imageId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -660,6 +694,7 @@ export type QuoteUncheckedUpdateManyWithoutBookInput = {
   userId?: Prisma.StringFieldUpdateOperationsInput | string
   text?: Prisma.StringFieldUpdateOperationsInput | string
   page?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  imageId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -672,6 +707,7 @@ export type QuoteSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   bookId?: boolean
   text?: boolean
   page?: boolean
+  imageId?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
@@ -684,6 +720,7 @@ export type QuoteSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensi
   bookId?: boolean
   text?: boolean
   page?: boolean
+  imageId?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
@@ -696,6 +733,7 @@ export type QuoteSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensi
   bookId?: boolean
   text?: boolean
   page?: boolean
+  imageId?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
@@ -708,11 +746,12 @@ export type QuoteSelectScalar = {
   bookId?: boolean
   text?: boolean
   page?: boolean
+  imageId?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type QuoteOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "userId" | "bookId" | "text" | "page" | "createdAt" | "updatedAt", ExtArgs["result"]["quote"]>
+export type QuoteOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "userId" | "bookId" | "text" | "page" | "imageId" | "createdAt" | "updatedAt", ExtArgs["result"]["quote"]>
 export type QuoteInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   book?: boolean | Prisma.BookDefaultArgs<ExtArgs>
@@ -738,6 +777,10 @@ export type $QuotePayload<ExtArgs extends runtime.Types.Extensions.InternalArgs 
     bookId: string
     text: string
     page: number | null
+    /**
+     * Photo de la page (table Image)
+     */
+    imageId: string | null
     createdAt: Date
     updatedAt: Date
   }, ExtArgs["result"]["quote"]>
@@ -1170,6 +1213,7 @@ export interface QuoteFieldRefs {
   readonly bookId: Prisma.FieldRef<"Quote", 'String'>
   readonly text: Prisma.FieldRef<"Quote", 'String'>
   readonly page: Prisma.FieldRef<"Quote", 'Int'>
+  readonly imageId: Prisma.FieldRef<"Quote", 'String'>
   readonly createdAt: Prisma.FieldRef<"Quote", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"Quote", 'DateTime'>
 }

@@ -293,7 +293,13 @@
 	</div>
 	{#each rd.quotes as q (q.id)}
 		<button class="quote-card" type="button" onclick={() => (quoteEdit = q)}>
-			<p>« {q.text} »</p>
+			{#if q.text}<p>« {q.text} »</p>{/if}
+			{#if q.imageUrl}<img
+					class="quote-thumb"
+					src={q.imageUrl}
+					alt="Page photographiée"
+					loading="lazy"
+				/>{/if}
 			{#if q.page}<small>page {q.page}</small>{/if}
 		</button>
 	{:else}
@@ -381,6 +387,11 @@
 
 <Sheet open={menu} label="Actions" onclose={() => (menu = false)}>
 	<div class="option-list">
+		{#if data.editable}
+			<a href={resolve(`/livres/${b.id}/modifier`)} onclick={() => (menu = false)}
+				><span>Modifier la fiche</span><Icon name="edit" /></a
+			>
+		{/if}
 		<button type="button" onclick={share}
 			><span>Partager le lien</span><Icon name="paper-plane" /></button
 		>

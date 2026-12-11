@@ -1,7 +1,7 @@
 import { error, json } from '@sveltejs/kit';
 import { DomainError } from '$lib/server/errors';
 import { addSagaTomes } from '$lib/server/services/sagas';
-import { sagaAddSchema, sagaIdSchema } from '$lib/server/validation';
+import { sagaAddSchema, sagaIdFromSlug, sagaIdSchema } from '$lib/server/validation';
 import type { RequestHandler } from './$types';
 
 /** Ajoute les tomes choisis avec les mêmes réglages ; renvoie les livres ajoutés (pour « Annuler »). */
@@ -12,7 +12,7 @@ export const POST: RequestHandler = async ({ params, request, locals }) => {
 	const { positions, ...entry } = parsed.data;
 	try {
 		return json({
-			added: await addSagaTomes(locals.user!.id, `wd_${params.id}`, positions, entry)
+			added: await addSagaTomes(locals.user!.id, sagaIdFromSlug(params.id), positions, entry)
 		});
 	} catch (e) {
 		if (e instanceof DomainError) error(e.status, e.message);

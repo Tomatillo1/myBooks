@@ -73,7 +73,13 @@
 		<p class="list-count">{shown.length} citation{shown.length > 1 ? 's' : ''}</p>
 		{#each shown as x (x.id)}
 			<a class="quote-card" href={resolve(`/livres/${x.book.id}`)}>
-				<p>« {x.text} »</p>
+				{#if x.text}<p>« {x.text} »</p>{/if}
+				{#if x.imageUrl}<img
+						class="quote-thumb"
+						src={x.imageUrl}
+						alt="Page photographiée"
+						loading="lazy"
+					/>{/if}
 				<small
 					>{x.book.title}{x.book.authors[0] ? ` · ${x.book.authors[0]}` : ''}{x.page
 						? ` · page ${x.page}`

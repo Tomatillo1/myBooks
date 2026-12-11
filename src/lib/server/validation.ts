@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { toIsbn13 } from '$lib/isbn';
 import { PASSWORD_MAX, isPasswordValid } from '$lib/rules/password';
 import {
 	BOOK_ID_RE,
@@ -97,6 +98,7 @@ export function fieldErrors(error: z.ZodError): Record<string, string> {
 // Livres
 // ---------------------------------------------------------------------
 export const bookIdSchema = z.string().regex(BOOK_ID_RE);
+export const cuidSchema = z.string().regex(/^[a-z0-9]{20,32}$/);
 
 export const folderIdSchema = z.string().regex(/^[a-z0-9]{20,32}$/);
 
@@ -106,14 +108,87 @@ const entryFields = {
 	wishlist: z.boolean(),
 	folders: z.array(folderIdSchema).max(100).default([])
 };
+export const entryFieldsSchema = z.object(entryFields);
 export const entrySchema = z.object({ bookId: bookIdSchema, ...entryFields });
+
+/** Mode série du scanner : mêmes réglages pour tous les livres. */
+export const batchSchema = z.object({
+	bookIds: z.array(bookIdSchema).min(1).max(200),
+	...entryFields
+});
+
+const optText = (max: number, msg: string) =>
+	z
+		.string()
+		.trim()
+		.max(max, msg)
+		.transform((v) => v || null)
+		.nullable()
+		.default(null);
+
+/** Livre ajouté (ou modifié) à la main. Seuls le titre et l'auteur sont obligatoires. */
+export const manualBookSchema = z.object({
+	title: z.string().trim().min(1, 'Le titre est obligatoire').max(300, '300 caractères maximum'),
+	subtitle: optText(300, '300 caractères maximum'),
+	authors: z
+		.array(z.string().trim().max(120, 'Nom d’auteur trop long'))
+		.transform((a) => [...new Set(a.filter(Boolean))])
+		.pipe(z.array(z.string()).min(1, 'Indique au moins un auteur').max(10, '10 auteurs maximum')),
+	isbn: z
+		.string()
+		.trim()
+		.transform((v) => v || null)
+		.nullable()
+		.default(null)
+		.refine((v) => !v || !!toIsbn13(v), 'ISBN invalide (vérifie les chiffres)')
+		.transform((v) => (v ? toIsbn13(v) : null)),
+	publisher: optText(120, '120 caractères maximum'),
+	year: z
+		.number()
+		.int()
+		.min(1000, 'Année invalide')
+		.max(new Date().getFullYear() + 2, 'Année invalide')
+		.nullable()
+		.default(null),
+	pageCount: z
+		.number()
+		.int()
+		.min(1, 'Nombre de pages invalide')
+		.max(20000)
+		.nullable()
+		.default(null),
+	genre: optText(60, '60 caractères maximum'),
+	description: optText(5000, '5 000 caractères maximum'),
+	language: z.enum(['fr', 'en', 'es', 'de', 'it', 'other']).default('fr'),
+	coverImageId: cuidSchema.nullable().default(null),
+	/** Saga existante (id en base) ou nouvelle saga (nom), avec le numéro du tome */
+	saga: z
+		.object({
+			id: z
+				.string()
+				.regex(/^(wd_Q\d{1,12}|my_[a-z0-9]{20,32})$/)
+				.nullable(),
+			name: z.string().trim().max(120).nullable(),
+			position: z
+				.number()
+				.int()
+				.min(1, 'Numéro de tome invalide')
+				.max(200, 'Numéro de tome invalide')
+		})
+		.refine((x) => x.id || x.name, 'Choisis ou nomme la saga')
+		.nullable()
+		.default(null)
+});
+export type ManualBookInput = z.infer<typeof manualBookSchema>;
 
 /** Création / modification d'un dossier. */
 export const folderSchema = z.object({
 	name: z.string().trim().min(1, 'Donne un nom au dossier').max(40, '40 caractères maximum'),
 	icon: z.enum(FOLDER_ICONS),
 	color: z.enum(FOLDER_COLORS),
-	visibility: z.enum(['FRIENDS', 'PRIVATE'])
+	visibility: z.enum(['FRIENDS', 'PRIVATE']),
+	/** Image perso à la place de l'icône (photo déjà envoyée) ; absent = inchangée */
+	imageId: cuidSchema.nullable().optional()
 });
 
 /** « Ajouter la saga » : tomes choisis + réglages communs. */
@@ -121,7 +196,10 @@ export const sagaAddSchema = z.object({
 	positions: z.array(z.number().int().min(1).max(500)).min(1).max(100),
 	...entryFields
 });
-export const sagaIdSchema = z.string().regex(/^Q\d{1,12}$/);
+/** Saga dans l'adresse : Q… (Wikidata) ou my_… (saga créée à la main). */
+export const sagaIdSchema = z.string().regex(/^(Q\d{1,12}|my_[a-z0-9]{20,32})$/);
+/** Adresse → id en base (« Q8337 » → « wd_Q8337 »). */
+export const sagaIdFromSlug = (slug: string) => (slug.startsWith('my_') ? slug : `wd_${slug}`);
 
 const exploreSchema = z.object({
 	q: z.string().trim().max(120).catch(''),
@@ -209,14 +287,15 @@ export const reviewSchema = z.object(reviewFields);
 /** Feuille « J'ai fini » : date de fin + note / avis facultatifs. */
 export const finishSchema = z.object({ finishedAt: day, ...reviewFields });
 
-export const quoteSchema = z.object({
-	text: z.string().trim().min(1, 'Écris la citation').max(2000, '2 000 caractères maximum'),
-	page: z.number().int().min(1).max(20000).nullable()
-});
+export const quoteSchema = z
+	.object({
+		text: z.string().trim().max(2000, '2 000 caractères maximum'),
+		page: z.number().int().min(1).max(20000).nullable(),
+		imageId: cuidSchema.nullable().default(null)
+	})
+	.refine((q) => q.text || q.imageId, { message: 'Écris la citation ou photographie la page' });
 
 export const challengeSchema = z.object({
 	year: z.number().int().min(2000).max(2100),
 	goal: z.number().int().min(1, 'Au moins 1 livre').max(1000).nullable()
 });
-
-export const cuidSchema = z.string().regex(/^[a-z0-9]{20,32}$/);

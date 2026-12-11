@@ -94,3 +94,9 @@ export type Quote = Prisma.QuoteModel
  * * Défi annuel : nombre de livres à lire dans l'année.
  */
 export type Challenge = Prisma.ChallengeModel
+/**
+ * Model Image
+ * Photos envoyées par les utilisateurs (couvertures, images de dossier, pages de citation), en WebP.
+ * Couvertures : visibles par tout utilisateur connecté ; les autres : par leur auteur seulement.
+ */
+export type Image = Prisma.ImageModel

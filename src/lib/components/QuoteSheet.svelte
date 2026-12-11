@@ -4,6 +4,7 @@
 	import { api } from '$lib/reading.svelte';
 	import { showToast } from '$lib/toast.svelte';
 	import Icon from './Icon.svelte';
+	import PhotoPicker from './PhotoPicker.svelte';
 	import Sheet from './Sheet.svelte';
 
 	/** Ajouter (quote = null) ou modifier une citation. */
@@ -12,6 +13,9 @@
 
 	let text = $state('');
 	let page = $state<number | null>(null);
+	let imageId = $state<string | null>(null);
+	let imageUrl = $state<string | null>(null);
+	let uploading = $state(false);
 	let busy = $state(false);
 	let err = $state<string | null>(null);
 
@@ -19,6 +23,8 @@
 		if (!open) return;
 		text = quote?.text ?? '';
 		page = quote?.page ?? null;
+		imageId = quote?.imageId ?? null;
+		imageUrl = quote?.imageUrl ?? null;
 		err = null;
 	});
 
@@ -33,7 +39,7 @@
 			return;
 		}
 		try {
-			const d = { text: text.trim(), page: n };
+			const d = { text: text.trim(), page: n, imageId };
 			if (quote) await api('PATCH', `/citation/${quote.id}`, d);
 			else await api('POST', `/livres/${bookId}/citations`, d);
 			showToast({ title: quote ? 'Citation modifiée' : 'Citation ajoutée' });
@@ -70,8 +76,32 @@
 		bind:value={text}
 		rows={5}
 		maxlength={2000}
-		placeholder="« Il était une fois… »"
+		placeholder="« Il était une fois… » (ou photographie la page)"
 	></textarea>
+	<div class="label-row">Photo de la page <span>· facultatif</span></div>
+	{#if imageUrl}
+		<div class="quote-photo-edit">
+			<img src={imageUrl} alt="Page photographiée" />
+			<button
+				type="button"
+				class="btn-text danger"
+				onclick={() => {
+					imageId = null;
+					imageUrl = null;
+				}}>Retirer la photo</button
+			>
+		</div>
+	{:else}
+		<PhotoPicker
+			kind="QUOTE"
+			cameraLabel="Photographier la page"
+			bind:busy={uploading}
+			onuploaded={(img) => {
+				imageId = img.id;
+				imageUrl = img.url;
+			}}
+		/>
+	{/if}
 	<div class="label-row">Page <span>· facultatif</span></div>
 	<input
 		class="date-input page-input"
@@ -84,8 +114,11 @@
 	/>
 	{#if err}<p class="inline-error" role="alert">{err}</p>{/if}
 	<div style="height:16px"></div>
-	<button class="btn btn-primary" type="button" disabled={busy || !text.trim()} onclick={save}
-		>Enregistrer</button
+	<button
+		class="btn btn-primary"
+		type="button"
+		disabled={busy || uploading || (!text.trim() && !imageId)}
+		onclick={save}>Enregistrer</button
 	>
 	{#if quote}
 		<button class="btn btn-link danger" type="button" disabled={busy} onclick={remove}

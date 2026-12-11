@@ -65,7 +65,8 @@ export const ModelName = {
   Reading: 'Reading',
   Review: 'Review',
   Quote: 'Quote',
-  Challenge: 'Challenge'
+  Challenge: 'Challenge',
+  Image: 'Image'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -145,6 +146,8 @@ export const BookScalarFieldEnum = {
   categories: 'categories',
   language: 'language',
   coverUrl: 'coverUrl',
+  createdById: 'createdById',
+  coverImageId: 'coverImageId',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
@@ -174,6 +177,7 @@ export const FolderScalarFieldEnum = {
   icon: 'icon',
   color: 'color',
   visibility: 'visibility',
+  imageId: 'imageId',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
@@ -257,6 +261,7 @@ export const QuoteScalarFieldEnum = {
   bookId: 'bookId',
   text: 'text',
   page: 'page',
+  imageId: 'imageId',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
@@ -271,6 +276,20 @@ export const ChallengeScalarFieldEnum = {
 } as const
 
 export type ChallengeScalarFieldEnum = (typeof ChallengeScalarFieldEnum)[keyof typeof ChallengeScalarFieldEnum]
+
+
+export const ImageScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  kind: 'kind',
+  data: 'data',
+  mime: 'mime',
+  width: 'width',
+  height: 'height',
+  createdAt: 'createdAt'
+} as const
+
+export type ImageScalarFieldEnum = (typeof ImageScalarFieldEnum)[keyof typeof ImageScalarFieldEnum]
 
 
 export const SortOrder = {

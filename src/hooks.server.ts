@@ -22,6 +22,8 @@ export const handle: Handle = async ({ event, resolve }) => {
 	response.headers.set('X-Frame-Options', 'DENY');
 	response.headers.set('Permissions-Policy', 'camera=(self), microphone=(), geolocation=()');
 	// Pages authentifiées : jamais en cache partagé
-	if (event.locals.user) response.headers.set('Cache-Control', 'private, no-store');
+	// (sauf les photos /images/<id> : immuables, déjà marquées « private »)
+	if (event.locals.user && !response.headers.get('Cache-Control')?.includes('immutable'))
+		response.headers.set('Cache-Control', 'private, no-store');
 	return response;
 };

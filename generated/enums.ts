@@ -25,3 +25,12 @@ export const Visibility = {
 } as const
 
 export type Visibility = (typeof Visibility)[keyof typeof Visibility]
+
+
+export const ImageKind = {
+  COVER: 'COVER',
+  FOLDER: 'FOLDER',
+  QUOTE: 'QUOTE'
+} as const
+
+export type ImageKind = (typeof ImageKind)[keyof typeof ImageKind]

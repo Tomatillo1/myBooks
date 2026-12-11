@@ -253,6 +253,40 @@ export type EnumVisibilityWithAggregatesFilter<$PrismaModel = never> = {
   _max?: Prisma.NestedEnumVisibilityFilter<$PrismaModel>
 }
 
+export type EnumImageKindFilter<$PrismaModel = never> = {
+  equals?: $Enums.ImageKind | Prisma.EnumImageKindFieldRefInput<$PrismaModel>
+  in?: $Enums.ImageKind[] | Prisma.ListEnumImageKindFieldRefInput<$PrismaModel>
+  notIn?: $Enums.ImageKind[] | Prisma.ListEnumImageKindFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumImageKindFilter<$PrismaModel> | $Enums.ImageKind
+}
+
+export type BytesFilter<$PrismaModel = never> = {
+  equals?: runtime.Bytes | Prisma.BytesFieldRefInput<$PrismaModel>
+  in?: runtime.Bytes[] | Prisma.ListBytesFieldRefInput<$PrismaModel>
+  notIn?: runtime.Bytes[] | Prisma.ListBytesFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedBytesFilter<$PrismaModel> | runtime.Bytes
+}
+
+export type EnumImageKindWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.ImageKind | Prisma.EnumImageKindFieldRefInput<$PrismaModel>
+  in?: $Enums.ImageKind[] | Prisma.ListEnumImageKindFieldRefInput<$PrismaModel>
+  notIn?: $Enums.ImageKind[] | Prisma.ListEnumImageKindFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumImageKindWithAggregatesFilter<$PrismaModel> | $Enums.ImageKind
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumImageKindFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumImageKindFilter<$PrismaModel>
+}
+
+export type BytesWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: runtime.Bytes | Prisma.BytesFieldRefInput<$PrismaModel>
+  in?: runtime.Bytes[] | Prisma.ListBytesFieldRefInput<$PrismaModel>
+  notIn?: runtime.Bytes[] | Prisma.ListBytesFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedBytesWithAggregatesFilter<$PrismaModel> | runtime.Bytes
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedBytesFilter<$PrismaModel>
+  _max?: Prisma.NestedBytesFilter<$PrismaModel>
+}
+
 export type NestedStringFilter<$PrismaModel = never> = {
   equals?: string | Prisma.StringFieldRefInput<$PrismaModel>
   in?: string[] | Prisma.ListStringFieldRefInput<$PrismaModel>
@@ -503,6 +537,40 @@ export type NestedEnumVisibilityWithAggregatesFilter<$PrismaModel = never> = {
   _count?: Prisma.NestedIntFilter<$PrismaModel>
   _min?: Prisma.NestedEnumVisibilityFilter<$PrismaModel>
   _max?: Prisma.NestedEnumVisibilityFilter<$PrismaModel>
+}
+
+export type NestedEnumImageKindFilter<$PrismaModel = never> = {
+  equals?: $Enums.ImageKind | Prisma.EnumImageKindFieldRefInput<$PrismaModel>
+  in?: $Enums.ImageKind[] | Prisma.ListEnumImageKindFieldRefInput<$PrismaModel>
+  notIn?: $Enums.ImageKind[] | Prisma.ListEnumImageKindFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumImageKindFilter<$PrismaModel> | $Enums.ImageKind
+}
+
+export type NestedBytesFilter<$PrismaModel = never> = {
+  equals?: runtime.Bytes | Prisma.BytesFieldRefInput<$PrismaModel>
+  in?: runtime.Bytes[] | Prisma.ListBytesFieldRefInput<$PrismaModel>
+  notIn?: runtime.Bytes[] | Prisma.ListBytesFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedBytesFilter<$PrismaModel> | runtime.Bytes
+}
+
+export type NestedEnumImageKindWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.ImageKind | Prisma.EnumImageKindFieldRefInput<$PrismaModel>
+  in?: $Enums.ImageKind[] | Prisma.ListEnumImageKindFieldRefInput<$PrismaModel>
+  notIn?: $Enums.ImageKind[] | Prisma.ListEnumImageKindFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumImageKindWithAggregatesFilter<$PrismaModel> | $Enums.ImageKind
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumImageKindFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumImageKindFilter<$PrismaModel>
+}
+
+export type NestedBytesWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: runtime.Bytes | Prisma.BytesFieldRefInput<$PrismaModel>
+  in?: runtime.Bytes[] | Prisma.ListBytesFieldRefInput<$PrismaModel>
+  notIn?: runtime.Bytes[] | Prisma.ListBytesFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedBytesWithAggregatesFilter<$PrismaModel> | runtime.Bytes
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedBytesFilter<$PrismaModel>
+  _max?: Prisma.NestedBytesFilter<$PrismaModel>
 }
 
 

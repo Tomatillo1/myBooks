@@ -72,7 +72,11 @@
 				onclick={() => (menu = true)}><Icon name="dots" /></button
 			>
 		</div>
-		<span class="folder-ico big"><Icon name="f-{f.icon}" /></span>
+		{#if f.imageUrl}
+			<img class="folder-img big" src={f.imageUrl} alt="" />
+		{:else}
+			<span class="folder-ico big"><Icon name="f-{f.icon}" /></span>
+		{/if}
 		<h1>{f.name}</h1>
 		<p>
 			{f.count} livre{f.count > 1 ? 's' : ''} ·

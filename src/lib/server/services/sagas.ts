@@ -24,11 +24,17 @@ async function ensureSaga(sagaQid: string): Promise<boolean> {
 	if (existing && existing.updatedAt > daysAgo(RECHECK_DAYS)) return true;
 	const { name, author, volumes } = await sagaVolumes(sagaQid);
 	if (volumes.length < 2) return !!existing;
+	// Un tome ajouté à la main au-delà de ceux de Wikidata (ex. tome 4) agrandit la saga
+	const maxPos = await prisma.bookSaga.aggregate({
+		where: { sagaId: id },
+		_max: { position: true }
+	});
+	const total = Math.max(volumes.length, maxPos._max.position ?? 0);
 	await prisma.$transaction(async (tx) => {
 		await tx.saga.upsert({
 			where: { id },
-			create: { id, name, author, total: volumes.length },
-			update: { name, author, total: volumes.length }
+			create: { id, name, author, total },
+			update: { name, author, total }
 		});
 		for (const v of volumes) {
 			await tx.sagaVolume.upsert({
@@ -85,6 +91,8 @@ export async function resolveBookSaga(
 	const row = await prisma.bookSaga.findUnique({ where: { bookId: book.id } });
 	if (row?.sagaId) return { sagaId: row.sagaId, position: row.position };
 	if (row && row.checkedAt > daysAgo(RECHECK_DAYS)) return null;
+	// Livre ajouté à la main : la saga (ou « pas de saga ») a été choisie par son auteur
+	if (row && book.id.startsWith('m_')) return null;
 
 	// Édition absente de Wikidata : son titre contient-il celui d'un tome déjà connu (même auteur) ?
 	const known = await knownVolume(book);
@@ -146,13 +154,17 @@ export async function bookSagaInfo(userId: string, book: BookRef): Promise<BookS
 		select: { name: true, total: true }
 	});
 	if (!saga) return null;
-	const { have } = await userPositions(userId, r.sagaId);
+	const [{ have }, volumes] = await Promise.all([
+		userPositions(userId, r.sagaId),
+		prisma.sagaVolume.findMany({ where: { sagaId: r.sagaId }, select: { position: true } })
+	]);
 	return {
 		id: r.sagaId,
 		name: saga.name,
 		position: r.position,
 		total: saga.total,
-		missing: saga.total - have.size
+		// Tomes connus (Wikidata) pas encore chez moi ; une saga créée à la main n'en a pas
+		missing: volumes.filter((v) => !have.has(v.position)).length
 	};
 }
 
@@ -231,6 +243,22 @@ export async function sagaTomes(userId: string, sagaId: string) {
 		});
 	}
 
+	// Tomes à moi absents de la liste Wikidata (saga créée à la main, tome 4 non relié…)
+	const known = new Set(saga.volumes.map((v) => v.position));
+	for (const [position, id] of myByPos) {
+		if (known.has(position)) continue;
+		saga.volumes.push({
+			sagaId,
+			position,
+			title: '',
+			year: null,
+			wikidataId: '',
+			bookId: id,
+			coverUrl: null,
+			matchedAt: null
+		});
+	}
+	saga.volumes.sort((a, b) => a.position - b.position);
 	const bookIds = saga.volumes
 		.map((v) => myByPos.get(v.position) ?? v.bookId)
 		.filter((x): x is string => !!x);
@@ -264,7 +292,7 @@ export async function sagaTomes(userId: string, sagaId: string) {
 			: null;
 		return {
 			position: v.position,
-			title: v.title,
+			title: v.title || b?.title || '',
 			year: v.year,
 			book,
 			entry: id ? (entries[id] ?? null) : null

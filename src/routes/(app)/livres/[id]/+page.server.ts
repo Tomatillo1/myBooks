@@ -2,6 +2,7 @@ import { error } from '@sveltejs/kit';
 import { getBook, searchMore } from '$lib/server/books/catalog';
 import { googleEnabled } from '$lib/server/books/sources';
 import { entryOf } from '$lib/server/services/library';
+import { isMyManualBook } from '$lib/server/services/manual';
 import { bookReading } from '$lib/server/services/reading';
 import { bookSagaInfo } from '$lib/server/services/sagas';
 import { bookIdSchema } from '$lib/server/validation';
@@ -43,19 +44,21 @@ async function editions(book: BookDetail): Promise<BookSummary[]> {
 
 export const load: PageServerLoad = async ({ params, locals }) => {
 	if (!bookIdSchema.safeParse(params.id).success) error(404, 'Livre introuvable');
-	const [book, entry, reading] = await Promise.all([
+	const [book, entry, reading, editable] = await Promise.all([
 		getBook(params.id),
 		entryOf(locals.user!.id, params.id),
-		bookReading(locals.user!.id, params.id)
+		bookReading(locals.user!.id, params.id),
+		isMyManualBook(locals.user!.id, params.id)
 	]);
 	if (!book) error(404, 'Livre introuvable');
 	return {
 		book,
 		entry,
 		reading,
+		editable,
 		// Promesses non attendues : SvelteKit les envoie dès qu'elles sont prêtes (fiche affichée tout de suite)
 		sameAuthor: sameAuthor(book.authors[0] ?? '', book.id).catch(() => []),
-		editions: editions(book).catch(() => []),
+		editions: params.id.startsWith('m_') ? Promise.resolve([]) : editions(book).catch(() => []),
 		saga: bookSagaInfo(locals.user!.id, book).catch(() => null)
 	};
 };

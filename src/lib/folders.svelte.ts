@@ -3,7 +3,14 @@
  */
 import { FOLDER_COLORS, type FolderSummary, type FolderIcon, type Visibility } from '$lib/books';
 
-export type FolderDraft = { name: string; icon: FolderIcon; color: string; visibility: Visibility };
+export type FolderDraft = {
+	name: string;
+	icon: FolderIcon;
+	color: string;
+	visibility: Visibility;
+	/** null = retirer l'image ; absent = inchangée */
+	imageId?: string | null;
+};
 
 async function send(url: string, method: string, body?: unknown) {
 	const r = await fetch(url, {

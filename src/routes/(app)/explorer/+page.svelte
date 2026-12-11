@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { toIsbn13 } from '$lib/isbn';
 	import { goto } from '$app/navigation';
 	import { resolve } from '$app/paths';
 	import { page } from '$app/state';
@@ -143,6 +144,14 @@
 		const m: Record<string, number> = {};
 		for (const b of items) for (const a of b.authors) m[a] = (m[a] ?? 0) + 1;
 		return Object.entries(m).sort((a, b) => b[1] - a[1]);
+	});
+
+	/** « Ajouter à la main » pré-rempli avec la recherche (ISBN ou titre). */
+	const manualHref = $derived.by(() => {
+		const q = (data.params.q ?? '').trim();
+		const isbn = toIsbn13(q);
+		const qs = isbn ? `?isbn=${isbn}` : q ? `?titre=${encodeURIComponent(q)}` : '';
+		return resolve('/livres/nouveau') + qs;
 	});
 </script>
 
@@ -299,15 +308,22 @@
 							Affine ta recherche (titre exact, auteur, ISBN) pour aller plus loin.
 						</p>
 					{/if}
+					<!-- eslint-disable-next-line svelte/no-navigation-without-resolve -- route résolue + requête -->
+					<a class="manual-link" href={manualHref}
+						>Tu ne le trouves pas ? <b>Ajoute-le à la main</b></a
+					>
 				</div>
 			{:else if !failed}
 				<div class="empty">
 					<div class="big-icon"><Icon name="search" /></div>
 					<h3>On ne trouve pas ce livre</h3>
 					<p>
-						Vérifie l’orthographe ou cherche par auteur ou par ISBN. L’ajout à la main d’un livre
-						absent du catalogue arrive à l’étape 4.
+						Vérifie l’orthographe ou cherche par auteur ou par ISBN. Sinon, ajoute-le à la main.
 					</p>
+					<!-- eslint-disable-next-line svelte/no-navigation-without-resolve -- route résolue + requête -->
+					<a class="btn btn-primary" style="margin-top:14px" href={manualHref}
+						><Icon name="plus" />L’ajouter à la main</a
+					>
 				</div>
 			{/if}
 		{:else}

@@ -11,6 +11,7 @@
 	import { showToast } from '$lib/toast.svelte';
 	import Field from './Field.svelte';
 	import Icon from './Icon.svelte';
+	import PhotoPicker from './PhotoPicker.svelte';
 	import Sheet from './Sheet.svelte';
 
 	/** Créer ou modifier un dossier : titre, icône, couleur, visibilité. */
@@ -26,6 +27,9 @@
 	let icon = $state<FolderIcon>('books');
 	let color = $state<string>(FOLDER_COLORS[0]);
 	let visibility = $state<Visibility>('FRIENDS');
+	let imageId = $state<string | null>(null);
+	let imageUrl = $state<string | null>(null);
+	let uploading = $state(false);
 	let busy = $state(false);
 	let err = $state<string | null>(null);
 
@@ -35,6 +39,8 @@
 		icon = (folder?.icon as FolderIcon) ?? 'books';
 		color = folder?.color ?? nextColor(Math.floor(Math.random() * FOLDER_COLORS.length));
 		visibility = folder?.visibility ?? 'FRIENDS';
+		imageId = folder?.imageId ?? null;
+		imageUrl = folder?.imageUrl ?? null;
 		err = null;
 	});
 
@@ -46,7 +52,7 @@
 		}
 		busy = true;
 		try {
-			const d = { name: name.trim(), icon, color, visibility };
+			const d = { name: name.trim(), icon, color, visibility, imageId };
 			if (folder) {
 				await updateFolder(folder.id, d);
 				showToast({ title: 'Dossier modifié', sub: d.name });
@@ -68,7 +74,11 @@
 <Sheet {open} label={folder ? 'Modifier le dossier' : 'Nouveau dossier'} {onclose}>
 	<form onsubmit={save}>
 		<div class="folder-preview" style:--fc={color}>
-			<span class="folder-ico"><Icon name="f-{icon}" /></span>
+			{#if imageUrl}
+				<img class="folder-img" src={imageUrl} alt="" />
+			{:else}
+				<span class="folder-ico"><Icon name="f-{icon}" /></span>
+			{/if}
 			<b>{name.trim() || (folder ? folder.name : 'Nouveau dossier')}</b>
 		</div>
 		<Field label="Nom" name="name" icon="folder" bind:value={name} maxlength={40} error={err} />
@@ -87,6 +97,27 @@
 				></button>
 			{/each}
 		</div>
+
+		<div class="label-row">Image <span>· facultatif, remplace l’icône</span></div>
+		{#if imageUrl}
+			<button
+				type="button"
+				class="btn-text danger"
+				onclick={() => {
+					imageId = null;
+					imageUrl = null;
+				}}>Retirer l’image</button
+			>
+		{:else}
+			<PhotoPicker
+				kind="FOLDER"
+				bind:busy={uploading}
+				onuploaded={(img) => {
+					imageId = img.id;
+					imageUrl = img.url;
+				}}
+			/>
+		{/if}
 
 		<div class="label-row">Icône</div>
 		<div class="icon-grid">
@@ -121,7 +152,7 @@
 				? 'Tes amis pourront voir ce dossier (étape 6).'
 				: 'Personne d’autre que toi ne verra ce dossier.'}
 		</p>
-		<button class="btn btn-primary" type="submit" disabled={busy}
+		<button class="btn btn-primary" type="submit" disabled={busy || uploading}
 			>{folder ? 'Enregistrer' : 'Créer le dossier'}</button
 		>
 	</form>

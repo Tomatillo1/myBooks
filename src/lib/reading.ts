@@ -15,7 +15,15 @@ export type ReviewItem = {
 	visibility: Visibility;
 	updatedAt: string;
 };
-export type QuoteItem = { id: string; text: string; page: number | null; createdAt: string };
+export type QuoteItem = {
+	id: string;
+	text: string;
+	page: number | null;
+	/** Photo de la page (facultative) */
+	imageId: string | null;
+	imageUrl: string | null;
+	createdAt: string;
+};
 
 /** Ma lecture d'un livre (fiche) : lectures (plus récente d'abord), avis, citations. */
 export type BookReading = {
@@ -161,10 +169,18 @@ const GENRE_FR: Record<string, string> = {
 	art: 'Art'
 };
 
+/** Genres en français proposés dans l'ajout manuel (un livre manuel garde son genre tel quel). */
+export const GENRE_CHOICES = [...new Set(Object.values(GENRE_FR))].sort((a, b) =>
+	a.localeCompare(b, 'fr')
+);
+const FR_LABELS = new Set(GENRE_CHOICES.map((g) => g.toLowerCase()));
+
 /** Genres lisibles d'un livre (sans doublon). Ignore les mots-clés libres quand une catégorie existe. */
 export function genresOf(categories: string[]): string[] {
 	const out = new Set<string>();
-	const structured = categories.filter((c) => c.includes(' / ') || GENRE_FR[c.toLowerCase()]);
+	const structured = categories.filter(
+		(c) => c.includes(' / ') || GENRE_FR[c.toLowerCase()] || FR_LABELS.has(c.toLowerCase())
+	);
 	for (const c of structured) {
 		const parts = c
 			.split(' / ')
