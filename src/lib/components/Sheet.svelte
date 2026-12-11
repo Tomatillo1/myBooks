@@ -100,6 +100,36 @@
 		if (open) dy = 0;
 	});
 
+	// --- Clavier de l'iPhone : la feuille reste au-dessus du clavier ---
+	// Safari ne réduit pas la page quand le clavier s'ouvre : il la décale et la recouvre.
+	// On lit la zone réellement visible (visualViewport) et on y cale la feuille.
+	let vvTop = $state(0);
+	let vvBottom = $state(0);
+	$effect(() => {
+		const vv = window.visualViewport;
+		const box = sheet;
+		if (!open || !vv || !box) return;
+		const update = () => {
+			// Variables locales : ne pas relire l'état ici (sinon l'effet en dépendrait et bouclerait)
+			const top = Math.max(0, vv.offsetTop);
+			const bottom = Math.max(0, window.innerHeight - vv.height - vv.offsetTop);
+			vvTop = top;
+			vvBottom = bottom;
+			// Le champ en cours de saisie reste visible dans la feuille
+			const el = document.activeElement as HTMLElement | null;
+			if (bottom > 0 && el && box?.contains(el) && el.matches('input, textarea, select'))
+				requestAnimationFrame(() => el.scrollIntoView({ block: 'nearest' }));
+		};
+		update();
+		vv.addEventListener('resize', update);
+		vv.addEventListener('scroll', update);
+		return () => {
+			vv.removeEventListener('resize', update);
+			vv.removeEventListener('scroll', update);
+			vvTop = vvBottom = 0;
+		};
+	});
+
 	$effect(() => {
 		if (!open || !sheet) return;
 		const prev = document.activeElement as HTMLElement | null;
@@ -139,6 +169,8 @@
 	<!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_static_element_interactions -->
 	<div
 		class="overlay"
+		style:padding-top={vvTop ? `${vvTop}px` : undefined}
+		style:padding-bottom={vvBottom ? `${vvBottom}px` : undefined}
 		onclick={(e) => e.target === e.currentTarget && onclose()}
 		out:fade={{ duration: 150 }}
 	>
