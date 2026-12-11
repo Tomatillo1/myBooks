@@ -163,16 +163,13 @@
 		</p>
 	{/if}
 
-	<div class="soon" style="margin-top:22px">
-		<Icon name="import" />
-		<div>
-			<b>Importer depuis Babelio</b>
-			<p>Récupère ta bibliothèque Babelio (fichier CSV).</p>
-			<span class="step">Étape 5</span>
-		</div>
-	</div>
-
 	<div class="rows" style="margin-top:22px">
+		<a class="row-link" href={resolve('/profil/import')}
+			><Icon name="import" /><span>Importer depuis Babelio</span><Icon
+				name="chev"
+				class="chev"
+			/></a
+		>
 		<a class="row-link" href={resolve('/profil/reglages')}
 			><Icon name="gear" /><span>Réglages et compte</span><Icon name="chev" class="chev" /></a
 		>

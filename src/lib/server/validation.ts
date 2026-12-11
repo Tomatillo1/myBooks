@@ -299,3 +299,24 @@ export const challengeSchema = z.object({
 	year: z.number().int().min(2000).max(2100),
 	goal: z.number().int().min(1, 'Au moins 1 livre').max(1000).nullable()
 });
+
+/** Import Babelio : un lot de lignes du fichier (folderId absent au premier appel). */
+const cell = (max: number) => z.string().trim().max(max).default('');
+export const importSchema = z.object({
+	folderId: cuidSchema.nullable().default(null),
+	rows: z
+		.array(
+			z.object({
+				line: z.number().int().min(1).max(100_000),
+				isbn: cell(30),
+				title: z.string().trim().min(1).max(500),
+				author: cell(300),
+				publisher: cell(200),
+				published: cell(30),
+				added: cell(30),
+				status: cell(40),
+				note: cell(10)
+			})
+		)
+		.max(10)
+});

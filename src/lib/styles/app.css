@@ -4327,3 +4327,82 @@
 		bottom: auto;
 	}
 }
+
+/* =========================================================
+   myBooks — import Babelio (étape 5)
+   ========================================================= */
+@layer components {
+	.import-hero {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		text-align: center;
+		padding: 18px 8px 20px;
+	}
+	.import-hero h2 {
+		font-size: 20px;
+		font-weight: 700;
+	}
+	.import-hero p {
+		margin-top: 8px;
+		font-size: 14.5px;
+		color: var(--text-muted);
+	}
+	.import-page > .btn {
+		margin-top: 10px;
+	}
+	.import-rules {
+		margin-top: 20px;
+		padding: 14px 16px 14px 32px;
+		border-radius: var(--radius-md);
+		background: var(--surface);
+		font-size: 14px;
+		color: var(--text-muted);
+		list-style: disc;
+	}
+	.import-rules li + li {
+		margin-top: 6px;
+	}
+	.import-rules b {
+		color: var(--text);
+	}
+	.import-card {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		gap: 6px;
+		margin-top: 12px;
+		padding: 22px 16px;
+		border-radius: var(--radius-md);
+		background: var(--surface);
+		text-align: center;
+	}
+	.import-card .progress {
+		width: 100%;
+	}
+	.import-card p {
+		font-size: 14px;
+		color: var(--text-muted);
+	}
+	.import-big {
+		font-size: 26px;
+		font-weight: 700;
+	}
+	.import-current {
+		width: 100%;
+		white-space: nowrap;
+		overflow: hidden;
+		text-overflow: ellipsis;
+	}
+	.big-icon.ok {
+		color: #6fcf7c;
+	}
+	.import-page .row-link small {
+		color: var(--text-muted);
+	}
+	.import-page .sheet-note {
+		display: flex;
+		align-items: center;
+		gap: 8px;
+	}
+}

@@ -31,7 +31,7 @@ const summary = (b: {
 	isbn13: b.isbn13
 });
 
-async function fromCatalog(isbn: string): Promise<BookSummary | null> {
+export async function fromCatalog(isbn: string): Promise<BookSummary | null> {
 	const hit = cache.get(isbn);
 	if (hit && Date.now() - hit.at < TTL) return hit.book;
 	const p = { q: isbn, type: 'isbn' as const, lang: 'all' as const, sort: 'relevance' as const };

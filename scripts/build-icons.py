@@ -21,6 +21,7 @@ ICONS = {
     'square': 'square', 'check-square': 'check-square', 'lock-open': 'lock-simple-open',
     'shelf': 'books', 'undo': 'arrow-counter-clockwise', 'image': 'image', 'minus': 'minus',
     'keyboard': 'keyboard', 'speaker': 'speaker-high', 'speaker-off': 'speaker-slash',
+    'upload': 'upload-simple', 'clock': 'clock', 'book': 'book',
 }
 # Icônes des dossiers (préfixe f-)
 FOLDER = {
