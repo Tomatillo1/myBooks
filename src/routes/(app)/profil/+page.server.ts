@@ -3,7 +3,12 @@ import { processAvatar } from '$lib/server/avatar';
 import { DomainError } from '$lib/server/errors';
 import { rateLimit } from '$lib/server/rate-limit';
 import { removeAvatar, setAvatar } from '$lib/server/services/profile';
-import type { Actions } from './$types';
+import { profileSummary } from '$lib/server/services/reading';
+import type { Actions, PageServerLoad } from './$types';
+
+export const load: PageServerLoad = async ({ locals }) => ({
+	summary: await profileSummary(locals.user!.id)
+});
 
 export const actions: Actions = {
 	avatar: async ({ request, locals }) => {

@@ -4,9 +4,14 @@
 	import Cover from './Cover.svelte';
 	import Icon from './Icon.svelte';
 	import PlusButton from './PlusButton.svelte';
+	import Stars from './Stars.svelte';
 	import StatusPill from './StatusPill.svelte';
 
-	type Props = { book: BookSummary; entry: Entry | null; onedit: () => void };
+	type Props = {
+		book: BookSummary & { rating?: number | null };
+		entry: Entry | null;
+		onedit: () => void;
+	};
 	let { book, entry, onedit }: Props = $props();
 </script>
 
@@ -18,6 +23,7 @@
 				>{book.title}{#if entry?.wishlist}<Icon name="heart" fill class="heart" />{/if}</b
 			>
 			<span>{authorsLabel(book.authors)}{book.year ? ` · ${book.year}` : ''}</span>
+			{#if book.rating}<Stars value={book.rating} size={12} />{/if}
 		</span>
 	</a>
 	{#if entry?.status}

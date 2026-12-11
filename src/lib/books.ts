@@ -28,12 +28,22 @@ export const VIEWS = [
 export type ViewSlug = (typeof VIEWS)[number]['slug'];
 
 /** Tris des listes de ma bibliothèque. */
-export const SORTS = ['added', 'title', 'author', 'published', 'pages'] as const;
+export const SORTS = [
+	'added',
+	'title',
+	'author',
+	'rating',
+	'finished',
+	'published',
+	'pages'
+] as const;
 export type Sort = (typeof SORTS)[number];
 export const SORT_LABELS: Record<Sort, string> = {
 	added: 'Date d’ajout',
 	title: 'Titre',
 	author: 'Auteur',
+	rating: 'Ma note',
+	finished: 'Date de fin de lecture',
 	published: 'Date de parution',
 	pages: 'Nombre de pages'
 };
@@ -46,6 +56,10 @@ export type ListFilters = {
 	lang: string | null;
 	/** Dossier (page d'un dossier ou filtre de la bibliothèque) */
 	folder: string | null;
+	/** Note minimale (1 à 5 étoiles) */
+	note: number | null;
+	/** Année de lecture (livres finis cette année-là) */
+	annee: number | null;
 };
 
 /** Affichages des listes ; l'étagère range par auteur ou par saga. */

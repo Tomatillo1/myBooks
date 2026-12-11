@@ -2,6 +2,7 @@ import { error } from '@sveltejs/kit';
 import { getBook, searchMore } from '$lib/server/books/catalog';
 import { googleEnabled } from '$lib/server/books/sources';
 import { entryOf } from '$lib/server/services/library';
+import { bookReading } from '$lib/server/services/reading';
 import { bookSagaInfo } from '$lib/server/services/sagas';
 import { bookIdSchema } from '$lib/server/validation';
 import { normalize } from '$lib/server/books/fuzzy';
@@ -42,14 +43,16 @@ async function editions(book: BookDetail): Promise<BookSummary[]> {
 
 export const load: PageServerLoad = async ({ params, locals }) => {
 	if (!bookIdSchema.safeParse(params.id).success) error(404, 'Livre introuvable');
-	const [book, entry] = await Promise.all([
+	const [book, entry, reading] = await Promise.all([
 		getBook(params.id),
-		entryOf(locals.user!.id, params.id)
+		entryOf(locals.user!.id, params.id),
+		bookReading(locals.user!.id, params.id)
 	]);
 	if (!book) error(404, 'Livre introuvable');
 	return {
 		book,
 		entry,
+		reading,
 		// Promesses non attendues : SvelteKit les envoie dès qu'elles sont prêtes (fiche affichée tout de suite)
 		sameAuthor: sameAuthor(book.authors[0] ?? '', book.id).catch(() => []),
 		editions: editions(book).catch(() => []),

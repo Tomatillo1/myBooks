@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { afterNavigate, beforeNavigate } from '$app/navigation';
 	import { afterListNavigation, rememberScroll } from '$lib/nav-memory.svelte';
+	import FinishSheet from '$lib/components/FinishSheet.svelte';
 	import NavBar from '$lib/components/NavBar.svelte';
 	import Toast from '$lib/components/Toast.svelte';
 
@@ -19,4 +20,5 @@
 	{@render children()}
 	<Toast />
 	<NavBar />
+	<FinishSheet />
 </div>

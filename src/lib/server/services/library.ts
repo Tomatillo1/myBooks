@@ -15,6 +15,7 @@ import { prisma } from '$lib/server/prisma';
 import { DomainError } from '$lib/server/errors';
 import { ensureBook } from '$lib/server/books/catalog';
 import { ownFolderIds } from './folders';
+import { readingExtras, syncReadings } from './reading';
 import type { Prisma } from '../../../../generated/client';
 
 export type LibraryBook = BookSummary &
@@ -23,6 +24,9 @@ export type LibraryBook = BookSummary &
 		statusChangedAt: Date | null;
 		/** Saga du livre (affichage étagère par saga) */
 		saga?: { name: string; position: number | null } | null;
+		/** Ma note (1 à 10) et ma dernière fin de lecture (« AAAA-MM-JJ ») */
+		rating?: number | null;
+		finishedAt?: string | null;
 	};
 
 const SELECT = {
@@ -175,6 +179,24 @@ export async function list(userId: string, f: ListFilters) {
 		const rank = new Map(ids.map((id, i) => [id, i]));
 		items = items.sort((a, b) => (rank.get(a.id) ?? 0) - (rank.get(b.id) ?? 0));
 	}
+	// Ma note et ma dernière fin de lecture : affichage, filtres « note » / « année », tris
+	const extras = await readingExtras(
+		userId,
+		items.map((b) => b.id)
+	);
+	for (const b of items) Object.assign(b, extras.get(b.id));
+	if (f.note) items = items.filter((b) => (b.rating ?? 0) >= f.note! * 2);
+	if (f.annee) items = items.filter((b) => b.finishedAt?.startsWith(String(f.annee)));
+	if (f.sort === 'rating' || f.sort === 'finished') {
+		const k = (b: LibraryBook) => (f.sort === 'rating' ? (b.rating ?? 0) : (b.finishedAt ?? ''));
+		// Livres sans note / sans date toujours en bas
+		items.sort((a, b) => {
+			const ka = k(a);
+			const kb = k(b);
+			if (!ka !== !kb) return ka ? -1 : 1;
+			return (ka < kb ? -1 : ka > kb ? 1 : 0) * (dir === 'asc' ? 1 : -1);
+		});
+	}
 	// Saga de chaque livre (étagère rangée par saga)
 	const sagas = await prisma.bookSaga.findMany({
 		where: { bookId: { in: items.map((b) => b.id) }, sagaId: { not: null } },
@@ -205,7 +227,10 @@ export async function facets(userId: string) {
 			.sort((a, b) => b[1] - a[1])
 			.slice(0, n)
 			.map(([k]) => k);
-	return { genres: top(genres, 12), langs: top(langs, 6) };
+	const years = await prisma.$queryRaw<{ y: number }[]>`
+		SELECT DISTINCT extract(year FROM "finishedAt")::int AS y FROM "Reading"
+		WHERE "userId" = ${userId} AND "finishedAt" IS NOT NULL ORDER BY y DESC`;
+	return { genres: top(genres, 12), langs: top(langs, 6), years: years.map((r) => r.y) };
 }
 
 /** Place de plusieurs livres dans ma bibliothèque (pour afficher les pastilles de statut). */
@@ -251,16 +276,17 @@ export async function saveEntry(
 	input: Entry
 ): Promise<Entry | null> {
 	const e: Entry = { ...input, folders: await ownFolderIds(userId, input.folders) };
-	if (!isKept(e)) {
-		await prisma.userBook.deleteMany({ where: { userId, bookId } });
-		return null;
-	}
-	if (!(await ensureBook(bookId)))
-		throw new DomainError(404, 'Livre introuvable dans le catalogue');
 	const before = await prisma.userBook.findUnique({
 		where: { userId_bookId: { userId, bookId } },
 		select: { status: true }
 	});
+	if (!isKept(e)) {
+		await prisma.userBook.deleteMany({ where: { userId, bookId } });
+		await syncReadings(userId, bookId, before?.status ?? null, null);
+		return null;
+	}
+	if (!(await ensureBook(bookId)))
+		throw new DomainError(404, 'Livre introuvable dans le catalogue');
 	const statusChangedAt = !before || before.status !== e.status ? new Date() : undefined;
 	const { folders, ...fields } = e;
 	await prisma.$transaction(async (tx) => {
@@ -277,5 +303,6 @@ export async function saveEntry(
 				skipDuplicates: true
 			});
 	});
+	await syncReadings(userId, bookId, before?.status ?? null, e.status);
 	return e;
 }

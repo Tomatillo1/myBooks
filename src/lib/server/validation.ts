@@ -10,6 +10,7 @@ import {
 	type ListFilters,
 	type ViewSlug
 } from '$lib/books';
+import { isDay, todayParis } from '$lib/reading';
 
 export const USERNAME_RE = /^[A-Za-z0-9_]{3,20}$/;
 
@@ -147,7 +148,9 @@ const listSchema = z.object({
 	order: z.enum(['asc', 'desc']).catch('desc'),
 	genre: z.string().trim().min(1).max(80).nullable().catch(null),
 	lang: z.string().trim().min(2).max(8).nullable().catch(null),
-	folder: folderIdSchema.nullable().catch(null)
+	folder: folderIdSchema.nullable().catch(null),
+	note: z.coerce.number().int().min(1).max(5).nullable().catch(null),
+	annee: z.coerce.number().int().min(1900).max(2100).nullable().catch(null)
 });
 
 /** Filtres d'une liste de ma bibliothèque (« /?vue=lu&sort=title… »). */
@@ -159,6 +162,61 @@ export function parseList(params: URLSearchParams): ListFilters {
 		order: params.get('order') ?? undefined,
 		genre: params.get('genre'),
 		lang: params.get('lang'),
-		folder: params.get('dossier')
+		folder: params.get('dossier'),
+		note: params.get('note'),
+		annee: params.get('annee')
 	});
 }
+
+// ---------------------------------------------------------------------
+// Lecture : lectures, avis, citations, défi
+// ---------------------------------------------------------------------
+const day = z
+	.string()
+	.refine(isDay, 'Date invalide')
+	// Pas de date dans le futur (un jour de marge pour les fuseaux horaires)
+	.refine((d) => d <= addDays(todayParis(), 1), 'Cette date est dans le futur');
+
+function addDays(d: string, n: number): string {
+	const t = new Date(`${d}T00:00:00Z`);
+	t.setUTCDate(t.getUTCDate() + n);
+	return t.toISOString().slice(0, 10);
+}
+
+export const readingSchema = z
+	.object({ startedAt: day.nullable(), finishedAt: day.nullable() })
+	.refine((r) => r.startedAt || r.finishedAt, {
+		path: ['startedAt'],
+		message: 'Indique au moins une date'
+	})
+	.refine((r) => !r.startedAt || !r.finishedAt || r.startedAt <= r.finishedAt, {
+		path: ['finishedAt'],
+		message: 'La fin est avant le début'
+	});
+
+const reviewFields = {
+	rating: z.number().int().min(1).max(10).nullable(),
+	text: z
+		.string()
+		.trim()
+		.max(5000, '5 000 caractères maximum')
+		.transform((t) => t || null)
+		.nullable(),
+	visibility: z.enum(['FRIENDS', 'PRIVATE'])
+};
+export const reviewSchema = z.object(reviewFields);
+
+/** Feuille « J'ai fini » : date de fin + note / avis facultatifs. */
+export const finishSchema = z.object({ finishedAt: day, ...reviewFields });
+
+export const quoteSchema = z.object({
+	text: z.string().trim().min(1, 'Écris la citation').max(2000, '2 000 caractères maximum'),
+	page: z.number().int().min(1).max(20000).nullable()
+});
+
+export const challengeSchema = z.object({
+	year: z.number().int().min(2000).max(2100),
+	goal: z.number().int().min(1, 'Au moins 1 livre').max(1000).nullable()
+});
+
+export const cuidSchema = z.string().regex(/^[a-z0-9]{20,32}$/);

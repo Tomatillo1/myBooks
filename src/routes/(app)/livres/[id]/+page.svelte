@@ -20,6 +20,17 @@
 	import PlusButton from '$lib/components/PlusButton.svelte';
 	import SagaSheet from '$lib/components/SagaSheet.svelte';
 	import Sheet from '$lib/components/Sheet.svelte';
+	import QuoteSheet from '$lib/components/QuoteSheet.svelte';
+	import ReadingSheet from '$lib/components/ReadingSheet.svelte';
+	import ReviewSheet from '$lib/components/ReviewSheet.svelte';
+	import Stars from '$lib/components/Stars.svelte';
+	import {
+		formatRating,
+		formatSpan,
+		ordinal,
+		type QuoteItem,
+		type ReadingItem
+	} from '$lib/reading';
 	import type { PageProps } from './$types';
 
 	let { data }: PageProps = $props();
@@ -34,6 +45,14 @@
 	let sagaOpen = $state<string | null>(null);
 	let foldersOpen = $state(false);
 	let folderDraft = $state<string[]>([]);
+	// Ma lecture : feuille ouverte (null = fermée ; 'new' = nouvelle lecture / citation)
+	let readingEdit = $state<ReadingItem | 'new' | null>(null);
+	let quoteEdit = $state<QuoteItem | 'new' | null>(null);
+	let reviewOpen = $state(false);
+	let reviewExpanded = $state(false);
+
+	const rd = $derived(data.reading);
+	const review = $derived(rd.review);
 
 	$effect(() => {
 		entry = data.entry;
@@ -121,6 +140,11 @@
 		<h1>{b.title}</h1>
 		{#if b.subtitle}<p class="subtitle">{b.subtitle}</p>{/if}
 		<p class="author">{authorsLabel(b.authors)}</p>
+		{#if review?.rating}
+			<button class="head-stars" type="button" onclick={() => (reviewOpen = true)}
+				><Stars value={review.rating} size={18} /><span>{formatRating(review.rating)}</span></button
+			>
+		{/if}
 		{#if saga}
 			<a class="saga-badge" href={resolve(`/sagas/${sagaSlug(saga.id)}`)}
 				><Icon name="stack" />{saga.name}{saga.position
@@ -200,14 +224,81 @@
 		</div>
 	{/if}
 
-	<div class="soon" style="margin-top:26px">
-		<Icon name="quotes" />
-		<div>
-			<b>Ma lecture · Mon avis · Mes citations</b>
-			<p>Dates de lecture, relectures, note, avis et citations arrivent à l’étape 3.</p>
-			<span class="step">Étape 3</span>
-		</div>
+	<!-- Ma lecture -->
+	<div class="section-head">
+		<h2>Ma lecture</h2>
+		<button class="head-link" type="button" onclick={() => (readingEdit = 'new')}
+			><Icon name="plus" />Nouvelle lecture</button
+		>
 	</div>
+	{#if rd.readings.length}
+		<div class="card-list">
+			{#each rd.readings as r, i (r.id)}
+				<button class="reading-line" type="button" onclick={() => (readingEdit = r)}>
+					<Icon name={r.finishedAt ? 'check-circle' : 'book-open'} fill={!!r.finishedAt} />
+					<span>
+						<b>{ordinal(rd.readings.length - i)} lecture</b>
+						<small>{formatSpan(r)}</small>
+					</span>
+					<Icon name="edit" class="muted-ico" />
+				</button>
+			{/each}
+		</div>
+	{:else}
+		<p class="empty-line">Pas encore de lecture enregistrée.</p>
+	{/if}
+
+	<!-- Mon avis -->
+	<div class="section-head">
+		<h2>Mon avis</h2>
+		{#if review}<button class="head-link" type="button" onclick={() => (reviewOpen = true)}
+				>Modifier</button
+			>{/if}
+	</div>
+	{#if review}
+		<button class="review-card" type="button" onclick={() => (reviewOpen = true)}>
+			{#if review.rating}
+				<span class="review-stars"
+					><Stars value={review.rating} size={18} /><b>{formatRating(review.rating)}/5</b></span
+				>
+			{/if}
+			{#if review.text}<p class:clamped={!reviewExpanded}>{review.text}</p>{/if}
+			<small
+				><Icon name={review.visibility === 'PRIVATE' ? 'lock' : 'users'} />{review.visibility ===
+				'PRIVATE'
+					? 'Privé'
+					: 'Visible par mes amis'}</small
+			>
+		</button>
+		{#if review.text && review.text.length > 240}
+			<button class="more-link" type="button" onclick={() => (reviewExpanded = !reviewExpanded)}
+				>{reviewExpanded ? 'Réduire' : 'Lire la suite'}</button
+			>
+		{/if}
+	{:else}
+		<button class="write-card" type="button" onclick={() => (reviewOpen = true)}>
+			<span class="stars" style:--s="22px"
+				>{#each [1, 2, 3, 4, 5] as i (i)}<Icon name="star" />{/each}</span
+			>
+			<span>Écrire un avis</span>
+		</button>
+	{/if}
+
+	<!-- Mes citations -->
+	<div class="section-head">
+		<h2>Mes citations</h2>
+		<button class="head-link" type="button" onclick={() => (quoteEdit = 'new')}
+			><Icon name="plus" />Ajouter</button
+		>
+	</div>
+	{#each rd.quotes as q (q.id)}
+		<button class="quote-card" type="button" onclick={() => (quoteEdit = q)}>
+			<p>« {q.text} »</p>
+			{#if q.page}<small>page {q.page}</small>{/if}
+		</button>
+	{:else}
+		<p class="empty-line">Garde ici les phrases qui t’ont marqué, avec la page.</p>
+	{/each}
 
 	{#await data.editions}
 		<div class="section-head"><h2>Éditions</h2></div>
@@ -341,3 +432,17 @@
 	<div style="height:16px"></div>
 	<button class="btn btn-primary" type="button" onclick={saveFolders}>Enregistrer</button>
 </Sheet>
+
+<ReadingSheet
+	open={readingEdit !== null}
+	bookId={b.id}
+	reading={readingEdit === 'new' ? null : readingEdit}
+	onclose={() => (readingEdit = null)}
+/>
+<ReviewSheet open={reviewOpen} bookId={b.id} {review} onclose={() => (reviewOpen = false)} />
+<QuoteSheet
+	open={quoteEdit !== null}
+	bookId={b.id}
+	quote={quoteEdit === 'new' ? null : quoteEdit}
+	onclose={() => (quoteEdit = null)}
+/>

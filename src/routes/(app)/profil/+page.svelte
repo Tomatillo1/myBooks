@@ -5,6 +5,9 @@
 	import Avatar from '$lib/components/Avatar.svelte';
 	import Icon from '$lib/components/Icon.svelte';
 	import OfflineBanner from '$lib/components/OfflineBanner.svelte';
+	import ChallengeRing from '$lib/components/ChallengeRing.svelte';
+	import ChallengeSheet from '$lib/components/ChallengeSheet.svelte';
+	import { formatBooks } from '$lib/domain';
 	import type { PageProps } from './$types';
 
 	let { data }: PageProps = $props();
@@ -31,32 +34,9 @@
 		avatarForm?.requestSubmit();
 	}
 
-	const SOON = [
-		{
-			icon: 'target',
-			title: 'Défi 2027',
-			text: 'Fixe-toi un nombre de livres à lire dans l’année.',
-			step: 3
-		},
-		{
-			icon: 'chart',
-			title: 'Statistiques',
-			text: 'Livres et pages lus, genres et auteurs préférés.',
-			step: 3
-		},
-		{
-			icon: 'quotes',
-			title: 'Mes citations',
-			text: 'Toutes tes citations favorites, avec la page.',
-			step: 3
-		},
-		{
-			icon: 'import',
-			title: 'Importer depuis Babelio',
-			text: 'Récupère ta bibliothèque Babelio (fichier CSV).',
-			step: 5
-		}
-	];
+	let challengeOpen = $state(false);
+	const sm = $derived(data.summary);
+	const ch = $derived(sm.challenge);
 </script>
 
 <svelte:head><title>Profil · myBooks</title></svelte:head>
@@ -110,16 +90,81 @@
 			</p>{/if}
 	</div>
 
-	{#each SOON as s (s.title)}
-		<div class="soon">
-			<Icon name={s.icon} />
+	<!-- Défi de l'année -->
+	<button class="challenge-card" type="button" onclick={() => (challengeOpen = true)}>
+		{#if ch.goal}
+			<ChallengeRing read={ch.read} goal={ch.goal} />
 			<div>
-				<b>{s.title}</b>
-				<p>{s.text}</p>
-				<span class="step">Étape {s.step}</span>
+				<span class="kicker">DÉFI {ch.year}</span>
+				<b>{ch.read} / {formatBooks(ch.goal)}</b>
+				<small class:ahead={ch.diff > 0} class:behind={ch.diff < 0}
+					>{ch.done
+						? 'Défi réussi, bravo !'
+						: ch.diff > 0
+							? `En avance de ${formatBooks(ch.diff)}`
+							: ch.diff < 0
+								? `En retard de ${formatBooks(-ch.diff)}`
+								: 'Pile dans les temps'}</small
+				>
 			</div>
+		{:else}
+			<span class="big-icon small"><Icon name="target" /></span>
+			<div>
+				<span class="kicker">DÉFI {ch.year}</span>
+				<b>Fixe-toi un défi</b>
+				<small
+					>Combien de livres cette année ?{ch.read
+						? ` Déjà ${formatBooks(ch.read)} lus.`
+						: ''}</small
+				>
+			</div>
+		{/if}
+		<Icon name="chev" class="chev" />
+	</button>
+
+	<!-- Aperçu statistiques -->
+	<div class="section-head">
+		<h2>Statistiques {ch.year}</h2>
+		<a href={resolve('/profil/stats')}>Voir tout</a>
+	</div>
+	<a class="stat-trio" href={resolve('/profil/stats')}>
+		<div>
+			<b>{sm.year.count}</b><span>{sm.year.count > 1 ? 'livres lus' : 'livre lu'}</span>
 		</div>
-	{/each}
+		<div><b>{sm.year.pages.toLocaleString('fr-FR')}</b><span>pages</span></div>
+		<div>
+			<b>{sm.year.avgRating ? sm.year.avgRating.toLocaleString('fr-FR') : '–'}</b><span
+				>note moyenne</span
+			>
+		</div>
+	</a>
+
+	<!-- Citations -->
+	<div class="section-head">
+		<h2>Mes citations</h2>
+		{#if sm.quoteCount}<a href={resolve('/profil/citations')}>Tout voir · {sm.quoteCount}</a>{/if}
+	</div>
+	{#if sm.lastQuote}
+		<a class="quote-card big" href={resolve(`/livres/${sm.lastQuote.book.id}`)}>
+			<p>« {sm.lastQuote.text} »</p>
+			<small
+				>{sm.lastQuote.book.title}{sm.lastQuote.page ? ` · page ${sm.lastQuote.page}` : ''}</small
+			>
+		</a>
+	{:else}
+		<p class="empty-line">
+			Ajoute des citations depuis la fiche d’un livre (section « Mes citations »).
+		</p>
+	{/if}
+
+	<div class="soon" style="margin-top:22px">
+		<Icon name="import" />
+		<div>
+			<b>Importer depuis Babelio</b>
+			<p>Récupère ta bibliothèque Babelio (fichier CSV).</p>
+			<span class="step">Étape 5</span>
+		</div>
+	</div>
 
 	<div class="rows" style="margin-top:22px">
 		<a class="row-link" href={resolve('/profil/reglages')}
@@ -127,3 +172,10 @@
 		>
 	</div>
 </main>
+
+<ChallengeSheet
+	open={challengeOpen}
+	year={ch.year}
+	goal={ch.goal}
+	onclose={() => (challengeOpen = false)}
+/>

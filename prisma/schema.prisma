@@ -33,6 +33,10 @@ model User {
   resetTokens PasswordResetToken[]
   books       UserBook[]
   folders     Folder[]
+  readings    Reading[]
+  reviews     Review[]
+  quotes      Quote[]
+  challenges  Challenge[]
 }
 
 // ==============================
@@ -107,7 +111,10 @@ model Book {
   createdAt     DateTime @default(now())
   updatedAt     DateTime @updatedAt
 
-  entries UserBook[]
+  entries  UserBook[]
+  readings Reading[]
+  reviews  Review[]
+  quotes   Quote[]
 
   @@index([isbn13])
 }
@@ -216,4 +223,70 @@ model BookSaga {
   saga Saga? @relation(fields: [sagaId], references: [id], onDelete: SetNull)
 
   @@index([sagaId])
+}
+
+// ---------------------------------------------------------------------
+// Lecture (étape 3). Rattachées au livre et non à UserBook : retirer un livre
+// de la bibliothèque garde ses lectures, son avis et ses citations.
+// ---------------------------------------------------------------------
+
+/** Une lecture d'un livre (plusieurs = relectures). Dates du calendrier, sans heure. */
+model Reading {
+  id         String    @id @default(cuid())
+  userId     String
+  bookId     String
+  startedAt  DateTime? @db.Date
+  finishedAt DateTime? @db.Date
+  createdAt  DateTime  @default(now())
+  updatedAt  DateTime  @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  book Book @relation(fields: [bookId], references: [id], onDelete: Cascade)
+
+  @@index([userId, bookId])
+  @@index([userId, finishedAt])
+}
+
+/** Ma note (1 à 10 = demi-étoiles) et mon avis sur un livre. */
+model Review {
+  userId     String
+  bookId     String
+  rating     Int?
+  text       String?
+  visibility Visibility @default(FRIENDS)
+  createdAt  DateTime   @default(now())
+  updatedAt  DateTime   @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  book Book @relation(fields: [bookId], references: [id], onDelete: Cascade)
+
+  @@id([userId, bookId])
+}
+
+/** Citation favorite (avec la page). */
+model Quote {
+  id        String   @id @default(cuid())
+  userId    String
+  bookId    String
+  text      String
+  page      Int?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  book Book @relation(fields: [bookId], references: [id], onDelete: Cascade)
+
+  @@index([userId, createdAt])
+  @@index([userId, bookId])
+}
+
+/** Défi annuel : nombre de livres à lire dans l'année. */
+model Challenge {
+  userId String
+  year   Int
+  goal   Int
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@id([userId, year])
 }

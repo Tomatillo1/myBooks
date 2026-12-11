@@ -61,7 +61,11 @@ export const ModelName = {
   FolderBook: 'FolderBook',
   Saga: 'Saga',
   SagaVolume: 'SagaVolume',
-  BookSaga: 'BookSaga'
+  BookSaga: 'BookSaga',
+  Reading: 'Reading',
+  Review: 'Review',
+  Quote: 'Quote',
+  Challenge: 'Challenge'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -219,6 +223,54 @@ export const BookSagaScalarFieldEnum = {
 } as const
 
 export type BookSagaScalarFieldEnum = (typeof BookSagaScalarFieldEnum)[keyof typeof BookSagaScalarFieldEnum]
+
+
+export const ReadingScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  bookId: 'bookId',
+  startedAt: 'startedAt',
+  finishedAt: 'finishedAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type ReadingScalarFieldEnum = (typeof ReadingScalarFieldEnum)[keyof typeof ReadingScalarFieldEnum]
+
+
+export const ReviewScalarFieldEnum = {
+  userId: 'userId',
+  bookId: 'bookId',
+  rating: 'rating',
+  text: 'text',
+  visibility: 'visibility',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type ReviewScalarFieldEnum = (typeof ReviewScalarFieldEnum)[keyof typeof ReviewScalarFieldEnum]
+
+
+export const QuoteScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  bookId: 'bookId',
+  text: 'text',
+  page: 'page',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type QuoteScalarFieldEnum = (typeof QuoteScalarFieldEnum)[keyof typeof QuoteScalarFieldEnum]
+
+
+export const ChallengeScalarFieldEnum = {
+  userId: 'userId',
+  year: 'year',
+  goal: 'goal'
+} as const
+
+export type ChallengeScalarFieldEnum = (typeof ChallengeScalarFieldEnum)[keyof typeof ChallengeScalarFieldEnum]
 
 
 export const SortOrder = {

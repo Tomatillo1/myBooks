@@ -290,6 +290,9 @@ export type BookWhereInput = {
   createdAt?: Prisma.DateTimeFilter<"Book"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Book"> | Date | string
   entries?: Prisma.UserBookListRelationFilter
+  readings?: Prisma.ReadingListRelationFilter
+  reviews?: Prisma.ReviewListRelationFilter
+  quotes?: Prisma.QuoteListRelationFilter
 }
 
 export type BookOrderByWithRelationInput = {
@@ -309,6 +312,9 @@ export type BookOrderByWithRelationInput = {
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   entries?: Prisma.UserBookOrderByRelationAggregateInput
+  readings?: Prisma.ReadingOrderByRelationAggregateInput
+  reviews?: Prisma.ReviewOrderByRelationAggregateInput
+  quotes?: Prisma.QuoteOrderByRelationAggregateInput
 }
 
 export type BookWhereUniqueInput = Prisma.AtLeast<{
@@ -331,6 +337,9 @@ export type BookWhereUniqueInput = Prisma.AtLeast<{
   createdAt?: Prisma.DateTimeFilter<"Book"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Book"> | Date | string
   entries?: Prisma.UserBookListRelationFilter
+  readings?: Prisma.ReadingListRelationFilter
+  reviews?: Prisma.ReviewListRelationFilter
+  quotes?: Prisma.QuoteListRelationFilter
 }, "id">
 
 export type BookOrderByWithAggregationInput = {
@@ -394,6 +403,9 @@ export type BookCreateInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   entries?: Prisma.UserBookCreateNestedManyWithoutBookInput
+  readings?: Prisma.ReadingCreateNestedManyWithoutBookInput
+  reviews?: Prisma.ReviewCreateNestedManyWithoutBookInput
+  quotes?: Prisma.QuoteCreateNestedManyWithoutBookInput
 }
 
 export type BookUncheckedCreateInput = {
@@ -413,6 +425,9 @@ export type BookUncheckedCreateInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   entries?: Prisma.UserBookUncheckedCreateNestedManyWithoutBookInput
+  readings?: Prisma.ReadingUncheckedCreateNestedManyWithoutBookInput
+  reviews?: Prisma.ReviewUncheckedCreateNestedManyWithoutBookInput
+  quotes?: Prisma.QuoteUncheckedCreateNestedManyWithoutBookInput
 }
 
 export type BookUpdateInput = {
@@ -432,6 +447,9 @@ export type BookUpdateInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   entries?: Prisma.UserBookUpdateManyWithoutBookNestedInput
+  readings?: Prisma.ReadingUpdateManyWithoutBookNestedInput
+  reviews?: Prisma.ReviewUpdateManyWithoutBookNestedInput
+  quotes?: Prisma.QuoteUpdateManyWithoutBookNestedInput
 }
 
 export type BookUncheckedUpdateInput = {
@@ -451,6 +469,9 @@ export type BookUncheckedUpdateInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   entries?: Prisma.UserBookUncheckedUpdateManyWithoutBookNestedInput
+  readings?: Prisma.ReadingUncheckedUpdateManyWithoutBookNestedInput
+  reviews?: Prisma.ReviewUncheckedUpdateManyWithoutBookNestedInput
+  quotes?: Prisma.QuoteUncheckedUpdateManyWithoutBookNestedInput
 }
 
 export type BookCreateManyInput = {
@@ -618,6 +639,48 @@ export type BookUpdateOneRequiredWithoutEntriesNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.BookUpdateToOneWithWhereWithoutEntriesInput, Prisma.BookUpdateWithoutEntriesInput>, Prisma.BookUncheckedUpdateWithoutEntriesInput>
 }
 
+export type BookCreateNestedOneWithoutReadingsInput = {
+  create?: Prisma.XOR<Prisma.BookCreateWithoutReadingsInput, Prisma.BookUncheckedCreateWithoutReadingsInput>
+  connectOrCreate?: Prisma.BookCreateOrConnectWithoutReadingsInput
+  connect?: Prisma.BookWhereUniqueInput
+}
+
+export type BookUpdateOneRequiredWithoutReadingsNestedInput = {
+  create?: Prisma.XOR<Prisma.BookCreateWithoutReadingsInput, Prisma.BookUncheckedCreateWithoutReadingsInput>
+  connectOrCreate?: Prisma.BookCreateOrConnectWithoutReadingsInput
+  upsert?: Prisma.BookUpsertWithoutReadingsInput
+  connect?: Prisma.BookWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.BookUpdateToOneWithWhereWithoutReadingsInput, Prisma.BookUpdateWithoutReadingsInput>, Prisma.BookUncheckedUpdateWithoutReadingsInput>
+}
+
+export type BookCreateNestedOneWithoutReviewsInput = {
+  create?: Prisma.XOR<Prisma.BookCreateWithoutReviewsInput, Prisma.BookUncheckedCreateWithoutReviewsInput>
+  connectOrCreate?: Prisma.BookCreateOrConnectWithoutReviewsInput
+  connect?: Prisma.BookWhereUniqueInput
+}
+
+export type BookUpdateOneRequiredWithoutReviewsNestedInput = {
+  create?: Prisma.XOR<Prisma.BookCreateWithoutReviewsInput, Prisma.BookUncheckedCreateWithoutReviewsInput>
+  connectOrCreate?: Prisma.BookCreateOrConnectWithoutReviewsInput
+  upsert?: Prisma.BookUpsertWithoutReviewsInput
+  connect?: Prisma.BookWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.BookUpdateToOneWithWhereWithoutReviewsInput, Prisma.BookUpdateWithoutReviewsInput>, Prisma.BookUncheckedUpdateWithoutReviewsInput>
+}
+
+export type BookCreateNestedOneWithoutQuotesInput = {
+  create?: Prisma.XOR<Prisma.BookCreateWithoutQuotesInput, Prisma.BookUncheckedCreateWithoutQuotesInput>
+  connectOrCreate?: Prisma.BookCreateOrConnectWithoutQuotesInput
+  connect?: Prisma.BookWhereUniqueInput
+}
+
+export type BookUpdateOneRequiredWithoutQuotesNestedInput = {
+  create?: Prisma.XOR<Prisma.BookCreateWithoutQuotesInput, Prisma.BookUncheckedCreateWithoutQuotesInput>
+  connectOrCreate?: Prisma.BookCreateOrConnectWithoutQuotesInput
+  upsert?: Prisma.BookUpsertWithoutQuotesInput
+  connect?: Prisma.BookWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.BookUpdateToOneWithWhereWithoutQuotesInput, Prisma.BookUpdateWithoutQuotesInput>, Prisma.BookUncheckedUpdateWithoutQuotesInput>
+}
+
 export type BookCreateWithoutEntriesInput = {
   id: string
   isbn13?: string | null
@@ -634,6 +697,9 @@ export type BookCreateWithoutEntriesInput = {
   coverUrl?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  readings?: Prisma.ReadingCreateNestedManyWithoutBookInput
+  reviews?: Prisma.ReviewCreateNestedManyWithoutBookInput
+  quotes?: Prisma.QuoteCreateNestedManyWithoutBookInput
 }
 
 export type BookUncheckedCreateWithoutEntriesInput = {
@@ -652,6 +718,9 @@ export type BookUncheckedCreateWithoutEntriesInput = {
   coverUrl?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  readings?: Prisma.ReadingUncheckedCreateNestedManyWithoutBookInput
+  reviews?: Prisma.ReviewUncheckedCreateNestedManyWithoutBookInput
+  quotes?: Prisma.QuoteUncheckedCreateNestedManyWithoutBookInput
 }
 
 export type BookCreateOrConnectWithoutEntriesInput = {
@@ -686,6 +755,9 @@ export type BookUpdateWithoutEntriesInput = {
   coverUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  readings?: Prisma.ReadingUpdateManyWithoutBookNestedInput
+  reviews?: Prisma.ReviewUpdateManyWithoutBookNestedInput
+  quotes?: Prisma.QuoteUpdateManyWithoutBookNestedInput
 }
 
 export type BookUncheckedUpdateWithoutEntriesInput = {
@@ -704,6 +776,309 @@ export type BookUncheckedUpdateWithoutEntriesInput = {
   coverUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  readings?: Prisma.ReadingUncheckedUpdateManyWithoutBookNestedInput
+  reviews?: Prisma.ReviewUncheckedUpdateManyWithoutBookNestedInput
+  quotes?: Prisma.QuoteUncheckedUpdateManyWithoutBookNestedInput
+}
+
+export type BookCreateWithoutReadingsInput = {
+  id: string
+  isbn13?: string | null
+  isbn10?: string | null
+  title: string
+  subtitle?: string | null
+  authors?: Prisma.BookCreateauthorsInput | string[]
+  publisher?: string | null
+  publishedDate?: string | null
+  pageCount?: number | null
+  description?: string | null
+  categories?: Prisma.BookCreatecategoriesInput | string[]
+  language?: string | null
+  coverUrl?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  entries?: Prisma.UserBookCreateNestedManyWithoutBookInput
+  reviews?: Prisma.ReviewCreateNestedManyWithoutBookInput
+  quotes?: Prisma.QuoteCreateNestedManyWithoutBookInput
+}
+
+export type BookUncheckedCreateWithoutReadingsInput = {
+  id: string
+  isbn13?: string | null
+  isbn10?: string | null
+  title: string
+  subtitle?: string | null
+  authors?: Prisma.BookCreateauthorsInput | string[]
+  publisher?: string | null
+  publishedDate?: string | null
+  pageCount?: number | null
+  description?: string | null
+  categories?: Prisma.BookCreatecategoriesInput | string[]
+  language?: string | null
+  coverUrl?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  entries?: Prisma.UserBookUncheckedCreateNestedManyWithoutBookInput
+  reviews?: Prisma.ReviewUncheckedCreateNestedManyWithoutBookInput
+  quotes?: Prisma.QuoteUncheckedCreateNestedManyWithoutBookInput
+}
+
+export type BookCreateOrConnectWithoutReadingsInput = {
+  where: Prisma.BookWhereUniqueInput
+  create: Prisma.XOR<Prisma.BookCreateWithoutReadingsInput, Prisma.BookUncheckedCreateWithoutReadingsInput>
+}
+
+export type BookUpsertWithoutReadingsInput = {
+  update: Prisma.XOR<Prisma.BookUpdateWithoutReadingsInput, Prisma.BookUncheckedUpdateWithoutReadingsInput>
+  create: Prisma.XOR<Prisma.BookCreateWithoutReadingsInput, Prisma.BookUncheckedCreateWithoutReadingsInput>
+  where?: Prisma.BookWhereInput
+}
+
+export type BookUpdateToOneWithWhereWithoutReadingsInput = {
+  where?: Prisma.BookWhereInput
+  data: Prisma.XOR<Prisma.BookUpdateWithoutReadingsInput, Prisma.BookUncheckedUpdateWithoutReadingsInput>
+}
+
+export type BookUpdateWithoutReadingsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  isbn13?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isbn10?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  subtitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  authors?: Prisma.BookUpdateauthorsInput | string[]
+  publisher?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  publishedDate?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pageCount?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  categories?: Prisma.BookUpdatecategoriesInput | string[]
+  language?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  coverUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  entries?: Prisma.UserBookUpdateManyWithoutBookNestedInput
+  reviews?: Prisma.ReviewUpdateManyWithoutBookNestedInput
+  quotes?: Prisma.QuoteUpdateManyWithoutBookNestedInput
+}
+
+export type BookUncheckedUpdateWithoutReadingsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  isbn13?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isbn10?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  subtitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  authors?: Prisma.BookUpdateauthorsInput | string[]
+  publisher?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  publishedDate?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pageCount?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  categories?: Prisma.BookUpdatecategoriesInput | string[]
+  language?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  coverUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  entries?: Prisma.UserBookUncheckedUpdateManyWithoutBookNestedInput
+  reviews?: Prisma.ReviewUncheckedUpdateManyWithoutBookNestedInput
+  quotes?: Prisma.QuoteUncheckedUpdateManyWithoutBookNestedInput
+}
+
+export type BookCreateWithoutReviewsInput = {
+  id: string
+  isbn13?: string | null
+  isbn10?: string | null
+  title: string
+  subtitle?: string | null
+  authors?: Prisma.BookCreateauthorsInput | string[]
+  publisher?: string | null
+  publishedDate?: string | null
+  pageCount?: number | null
+  description?: string | null
+  categories?: Prisma.BookCreatecategoriesInput | string[]
+  language?: string | null
+  coverUrl?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  entries?: Prisma.UserBookCreateNestedManyWithoutBookInput
+  readings?: Prisma.ReadingCreateNestedManyWithoutBookInput
+  quotes?: Prisma.QuoteCreateNestedManyWithoutBookInput
+}
+
+export type BookUncheckedCreateWithoutReviewsInput = {
+  id: string
+  isbn13?: string | null
+  isbn10?: string | null
+  title: string
+  subtitle?: string | null
+  authors?: Prisma.BookCreateauthorsInput | string[]
+  publisher?: string | null
+  publishedDate?: string | null
+  pageCount?: number | null
+  description?: string | null
+  categories?: Prisma.BookCreatecategoriesInput | string[]
+  language?: string | null
+  coverUrl?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  entries?: Prisma.UserBookUncheckedCreateNestedManyWithoutBookInput
+  readings?: Prisma.ReadingUncheckedCreateNestedManyWithoutBookInput
+  quotes?: Prisma.QuoteUncheckedCreateNestedManyWithoutBookInput
+}
+
+export type BookCreateOrConnectWithoutReviewsInput = {
+  where: Prisma.BookWhereUniqueInput
+  create: Prisma.XOR<Prisma.BookCreateWithoutReviewsInput, Prisma.BookUncheckedCreateWithoutReviewsInput>
+}
+
+export type BookUpsertWithoutReviewsInput = {
+  update: Prisma.XOR<Prisma.BookUpdateWithoutReviewsInput, Prisma.BookUncheckedUpdateWithoutReviewsInput>
+  create: Prisma.XOR<Prisma.BookCreateWithoutReviewsInput, Prisma.BookUncheckedCreateWithoutReviewsInput>
+  where?: Prisma.BookWhereInput
+}
+
+export type BookUpdateToOneWithWhereWithoutReviewsInput = {
+  where?: Prisma.BookWhereInput
+  data: Prisma.XOR<Prisma.BookUpdateWithoutReviewsInput, Prisma.BookUncheckedUpdateWithoutReviewsInput>
+}
+
+export type BookUpdateWithoutReviewsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  isbn13?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isbn10?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  subtitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  authors?: Prisma.BookUpdateauthorsInput | string[]
+  publisher?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  publishedDate?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pageCount?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  categories?: Prisma.BookUpdatecategoriesInput | string[]
+  language?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  coverUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  entries?: Prisma.UserBookUpdateManyWithoutBookNestedInput
+  readings?: Prisma.ReadingUpdateManyWithoutBookNestedInput
+  quotes?: Prisma.QuoteUpdateManyWithoutBookNestedInput
+}
+
+export type BookUncheckedUpdateWithoutReviewsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  isbn13?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isbn10?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  subtitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  authors?: Prisma.BookUpdateauthorsInput | string[]
+  publisher?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  publishedDate?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pageCount?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  categories?: Prisma.BookUpdatecategoriesInput | string[]
+  language?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  coverUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  entries?: Prisma.UserBookUncheckedUpdateManyWithoutBookNestedInput
+  readings?: Prisma.ReadingUncheckedUpdateManyWithoutBookNestedInput
+  quotes?: Prisma.QuoteUncheckedUpdateManyWithoutBookNestedInput
+}
+
+export type BookCreateWithoutQuotesInput = {
+  id: string
+  isbn13?: string | null
+  isbn10?: string | null
+  title: string
+  subtitle?: string | null
+  authors?: Prisma.BookCreateauthorsInput | string[]
+  publisher?: string | null
+  publishedDate?: string | null
+  pageCount?: number | null
+  description?: string | null
+  categories?: Prisma.BookCreatecategoriesInput | string[]
+  language?: string | null
+  coverUrl?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  entries?: Prisma.UserBookCreateNestedManyWithoutBookInput
+  readings?: Prisma.ReadingCreateNestedManyWithoutBookInput
+  reviews?: Prisma.ReviewCreateNestedManyWithoutBookInput
+}
+
+export type BookUncheckedCreateWithoutQuotesInput = {
+  id: string
+  isbn13?: string | null
+  isbn10?: string | null
+  title: string
+  subtitle?: string | null
+  authors?: Prisma.BookCreateauthorsInput | string[]
+  publisher?: string | null
+  publishedDate?: string | null
+  pageCount?: number | null
+  description?: string | null
+  categories?: Prisma.BookCreatecategoriesInput | string[]
+  language?: string | null
+  coverUrl?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  entries?: Prisma.UserBookUncheckedCreateNestedManyWithoutBookInput
+  readings?: Prisma.ReadingUncheckedCreateNestedManyWithoutBookInput
+  reviews?: Prisma.ReviewUncheckedCreateNestedManyWithoutBookInput
+}
+
+export type BookCreateOrConnectWithoutQuotesInput = {
+  where: Prisma.BookWhereUniqueInput
+  create: Prisma.XOR<Prisma.BookCreateWithoutQuotesInput, Prisma.BookUncheckedCreateWithoutQuotesInput>
+}
+
+export type BookUpsertWithoutQuotesInput = {
+  update: Prisma.XOR<Prisma.BookUpdateWithoutQuotesInput, Prisma.BookUncheckedUpdateWithoutQuotesInput>
+  create: Prisma.XOR<Prisma.BookCreateWithoutQuotesInput, Prisma.BookUncheckedCreateWithoutQuotesInput>
+  where?: Prisma.BookWhereInput
+}
+
+export type BookUpdateToOneWithWhereWithoutQuotesInput = {
+  where?: Prisma.BookWhereInput
+  data: Prisma.XOR<Prisma.BookUpdateWithoutQuotesInput, Prisma.BookUncheckedUpdateWithoutQuotesInput>
+}
+
+export type BookUpdateWithoutQuotesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  isbn13?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isbn10?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  subtitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  authors?: Prisma.BookUpdateauthorsInput | string[]
+  publisher?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  publishedDate?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pageCount?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  categories?: Prisma.BookUpdatecategoriesInput | string[]
+  language?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  coverUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  entries?: Prisma.UserBookUpdateManyWithoutBookNestedInput
+  readings?: Prisma.ReadingUpdateManyWithoutBookNestedInput
+  reviews?: Prisma.ReviewUpdateManyWithoutBookNestedInput
+}
+
+export type BookUncheckedUpdateWithoutQuotesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  isbn13?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isbn10?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  subtitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  authors?: Prisma.BookUpdateauthorsInput | string[]
+  publisher?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  publishedDate?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pageCount?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  categories?: Prisma.BookUpdatecategoriesInput | string[]
+  language?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  coverUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  entries?: Prisma.UserBookUncheckedUpdateManyWithoutBookNestedInput
+  readings?: Prisma.ReadingUncheckedUpdateManyWithoutBookNestedInput
+  reviews?: Prisma.ReviewUncheckedUpdateManyWithoutBookNestedInput
 }
 
 
@@ -713,10 +1088,16 @@ export type BookUncheckedUpdateWithoutEntriesInput = {
 
 export type BookCountOutputType = {
   entries: number
+  readings: number
+  reviews: number
+  quotes: number
 }
 
 export type BookCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   entries?: boolean | BookCountOutputTypeCountEntriesArgs
+  readings?: boolean | BookCountOutputTypeCountReadingsArgs
+  reviews?: boolean | BookCountOutputTypeCountReviewsArgs
+  quotes?: boolean | BookCountOutputTypeCountQuotesArgs
 }
 
 /**
@@ -734,6 +1115,27 @@ export type BookCountOutputTypeDefaultArgs<ExtArgs extends runtime.Types.Extensi
  */
 export type BookCountOutputTypeCountEntriesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.UserBookWhereInput
+}
+
+/**
+ * BookCountOutputType without action
+ */
+export type BookCountOutputTypeCountReadingsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ReadingWhereInput
+}
+
+/**
+ * BookCountOutputType without action
+ */
+export type BookCountOutputTypeCountReviewsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ReviewWhereInput
+}
+
+/**
+ * BookCountOutputType without action
+ */
+export type BookCountOutputTypeCountQuotesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.QuoteWhereInput
 }
 
 
@@ -754,6 +1156,9 @@ export type BookSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   createdAt?: boolean
   updatedAt?: boolean
   entries?: boolean | Prisma.Book$entriesArgs<ExtArgs>
+  readings?: boolean | Prisma.Book$readingsArgs<ExtArgs>
+  reviews?: boolean | Prisma.Book$reviewsArgs<ExtArgs>
+  quotes?: boolean | Prisma.Book$quotesArgs<ExtArgs>
   _count?: boolean | Prisma.BookCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["book"]>
 
@@ -814,6 +1219,9 @@ export type BookSelectScalar = {
 export type BookOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "isbn13" | "isbn10" | "title" | "subtitle" | "authors" | "publisher" | "publishedDate" | "pageCount" | "description" | "categories" | "language" | "coverUrl" | "createdAt" | "updatedAt", ExtArgs["result"]["book"]>
 export type BookInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   entries?: boolean | Prisma.Book$entriesArgs<ExtArgs>
+  readings?: boolean | Prisma.Book$readingsArgs<ExtArgs>
+  reviews?: boolean | Prisma.Book$reviewsArgs<ExtArgs>
+  quotes?: boolean | Prisma.Book$quotesArgs<ExtArgs>
   _count?: boolean | Prisma.BookCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type BookIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
@@ -823,6 +1231,9 @@ export type $BookPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
   name: "Book"
   objects: {
     entries: Prisma.$UserBookPayload<ExtArgs>[]
+    readings: Prisma.$ReadingPayload<ExtArgs>[]
+    reviews: Prisma.$ReviewPayload<ExtArgs>[]
+    quotes: Prisma.$QuotePayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1235,6 +1646,9 @@ readonly fields: BookFieldRefs;
 export interface Prisma__BookClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
   entries<T extends Prisma.Book$entriesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Book$entriesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$UserBookPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  readings<T extends Prisma.Book$readingsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Book$readingsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ReadingPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  reviews<T extends Prisma.Book$reviewsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Book$reviewsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ReviewPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  quotes<T extends Prisma.Book$quotesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Book$quotesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$QuotePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1688,6 +2102,78 @@ export type Book$entriesArgs<ExtArgs extends runtime.Types.Extensions.InternalAr
   take?: number
   skip?: number
   distinct?: Prisma.UserBookScalarFieldEnum | Prisma.UserBookScalarFieldEnum[]
+}
+
+/**
+ * Book.readings
+ */
+export type Book$readingsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Reading
+   */
+  select?: Prisma.ReadingSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Reading
+   */
+  omit?: Prisma.ReadingOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ReadingInclude<ExtArgs> | null
+  where?: Prisma.ReadingWhereInput
+  orderBy?: Prisma.ReadingOrderByWithRelationInput | Prisma.ReadingOrderByWithRelationInput[]
+  cursor?: Prisma.ReadingWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.ReadingScalarFieldEnum | Prisma.ReadingScalarFieldEnum[]
+}
+
+/**
+ * Book.reviews
+ */
+export type Book$reviewsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Review
+   */
+  select?: Prisma.ReviewSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Review
+   */
+  omit?: Prisma.ReviewOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ReviewInclude<ExtArgs> | null
+  where?: Prisma.ReviewWhereInput
+  orderBy?: Prisma.ReviewOrderByWithRelationInput | Prisma.ReviewOrderByWithRelationInput[]
+  cursor?: Prisma.ReviewWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.ReviewScalarFieldEnum | Prisma.ReviewScalarFieldEnum[]
+}
+
+/**
+ * Book.quotes
+ */
+export type Book$quotesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Quote
+   */
+  select?: Prisma.QuoteSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Quote
+   */
+  omit?: Prisma.QuoteOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.QuoteInclude<ExtArgs> | null
+  where?: Prisma.QuoteWhereInput
+  orderBy?: Prisma.QuoteOrderByWithRelationInput | Prisma.QuoteOrderByWithRelationInput[]
+  cursor?: Prisma.QuoteWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.QuoteScalarFieldEnum | Prisma.QuoteScalarFieldEnum[]
 }
 
 /**

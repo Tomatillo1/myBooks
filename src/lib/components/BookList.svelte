@@ -28,7 +28,7 @@
 	type Props = {
 		items: Item[];
 		filters: ListFilters;
-		facets: { genres: string[]; langs: string[] };
+		facets: { genres: string[]; langs: string[]; years?: number[] };
 		/** Page d'un dossier : statut dans les filtres, pas de filtre « dossier » */
 		inFolder?: boolean;
 		placeholder: string;
@@ -113,7 +113,7 @@
 				? f.order === 'asc'
 					? 'desc'
 					: 'asc'
-				: s === 'added' || s === 'published' || s === 'pages'
+				: s === 'added' || s === 'published' || s === 'pages' || s === 'rating' || s === 'finished'
 					? 'desc'
 					: 'asc';
 		sheet = null;
@@ -125,7 +125,12 @@
 
 	const statusView = $derived(inFolder && f.view !== 'tous' ? f.view : null);
 	const activeCount = $derived(
-		(f.genre ? 1 : 0) + (f.lang ? 1 : 0) + (!inFolder && f.folder ? 1 : 0) + (statusView ? 1 : 0)
+		(f.genre ? 1 : 0) +
+			(f.lang ? 1 : 0) +
+			(f.note ? 1 : 0) +
+			(f.annee ? 1 : 0) +
+			(!inFolder && f.folder ? 1 : 0) +
+			(statusView ? 1 : 0)
 	);
 
 	/** Étagère : groupes par auteur (nom de famille) ou par saga (ordre des tomes). */
@@ -191,6 +196,12 @@
 			>{/if}
 		{#if f.lang}<button class="select-chip on" type="button" onclick={() => go({ lang: null })}
 				>{LANGS[f.lang] ?? f.lang}<Icon name="x" /></button
+			>{/if}
+		{#if f.note}<button class="select-chip on" type="button" onclick={() => go({ note: null })}
+				>{f.note}★ et plus<Icon name="x" /></button
+			>{/if}
+		{#if f.annee}<button class="select-chip on" type="button" onclick={() => go({ annee: null })}
+				>Lu en {f.annee}<Icon name="x" /></button
 			>{/if}
 	</div>
 {/if}
@@ -357,16 +368,50 @@
 			>
 		{/each}
 	</div>
-	<p class="sheet-note">
-		<Icon name="star" />Note et année de lecture arriveront avec l’étape 3.
-	</p>
+	<div class="label-row">Note minimale</div>
+	<div class="chips-wrap">
+		{#each [5, 4, 3, 2, 1] as n (n)}
+			<button
+				type="button"
+				class="select-chip"
+				class:on={f.note === n}
+				onclick={() => {
+					sheet = null;
+					go({ note: f.note === n ? null : String(n) });
+				}}>{n === 5 ? '5★' : `${n}★ et plus`}</button
+			>
+		{/each}
+	</div>
+	{#if facets.years?.length}
+		<div class="label-row">Année de lecture</div>
+		<div class="chips-wrap">
+			{#each facets.years as y (y)}
+				<button
+					type="button"
+					class="select-chip"
+					class:on={f.annee === y}
+					onclick={() => {
+						sheet = null;
+						go({ annee: f.annee === y ? null : String(y) });
+					}}>{y}</button
+				>
+			{/each}
+		</div>
+	{/if}
 	{#if activeCount}
 		<button
 			class="btn btn-secondary"
 			type="button"
 			onclick={() => {
 				sheet = null;
-				go({ genre: null, lang: null, dossier: null, ...(inFolder ? { vue: null } : {}) });
+				go({
+					genre: null,
+					lang: null,
+					note: null,
+					annee: null,
+					dossier: null,
+					...(inFolder ? { vue: null } : {})
+				});
 			}}>Réinitialiser</button
 		>
 	{/if}

@@ -39,7 +39,12 @@
 	<header class="lib-head">
 		<div>
 			<h1>Bibliothèque</h1>
-			<span class="count">{formatBooks(data.counts.tous)}</span>
+			<span class="count"
+				>{formatBooks(data.counts.tous)}{#if data.challenge?.goal}
+					· <a class="count-link" href={resolve('/profil')}
+						>défi {data.challenge.year} : {data.challenge.read}/{data.challenge.goal}</a
+					>{/if}</span
+			>
 		</div>
 		<div class="head-actions">
 			{#if data.mode === 'home'}

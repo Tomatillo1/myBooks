@@ -96,3 +96,23 @@ export type SagaVolume = Prisma.SagaVolumeModel
  * Saga d'un livre du catalogue (sagaId null = vérifié, pas de saga trouvée).
  */
 export type BookSaga = Prisma.BookSagaModel
+/**
+ * Model Reading
+ * * Une lecture d'un livre (plusieurs = relectures). Dates du calendrier, sans heure.
+ */
+export type Reading = Prisma.ReadingModel
+/**
+ * Model Review
+ * * Ma note (1 à 10 = demi-étoiles) et mon avis sur un livre.
+ */
+export type Review = Prisma.ReviewModel
+/**
+ * Model Quote
+ * * Citation favorite (avec la page).
+ */
+export type Quote = Prisma.QuoteModel
+/**
+ * Model Challenge
+ * * Défi annuel : nombre de livres à lire dans l'année.
+ */
+export type Challenge = Prisma.ChallengeModel
