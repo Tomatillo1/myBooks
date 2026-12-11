@@ -117,6 +117,7 @@
 				}
 			};
 			await Promise.all(Array.from({ length: WORKERS }, worker));
+			await api('POST', '/profil/import/fin').catch(() => null);
 		} catch (x) {
 			fatal = (x as Error).message;
 		} finally {

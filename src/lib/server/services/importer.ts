@@ -81,6 +81,21 @@ async function bySearch(row: BabelioRow, series: SeriesInfo | null): Promise<str
 	return null;
 }
 
+/**
+ * Open Library range souvent tous les tomes sous une même « œuvre » (« Les rois maudits ») :
+ * pour un tome dont Babelio donne le titre, l'œuvre trouvée doit le contenir.
+ */
+function plausible(found: Found, series: SeriesInfo | null) {
+	if (!found.id.startsWith('ol_') || !series?.rest) return true;
+	const t = normalize(found.title);
+	const rest = normalize(series.rest);
+	return (
+		rest.length < 3 ||
+		t.includes(rest) ||
+		(t.length > 8 && rest.includes(t) && t !== normalize(series.series))
+	);
+}
+
 /** Livre du catalogue correspondant à la ligne (ou null). */
 async function findBook(
 	userId: string,
@@ -95,10 +110,12 @@ async function findBook(
 			orderBy: { createdAt: 'asc' },
 			select
 		});
-		if (known) return known;
+		if (known && plausible(known, series)) return known;
 		const hit = await fromCatalog(isbn);
-		if (hit && (await ensureBook(hit.id)))
-			return prisma.book.findUnique({ where: { id: hit.id }, select });
+		if (hit && plausible({ id: hit.id, title: hit.title, authors: hit.authors }, series)) {
+			if (await ensureBook(hit.id))
+				return prisma.book.findUnique({ where: { id: hit.id }, select });
+		}
 	}
 	const id = await bySearch(row, series);
 	return id ? prisma.book.findUnique({ where: { id }, select }) : null;
@@ -222,8 +239,11 @@ async function importRow(userId: string, folderId: string, row: BabelioRow): Pro
 		userBookId = before.id;
 		kind = 'existing';
 	} else {
-		const ub = await prisma.userBook.create({
-			data: {
+		const ub = await prisma.userBook.upsert({
+			// (upsert : deux lignes du fichier peuvent viser le même livre en même temps)
+			where: { userId_bookId: { userId, bookId: book.id } },
+			update: {},
+			create: {
 				userId,
 				bookId: book.id,
 				status,
@@ -283,4 +303,47 @@ export async function importRows(userId: string, folderId: string, rows: Babelio
 		}
 	}
 	return out;
+}
+
+/**
+ * Fin d'import : les lots tournant en parallèle, une saga perso a pu être créée en double, ou avant
+ * que Wikidata ne fasse connaître la vraie saga (« Les Rois maudits » tome 6 traité avant le tome 2).
+ * On regroupe par nom + auteur, en préférant la saga Wikidata.
+ */
+export async function mergeImportSagas(userId: string) {
+	const mine = await prisma.$queryRaw<{ id: string; name: string; author: string | null }[]>`
+		SELECT DISTINCT s.id, s.name, s.author
+		FROM "UserBook" ub JOIN "BookSaga" bs ON bs."bookId" = ub."bookId" JOIN "Saga" s ON s.id = bs."sagaId"
+		WHERE ub."userId" = ${userId} AND s.id LIKE 'my\_%'`;
+	let merged = 0;
+	for (const perso of mine) {
+		const name = normalize(perso.name);
+		const surname = perso.author ? normalize(perso.author).split(' ').at(-1)! : '';
+		const candidates = await prisma.saga.findMany({
+			where: {
+				id: { not: perso.id },
+				name: { contains: perso.name.split(/\s+/).at(-1)!, mode: 'insensitive' }
+			},
+			select: { id: true, name: true, author: true }
+		});
+		const same = candidates
+			.filter(
+				(c) =>
+					normalize(c.name) === name &&
+					(!c.author || !surname || normalize(c.author).includes(surname))
+			)
+			// Wikidata d'abord, puis l'id le plus petit (stable)
+			.sort(
+				(a, b) =>
+					Number(b.id.startsWith('wd_')) - Number(a.id.startsWith('wd_')) ||
+					a.id.localeCompare(b.id)
+			);
+		const target = same[0];
+		if (!target || (target.id.startsWith('my_') && target.id > perso.id)) continue;
+		await prisma.bookSaga.updateMany({ where: { sagaId: perso.id }, data: { sagaId: target.id } });
+		await prisma.saga.delete({ where: { id: perso.id } }).catch(() => {});
+		await refreshSagaTotal(target.id);
+		merged++;
+	}
+	return { merged };
 }
