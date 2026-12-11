@@ -285,7 +285,8 @@ const reviewFields = {
 export const reviewSchema = z.object(reviewFields);
 
 /** Feuille « J'ai fini » : date de fin + note / avis facultatifs. */
-export const finishSchema = z.object({ finishedAt: day, ...reviewFields });
+/** finishedAt null = « Je ne sais plus » : lu, sans date (hors défi). */
+export const finishSchema = z.object({ finishedAt: day.nullable(), ...reviewFields });
 
 export const quoteSchema = z
 	.object({

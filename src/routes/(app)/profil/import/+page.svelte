@@ -149,11 +149,19 @@
 		<div class="import-hero">
 			<div class="big-icon"><Icon name="import" /></div>
 			<h2>Récupère ta bibliothèque Babelio</h2>
-			<p>
-				Sur Babelio, exporte ta bibliothèque (fichier <b>.csv</b>), puis choisis-le ici. Tes livres,
-				statuts et notes arrivent dans myBooks.
-			</p>
+			<p>Tes livres, statuts et notes Babelio arrivent dans myBooks.</p>
 		</div>
+		<ol class="import-steps">
+			<li>
+				Sur <b>babelio.com</b> : <b>Profil › Paramétrer le compte › Paramètres</b>, puis
+				<b>« Exporter ma bibliothèque »</b>.
+			</li>
+			<li>
+				Babelio télécharge un fichier <b>.csv</b>. Sur iPhone, il arrive dans l’app
+				<b>Fichiers</b> (dossier Téléchargements).
+			</li>
+			<li>Choisis ce fichier ci-dessous.</li>
+		</ol>
 		<label class="btn btn-primary">
 			<Icon name="upload" />Choisir le fichier Babelio
 			<input type="file" accept=".csv,text/csv,text/plain" hidden onchange={pick} />

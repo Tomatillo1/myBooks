@@ -51,6 +51,26 @@
 		it: 'Italien'
 	};
 
+	// Listes longues (ex. 400 livres importés) : affichage par paquets pendant le défilement
+	const CHUNK = 40;
+	let limit = $state(CHUNK);
+	$effect(() => {
+		void items;
+		limit = CHUNK;
+	});
+	const visible = $derived(items.slice(0, limit));
+	/** Sentinelle en bas de liste : charge le paquet suivant un peu avant d'y arriver. */
+	function more(node: HTMLElement) {
+		const io = new IntersectionObserver(
+			(e) => {
+				if (e.some((x) => x.isIntersecting)) limit += CHUNK;
+			},
+			{ rootMargin: '800px 0px' }
+		);
+		io.observe(node);
+		return { destroy: () => io.disconnect() };
+	}
+
 	let display = $state<Display>('grid');
 	let shelfBy = $state<ShelfBy>('author');
 	let editing = $state<Item | null>(null);
@@ -226,18 +246,18 @@
 	</div>
 {:else if display === 'grid'}
 	<div class="lib-grid">
-		{#each items as b (b.id)}
+		{#each visible as b (b.id)}
 			<BookTile book={b} entry={b} caption />
 		{/each}
 	</div>
 {:else if display === 'list'}
 	<div>
-		{#each items as b (b.id)}
+		{#each visible as b (b.id)}
 			<BookRow book={b} entry={b} onedit={() => (editing = b)} />
 		{/each}
 	</div>
 {:else}
-	{#each shelves as s (s.name)}
+	{#each shelves.slice(0, Math.ceil(limit / 8)) as s (s.name)}
 		<div class="shelf-group">
 			<h3>{s.name} <small>{s.items.length}</small></h3>
 			<div class="shelf-row">
@@ -247,6 +267,9 @@
 			</div>
 		</div>
 	{/each}
+{/if}
+{#if limit < items.length && (display !== 'shelf' || Math.ceil(limit / 8) < shelves.length)}
+	{#key limit}<div class="list-more" use:more></div>{/key}
 {/if}
 
 <AddSheet

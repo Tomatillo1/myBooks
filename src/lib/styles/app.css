@@ -4406,3 +4406,78 @@
 		gap: 8px;
 	}
 }
+
+/* =========================================================
+   myBooks — correctifs après import (onglets sagas, listes longues, lu sans date)
+   ========================================================= */
+@layer components {
+	.seg-tabs {
+		display: flex;
+		gap: 4px;
+		margin: 4px 0 14px;
+		padding: 4px;
+		border-radius: 14px;
+		background: var(--surface);
+	}
+	.seg-tabs button {
+		flex: 1;
+		height: 38px;
+		border-radius: 10px;
+		font-size: 14.5px;
+		font-weight: 600;
+		color: var(--text-muted);
+	}
+	.seg-tabs button.on {
+		background: var(--surface-2);
+		color: var(--text);
+	}
+	.seg-tabs small {
+		margin-left: 4px;
+		font-weight: 500;
+		color: var(--text-muted);
+	}
+	em.gold {
+		font-style: normal;
+		color: var(--gold);
+	}
+	.list-more {
+		height: 1px;
+	}
+	.undated-toggle {
+		display: flex;
+		align-items: center;
+		gap: 10px;
+		margin-top: 10px;
+		font-size: 14.5px;
+		color: var(--text-muted);
+	}
+	.undated-toggle input {
+		width: 20px;
+		height: 20px;
+		accent-color: var(--gold);
+	}
+	.date-input:disabled {
+		opacity: 0.4;
+	}
+	.reading-line.undated {
+		cursor: default;
+	}
+}
+
+@layer components {
+	.import-steps {
+		margin: 0 0 14px;
+		padding: 14px 16px 14px 34px;
+		border-radius: var(--radius-md);
+		background: var(--surface);
+		font-size: 14.5px;
+		list-style: decimal;
+	}
+	.import-steps li + li {
+		margin-top: 8px;
+	}
+	.import-steps li::marker {
+		color: var(--gold);
+		font-weight: 700;
+	}
+}

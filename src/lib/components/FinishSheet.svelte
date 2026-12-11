@@ -10,6 +10,8 @@
 
 	/** Feuille « J'ai fini » : s'ouvre après un passage en « Lu », depuis n'importe quelle page. */
 	let date = $state(todayParis());
+	/** « Je ne sais plus » : lu sans date (ne compte pas dans le défi) */
+	let undated = $state(false);
 	let rating = $state<number | null>(null);
 	let text = $state('');
 	let visibility = $state<Visibility>('FRIENDS');
@@ -21,6 +23,7 @@
 	$effect(() => {
 		if (!book) return;
 		date = todayParis();
+		undated = false;
 		rating = null;
 		text = '';
 		visibility = 'FRIENDS';
@@ -35,7 +38,7 @@
 		err = null;
 		try {
 			await api('POST', `/livres/${book.id}/fini`, {
-				finishedAt: date,
+				finishedAt: undated ? null : date,
 				rating,
 				text: text.trim() || null,
 				visibility
@@ -61,7 +64,18 @@
 		</div>
 
 		<div class="label-row">Fini le</div>
-		<input class="date-input" type="date" bind:value={date} max={todayParis()} required />
+		<input
+			class="date-input"
+			type="date"
+			bind:value={date}
+			max={todayParis()}
+			required
+			disabled={undated}
+		/>
+		<label class="undated-toggle">
+			<input type="checkbox" bind:checked={undated} />
+			Je ne sais plus (pas de date, ne compte pas dans le défi)
+		</label>
 
 		<ReviewFields
 			bind:rating
@@ -73,8 +87,11 @@
 
 		{#if err}<p class="inline-error" role="alert">{err}</p>{/if}
 		<div style="height:16px"></div>
-		<button class="btn btn-primary" type="button" disabled={busy || !date} onclick={save}
-			>Enregistrer</button
+		<button
+			class="btn btn-primary"
+			type="button"
+			disabled={busy || (!undated && !date)}
+			onclick={save}>Enregistrer</button
 		>
 		<button class="btn btn-link" type="button" disabled={busy} onclick={close}>Plus tard</button>
 	{/if}

@@ -13,12 +13,10 @@ export const load: PageServerLoad = async ({ url, locals }) => {
 			home(userId),
 			challengeOf(userId)
 		]);
-		// Sagas : arrivent après l'affichage (la 1re recherche Wikidata d'un livre peut être lente)
-		const sagas = resolvePending(userId, 4)
-			.catch(() => 0)
-			.then(() => mySagas(userId))
-			.catch(() => []);
-		return { counts: c, mode: 'home' as const, sections, sagas, challenge };
+		const sagas = mySagas(userId).catch(() => []);
+		// Recherche Wikidata de quelques livres pas encore vérifiés, sans retarder l'affichage
+		const pending = resolvePending(userId, 4).catch(() => 0);
+		return { counts: c, mode: 'home' as const, sections, sagas, pending, challenge };
 	}
 	const filters = parseList(url.searchParams);
 	const [c, items, f] = await Promise.all([counts(userId), list(userId, filters), facets(userId)]);

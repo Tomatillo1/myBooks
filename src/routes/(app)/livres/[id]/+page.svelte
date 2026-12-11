@@ -244,7 +244,20 @@
 				</button>
 			{/each}
 		</div>
-	{:else}
+	{/if}
+	{#if entry?.status === 'LU' && !rd.readings.some((r) => r.finishedAt)}
+		<!-- Lu sans date (import, ou « Je ne sais plus ») -->
+		<div class="card-list" style:margin-top={rd.readings.length ? '8px' : null}>
+			<button class="reading-line" type="button" onclick={() => (readingEdit = 'new')}>
+				<Icon name="check-circle" fill />
+				<span>
+					<b>Lu</b>
+					<small>Date inconnue · touche pour l’ajouter</small>
+				</span>
+				<Icon name="plus" class="muted-ico" />
+			</button>
+		</div>
+	{:else if !rd.readings.length}
 		<p class="empty-line">Pas encore de lecture enregistrée.</p>
 	{/if}
 

@@ -411,26 +411,56 @@ export type MissingTome = {
 	position: number;
 	title: string;
 	book: BookSummary | null;
-	/** pas chez moi / chez moi mais pas lu / chez moi mais pas possédé */
+	/** chez moi / possédé / dans ma wishlist */
 	have: boolean;
-	read: boolean;
 	owned: boolean;
+	wishlist: boolean;
 };
 
-/** Tomes manquants de toutes mes sagas (page Sagas « Il me manque »). */
+/**
+ * Tomes que je ne possède pas, de toutes mes sagas (page Sagas « Il me manque ») :
+ * absents de ma bibliothèque, ou chez moi sans être possédés (wishlist, à lire emprunté…).
+ * Une seule requête pour toutes les sagas. Une saga perso (sans liste Wikidata) donne « Tome N ».
+ */
 export async function missingTomes(userId: string, sagas: SagaProgress[]): Promise<MissingTome[]> {
 	if (!sagas.length) return [];
-	const volumes = await prisma.sagaVolume.findMany({
-		where: { sagaId: { in: sagas.map((s) => s.id) } },
-		orderBy: [{ sagaId: 'asc' }, { position: 'asc' }]
-	});
+	const ids = sagas.map((s) => s.id);
+	const [volumes, rows] = await Promise.all([
+		prisma.sagaVolume.findMany({
+			where: { sagaId: { in: ids } },
+			orderBy: [{ sagaId: 'asc' }, { position: 'asc' }]
+		}),
+		prisma.$queryRaw<
+			{ sagaId: string; position: number; bookId: string; owned: boolean; wishlist: boolean }[]
+		>`
+			SELECT bs."sagaId", bs.position, bs."bookId", ub.owned, ub.wishlist
+			FROM "BookSaga" bs JOIN "UserBook" ub ON ub."bookId" = bs."bookId" AND ub."userId" = ${userId}
+			WHERE bs."sagaId" = ANY(${ids}) AND bs.position IS NOT NULL`
+	]);
 	const out: MissingTome[] = [];
 	for (const s of sagas) {
-		const { have, read, owned, mine } = await userPositions(userId, s.id);
-		for (const v of volumes.filter((x) => x.sagaId === s.id)) {
-			if (have.has(v.position) && read.has(v.position) && owned.has(v.position)) continue;
-			const myId = mine.find((m) => m.position === v.position)?.bookId;
-			const id = myId ?? v.bookId;
+		const mine = rows.filter((r) => r.sagaId === s.id);
+		const at = (p: number) => mine.filter((r) => r.position === p);
+		const vols = volumes.filter((v) => v.sagaId === s.id);
+		const list = vols.length
+			? vols.map((v) => ({
+					position: v.position,
+					title: v.title,
+					year: v.year,
+					coverUrl: v.coverUrl,
+					bookId: v.bookId
+				}))
+			: Array.from({ length: s.total }, (_, i) => ({
+					position: i + 1,
+					title: `Tome ${i + 1}`,
+					year: null,
+					coverUrl: null,
+					bookId: null as string | null
+				}));
+		for (const v of list) {
+			const here = at(v.position);
+			if (here.some((r) => r.owned)) continue;
+			const id = here[0]?.bookId ?? v.bookId;
 			out.push({
 				sagaId: s.id,
 				sagaName: s.name,
@@ -446,9 +476,9 @@ export async function missingTomes(userId: string, sagas: SagaProgress[]): Promi
 							isbn13: null
 						}
 					: null,
-				have: have.has(v.position),
-				read: read.has(v.position),
-				owned: owned.has(v.position)
+				have: here.length > 0,
+				owned: false,
+				wishlist: here.some((r) => r.wishlist)
 			});
 		}
 	}

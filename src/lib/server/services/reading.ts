@@ -216,15 +216,20 @@ export async function saveReview(userId: string, bookId: string, r: ReviewInput)
 export async function finishBook(
 	userId: string,
 	bookId: string,
-	input: ReviewInput & { finishedAt: Day }
+	input: ReviewInput & { finishedAt: Day | null }
 ) {
 	await mustHaveBook(bookId);
 	const last = await prisma.reading.findFirst({
 		where: { userId, bookId, finishedAt: { not: null } },
 		orderBy: [{ finishedAt: 'desc' }, { updatedAt: 'desc' }]
 	});
-	const finishedAt = fromDay(input.finishedAt)!;
-	if (last) {
+	const finishedAt = fromDay(input.finishedAt);
+	if (!finishedAt) {
+		// « Je ne sais plus » : la lecture datée d'aujourd'hui, créée à l'instant par le passage
+		// en « Lu », est retirée ; le livre reste « Lu », sans date, et ne compte pas dans le défi
+		if (last && last.updatedAt > new Date(Date.now() - UNDO_MS))
+			await prisma.reading.delete({ where: { id: last.id } });
+	} else if (last) {
 		// Le début ne peut pas être après la fin
 		const startedAt = last.startedAt && last.startedAt > finishedAt ? finishedAt : last.startedAt;
 		await prisma.reading.update({ where: { id: last.id }, data: { finishedAt, startedAt } });
