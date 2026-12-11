@@ -70,7 +70,9 @@
 				<b>{s.avgRating ? s.avgRating.toLocaleString('fr-FR') : '–'}</b><span>note moyenne /5</span>
 			</div>
 			<div>
-				<b>{s.avgDays ?? '–'}</b><span>jours par livre en moyenne</span>
+				<b>{s.avgDays ?? '–'}</b><span
+					>{s.avgDays === 1 ? 'jour' : 'jours'} par livre en moyenne</span
+				>
 			</div>
 		</div>
 		{#if s.longest}
