@@ -157,8 +157,9 @@
 				<b>« Exporter ma bibliothèque »</b>.
 			</li>
 			<li>
-				Babelio télécharge un fichier <b>.csv</b>. Sur iPhone, il arrive dans l’app
-				<b>Fichiers</b> (dossier Téléchargements).
+				Babelio télécharge un fichier <b>.csv</b>.
+				<b>iPhone</b> : app <b>Fichiers</b> › Sur mon iPhone (ou iCloud Drive) › Téléchargements.
+				<b>Android</b> : app <b>Fichiers</b> (ou « Mes fichiers ») › Téléchargements (Download).
 			</li>
 			<li>Choisis ce fichier ci-dessous.</li>
 		</ol>

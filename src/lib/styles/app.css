@@ -4481,3 +4481,23 @@
 		font-weight: 700;
 	}
 }
+
+@layer components {
+	/* Feuilles : défilement vertical seulement. Sur iPhone, un champ date plus large que l'écran
+	   faisait glisser la feuille « J'ai fini » dans tous les sens. */
+	.sheet {
+		overflow-x: hidden;
+		overscroll-behavior: contain;
+		touch-action: pan-y;
+	}
+	.sheet input[type='date'] {
+		display: block;
+		min-width: 0;
+		max-width: 100%;
+		-webkit-appearance: none;
+		appearance: none;
+	}
+	.sheet input[type='date']::-webkit-date-and-time-value {
+		text-align: left;
+	}
+}
