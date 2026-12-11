@@ -191,8 +191,9 @@ async function linkBabelioSaga(book: Found, series: SeriesInfo, author: string) 
 
 async function linkSaga(book: Found, series: SeriesInfo, author: string) {
 	const link = await prisma.bookSaga.findUnique({ where: { bookId: book.id } });
+	// Le n° de tome de Babelio (choisi par le lecteur) prime sur celui deviné d'après Wikidata
 	if (link?.sagaId) {
-		if (link.position == null)
+		if (link.position !== series.position)
 			await prisma.bookSaga.update({
 				where: { bookId: book.id },
 				data: { position: series.position }
@@ -204,7 +205,7 @@ async function linkSaga(book: Found, series: SeriesInfo, author: string) {
 		// D'abord Wikidata (vrai nombre de tomes) ; une panne n'empêche pas l'import
 		const wd = await resolveBookSaga(book).catch(() => null);
 		if (wd) {
-			if (wd.position == null)
+			if (wd.position !== series.position)
 				await prisma.bookSaga.update({
 					where: { bookId: book.id },
 					data: { position: series.position }
@@ -216,9 +217,34 @@ async function linkSaga(book: Found, series: SeriesInfo, author: string) {
 	await linkBabelioSaga(book, series, author);
 }
 
+/** Livre déjà dans ma bibliothèque pour cette ligne (même ISBN, ou même titre + auteur) : import relancé. */
+async function inMyLibrary(userId: string, row: BabelioRow, series: SeriesInfo | null) {
+	const isbn = isbnOf(row.isbn);
+	if (isbn) {
+		const ub = await prisma.userBook.findFirst({
+			where: { userId, book: { isbn13: isbn } },
+			select: { book: { select } }
+		});
+		if (ub) return ub.book;
+	}
+	const titles = [row.title, series?.rest].filter((t): t is string => !!t);
+	const ubs = await prisma.userBook.findMany({
+		where: {
+			userId,
+			book: { OR: titles.map((t) => ({ title: { equals: t, mode: 'insensitive' as const } })) }
+		},
+		select: { book: { select } },
+		take: 5
+	});
+	const s = normalize(babelioSurname(row.author));
+	return (
+		ubs.map((u) => u.book).find((b) => !s || normalize(b.authors.join(' ')).includes(s)) ?? null
+	);
+}
+
 async function importRow(userId: string, folderId: string, row: BabelioRow): Promise<ImportResult> {
 	const series = parseSeries(row.title);
-	let book = await findBook(userId, row, series);
+	let book = (await inMyLibrary(userId, row, series)) ?? (await findBook(userId, row, series));
 	let kind: ImportResult['kind'] = 'found';
 	if (!book) {
 		// Titre Babelio complet (il garde « tome N » pour s'y retrouver)

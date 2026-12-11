@@ -14,8 +14,9 @@
 		message?: string;
 	};
 
+	// 2 lots de 5 en parallèle : assez rapide sans dépasser la limite de Google Books
 	const BATCH = 5;
-	const WORKERS = 3;
+	const WORKERS = 2;
 
 	let step = $state<'pick' | 'preview' | 'running' | 'done'>('pick');
 	let fileError = $state<string | null>(null);
