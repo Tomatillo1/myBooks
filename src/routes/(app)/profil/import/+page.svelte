@@ -176,7 +176,7 @@
 			</p>
 		</div>
 		<p class="sheet-note">
-			<Icon name="clock" />Compte environ {Math.max(1, Math.round(stats.total / 90))} min. Garde l’appli
+			<Icon name="clock" />Compte de 1 à {Math.max(2, Math.round(stats.total / 80))} min. Garde l’appli
 			ouverte pendant l’import.
 		</p>
 		<button class="btn btn-primary" type="button" onclick={start}
