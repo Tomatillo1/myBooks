@@ -283,6 +283,7 @@ export async function saveEntry(
 	if (!isKept(e)) {
 		await prisma.userBook.deleteMany({ where: { userId, bookId } });
 		await syncReadings(userId, bookId, before?.status ?? null, null);
+		if (before) await refreshManualSaga(bookId);
 		return null;
 	}
 	if (!(await ensureBook(bookId)))
@@ -304,5 +305,19 @@ export async function saveEntry(
 			});
 	});
 	await syncReadings(userId, bookId, before?.status ?? null, e.status);
+	if (!before) await refreshManualSaga(bookId);
 	return e;
+}
+
+/**
+ * Livre ajouté à la main qui entre ou sort d'une bibliothèque : le nombre de tomes de sa saga est
+ * recalculé (un tome 12 retiré ne laisse plus la saga à 12).
+ */
+async function refreshManualSaga(bookId: string) {
+	if (!bookId.startsWith('m_')) return;
+	const link = await prisma.bookSaga.findUnique({ where: { bookId }, select: { sagaId: true } });
+	if (!link?.sagaId) return;
+	// Import différé : sagas.ts importe déjà ce fichier
+	const { refreshSagaTotal } = await import('./sagas');
+	await refreshSagaTotal(link.sagaId);
 }

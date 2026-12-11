@@ -192,6 +192,11 @@
 			items = items.map((i) =>
 				i.isbn === isbn ? { isbn, state: hit ? 'found' : 'unknown', hit: hit ?? undefined } : i
 			);
+			// Livre inconnu : on propose tout de suite de l'ajouter à la main (la caméra attend)
+			if (!hit) {
+				paused = true;
+				unknown = isbn;
+			}
 		} catch {
 			items = items.map((i) => (i.isbn === isbn ? { isbn, state: 'error' } : i));
 		}
@@ -278,10 +283,21 @@
 		else goto(resolve('/'));
 	}
 
-	function addByHand(isbn: string) {
+	/** Ajout à la main (ISBN pré-rempli si connu) ; on revient ensuite au scanner. */
+	function addByHand(isbn: string | null) {
+		// Le livre quitte la série : il sera ajouté par le formulaire
+		if (isbn) removeItem(isbn);
+		unknown = null;
+		const qs = isbn ? `?isbn=${isbn}&retour=scanner` : '?retour=scanner';
 		// La série en cours est gardée : elle revient au retour sur le scanner
-		// eslint-disable-next-line svelte/no-navigation-without-resolve -- route résolue + ISBN
-		goto(resolve('/livres/nouveau') + `?isbn=${isbn}`);
+		// eslint-disable-next-line svelte/no-navigation-without-resolve -- route résolue + paramètres
+		goto(resolve('/livres/nouveau') + qs);
+	}
+
+	/** « Ignorer » un ISBN inconnu : il quitte aussi la série. */
+	function ignoreUnknown() {
+		if (unknown && mode === 'series') removeItem(unknown);
+		resume();
 	}
 
 	// Série gardée pendant la session (aller ajouter un livre à la main puis revenir)
@@ -387,6 +403,9 @@
 				paused = true;
 			}}><Icon name="keyboard" />Taper le code à la main</button
 		>
+		<button class="scan-type" type="button" onclick={() => addByHand(null)}
+			><Icon name="plus" />Pas de code-barres ? Ajout à la main</button
+		>
 
 		{#if mode === 'series' && last}
 			{#key last.isbn + last.state}
@@ -445,13 +464,13 @@
 		onsaved={() => {}}
 	/>
 
-	<!-- Un livre : ISBN inconnu -->
-	<Sheet open={!!unknown} label="Livre introuvable" onclose={resume} confirm>
+	<!-- ISBN inconnu (un livre et mode série) -->
+	<Sheet open={!!unknown} label="Livre introuvable" onclose={ignoreUnknown} confirm>
 		<div class="big-icon"><Icon name="barcode" /></div>
 		<h3>ISBN {unknown ? formatIsbn(unknown) : ''} inconnu</h3>
 		<p>Ce livre n’est ni dans Google Books ni dans Open Library.</p>
 		<div class="sheet-actions">
-			<button class="btn btn-ghost" type="button" onclick={resume}>Ignorer</button>
+			<button class="btn btn-ghost" type="button" onclick={ignoreUnknown}>Ignorer</button>
 			<button class="btn btn-primary" type="button" onclick={() => addByHand(unknown!)}
 				>L’ajouter à la main</button
 			>

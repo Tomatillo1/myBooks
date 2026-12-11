@@ -3,6 +3,7 @@
 	import { resolve } from '$app/paths';
 	import { isKept, type Entry, type ManualInitial, type SagaChoice, type Status } from '$lib/books';
 	import { toIsbn13 } from '$lib/isbn';
+	import { navMemory } from '$lib/nav-memory.svelte';
 	import { GENRE_CHOICES } from '$lib/reading';
 	import { api } from '$lib/reading.svelte';
 	import { showToast } from '$lib/toast.svelte';
@@ -12,8 +13,8 @@
 	import PhotoPicker from './PhotoPicker.svelte';
 
 	/** Formulaire d'ajout (ou de modification) d'un livre absent des catalogues. */
-	type Props = { initial: ManualInitial; sagas: SagaChoice[] };
-	let { initial, sagas }: Props = $props();
+	type Props = { initial: ManualInitial; sagas: SagaChoice[]; fromScanner?: boolean };
+	let { initial, sagas, fromScanner = false }: Props = $props();
 
 	const editing = $derived(!!initial.id);
 	const LANGS = [
@@ -113,7 +114,10 @@
 			} else {
 				const r = await api('POST', '/livres/manuel', { book, entry });
 				showToast({ title: 'Livre ajouté à ta bibliothèque', sub: title });
-				await goto(resolve(`/livres/${r.id}`), { replaceState: true });
+				// Venu du scanner : on y retourne pour continuer à scanner (sans doubler l'historique)
+				if (fromScanner && navMemory.inApp) history.back();
+				else if (fromScanner) await goto(resolve('/scanner'), { replaceState: true });
+				else await goto(resolve(`/livres/${r.id}`), { replaceState: true });
 			}
 		} catch (x) {
 			errors = { form: (x as Error).message };

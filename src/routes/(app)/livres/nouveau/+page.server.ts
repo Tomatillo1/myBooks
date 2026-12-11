@@ -21,5 +21,9 @@ export const load: PageServerLoad = async ({ url, locals }) => {
 		coverUrl: null,
 		saga: null
 	};
-	return { initial, sagas: await sagaChoices(locals.user!.id) };
+	return {
+		initial,
+		sagas: await sagaChoices(locals.user!.id),
+		fromScanner: q.get('retour') === 'scanner'
+	};
 };

@@ -25,11 +25,7 @@ async function ensureSaga(sagaQid: string): Promise<boolean> {
 	const { name, author, volumes } = await sagaVolumes(sagaQid);
 	if (volumes.length < 2) return !!existing;
 	// Un tome ajouté à la main au-delà de ceux de Wikidata (ex. tome 4) agrandit la saga
-	const maxPos = await prisma.bookSaga.aggregate({
-		where: { sagaId: id },
-		_max: { position: true }
-	});
-	const total = Math.max(volumes.length, maxPos._max.position ?? 0);
+	const total = Math.max(volumes.length, await maxKeptPosition(id));
 	await prisma.$transaction(async (tx) => {
 		await tx.saga.upsert({
 			where: { id },
@@ -48,6 +44,38 @@ async function ensureSaga(sagaQid: string): Promise<boolean> {
 		});
 	});
 	return true;
+}
+
+/** Plus grand n° de tome parmi les livres de la saga encore dans au moins une bibliothèque. */
+async function maxKeptPosition(sagaId: string): Promise<number> {
+	const links = await prisma.bookSaga.findMany({
+		where: { sagaId, position: { not: null } },
+		select: { bookId: true, position: true }
+	});
+	if (!links.length) return 0;
+	const kept = await prisma.userBook.findMany({
+		where: { bookId: { in: links.map((l) => l.bookId) } },
+		select: { bookId: true },
+		distinct: ['bookId']
+	});
+	const ids = new Set(kept.map((k) => k.bookId));
+	return Math.max(0, ...links.filter((l) => ids.has(l.bookId)).map((l) => l.position!));
+}
+
+/**
+ * Recalcule le nombre de tomes d'une saga : tomes connus (Wikidata) ou plus grand tome ajouté à la
+ * main encore dans une bibliothèque. Un tome 12 retiré (ou renuméroté) ne gonfle plus la saga.
+ */
+export async function refreshSagaTotal(sagaId: string | null | undefined) {
+	if (!sagaId) return;
+	const [volumes, maxPos] = await Promise.all([
+		prisma.sagaVolume.count({ where: { sagaId } }),
+		maxKeptPosition(sagaId)
+	]);
+	await prisma.saga.updateMany({
+		where: { id: sagaId },
+		data: { total: Math.max(volumes, maxPos, 1) }
+	});
 }
 
 /** Numéro de tome d'après le titre, quand Wikidata ne le donne pas pour cette édition. */

@@ -7,6 +7,7 @@ import type { Entry } from '$lib/books';
 import { DomainError } from '$lib/server/errors';
 import { dropImage, imageUrl, ownImage } from '$lib/server/images';
 import { prisma } from '$lib/server/prisma';
+import { refreshSagaTotal } from './sagas';
 import type { ManualBookInput } from '$lib/server/validation';
 import { saveEntry } from './library';
 
@@ -73,12 +74,14 @@ function fields(input: ManualBookInput, coverImageId: string | null) {
 /** Saga choisie : existante, ou nouvelle (créée pour l'occasion, id « my_… »). */
 async function linkSaga(userId: string, bookId: string, saga: ManualBookInput['saga']) {
 	if (!saga) {
+		const old = await prisma.bookSaga.findUnique({ where: { bookId }, select: { sagaId: true } });
 		// « Pas de saga » : on le note pour ne pas aller la chercher sur Wikidata
 		await prisma.bookSaga.upsert({
 			where: { bookId },
 			create: { bookId, sagaId: null, position: null },
 			update: { sagaId: null, position: null, checkedAt: new Date() }
 		});
+		await refreshSagaTotal(old?.sagaId);
 		return;
 	}
 	let sagaId = saga.id;
@@ -91,16 +94,20 @@ async function linkSaga(userId: string, bookId: string, saga: ManualBookInput['s
 			data: { id: sagaId, name: saga.name!, author: book?.authors[0] ?? null, total: saga.position }
 		});
 	}
-	// Tome au-delà du nombre connu (ex. tome 4 absent de Wikidata) : la saga s'agrandit
-	await prisma.saga.updateMany({
-		where: { id: sagaId, total: { lt: saga.position } },
-		data: { total: saga.position }
-	});
+	const before = await prisma.bookSaga.findUnique({ where: { bookId }, select: { sagaId: true } });
 	await prisma.bookSaga.upsert({
 		where: { bookId },
 		create: { bookId, sagaId, position: saga.position },
 		update: { sagaId, position: saga.position, checkedAt: new Date() }
 	});
+	// Tome au-delà du nombre connu (ex. tome 4 absent de Wikidata) : la saga s'agrandit ;
+	// l'ancienne saga (livre déplacé ou renuméroté) reprend sa vraie taille
+	await prisma.saga.updateMany({
+		where: { id: sagaId, total: { lt: saga.position } },
+		data: { total: saga.position }
+	});
+	if (before?.sagaId && before.sagaId !== sagaId) await refreshSagaTotal(before.sagaId);
+	else await refreshSagaTotal(sagaId);
 	void userId;
 }
 
