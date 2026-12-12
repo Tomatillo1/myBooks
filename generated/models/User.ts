@@ -232,6 +232,9 @@ export type UserWhereInput = {
   challenges?: Prisma.ChallengeListRelationFilter
   images?: Prisma.ImageListRelationFilter
   manualBooks?: Prisma.BookListRelationFilter
+  sagas?: Prisma.SagaListRelationFilter
+  sagaPrefs?: Prisma.UserSagaListRelationFilter
+  bookSagas?: Prisma.UserBookSagaListRelationFilter
 }
 
 export type UserOrderByWithRelationInput = {
@@ -255,6 +258,9 @@ export type UserOrderByWithRelationInput = {
   challenges?: Prisma.ChallengeOrderByRelationAggregateInput
   images?: Prisma.ImageOrderByRelationAggregateInput
   manualBooks?: Prisma.BookOrderByRelationAggregateInput
+  sagas?: Prisma.SagaOrderByRelationAggregateInput
+  sagaPrefs?: Prisma.UserSagaOrderByRelationAggregateInput
+  bookSagas?: Prisma.UserBookSagaOrderByRelationAggregateInput
 }
 
 export type UserWhereUniqueInput = Prisma.AtLeast<{
@@ -281,6 +287,9 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   challenges?: Prisma.ChallengeListRelationFilter
   images?: Prisma.ImageListRelationFilter
   manualBooks?: Prisma.BookListRelationFilter
+  sagas?: Prisma.SagaListRelationFilter
+  sagaPrefs?: Prisma.UserSagaListRelationFilter
+  bookSagas?: Prisma.UserBookSagaListRelationFilter
 }, "id" | "email" | "username">
 
 export type UserOrderByWithAggregationInput = {
@@ -336,6 +345,9 @@ export type UserCreateInput = {
   challenges?: Prisma.ChallengeCreateNestedManyWithoutUserInput
   images?: Prisma.ImageCreateNestedManyWithoutUserInput
   manualBooks?: Prisma.BookCreateNestedManyWithoutCreatedByInput
+  sagas?: Prisma.SagaCreateNestedManyWithoutOwnerInput
+  sagaPrefs?: Prisma.UserSagaCreateNestedManyWithoutUserInput
+  bookSagas?: Prisma.UserBookSagaCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateInput = {
@@ -359,6 +371,9 @@ export type UserUncheckedCreateInput = {
   challenges?: Prisma.ChallengeUncheckedCreateNestedManyWithoutUserInput
   images?: Prisma.ImageUncheckedCreateNestedManyWithoutUserInput
   manualBooks?: Prisma.BookUncheckedCreateNestedManyWithoutCreatedByInput
+  sagas?: Prisma.SagaUncheckedCreateNestedManyWithoutOwnerInput
+  sagaPrefs?: Prisma.UserSagaUncheckedCreateNestedManyWithoutUserInput
+  bookSagas?: Prisma.UserBookSagaUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserUpdateInput = {
@@ -382,6 +397,9 @@ export type UserUpdateInput = {
   challenges?: Prisma.ChallengeUpdateManyWithoutUserNestedInput
   images?: Prisma.ImageUpdateManyWithoutUserNestedInput
   manualBooks?: Prisma.BookUpdateManyWithoutCreatedByNestedInput
+  sagas?: Prisma.SagaUpdateManyWithoutOwnerNestedInput
+  sagaPrefs?: Prisma.UserSagaUpdateManyWithoutUserNestedInput
+  bookSagas?: Prisma.UserBookSagaUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateInput = {
@@ -405,6 +423,9 @@ export type UserUncheckedUpdateInput = {
   challenges?: Prisma.ChallengeUncheckedUpdateManyWithoutUserNestedInput
   images?: Prisma.ImageUncheckedUpdateManyWithoutUserNestedInput
   manualBooks?: Prisma.BookUncheckedUpdateManyWithoutCreatedByNestedInput
+  sagas?: Prisma.SagaUncheckedUpdateManyWithoutOwnerNestedInput
+  sagaPrefs?: Prisma.UserSagaUncheckedUpdateManyWithoutUserNestedInput
+  bookSagas?: Prisma.UserBookSagaUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateManyInput = {
@@ -587,6 +608,50 @@ export type UserUpdateOneRequiredWithoutFoldersNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutFoldersInput, Prisma.UserUpdateWithoutFoldersInput>, Prisma.UserUncheckedUpdateWithoutFoldersInput>
 }
 
+export type UserCreateNestedOneWithoutSagasInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutSagasInput, Prisma.UserUncheckedCreateWithoutSagasInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutSagasInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneWithoutSagasNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutSagasInput, Prisma.UserUncheckedCreateWithoutSagasInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutSagasInput
+  upsert?: Prisma.UserUpsertWithoutSagasInput
+  disconnect?: Prisma.UserWhereInput | boolean
+  delete?: Prisma.UserWhereInput | boolean
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutSagasInput, Prisma.UserUpdateWithoutSagasInput>, Prisma.UserUncheckedUpdateWithoutSagasInput>
+}
+
+export type UserCreateNestedOneWithoutSagaPrefsInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutSagaPrefsInput, Prisma.UserUncheckedCreateWithoutSagaPrefsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutSagaPrefsInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutSagaPrefsNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutSagaPrefsInput, Prisma.UserUncheckedCreateWithoutSagaPrefsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutSagaPrefsInput
+  upsert?: Prisma.UserUpsertWithoutSagaPrefsInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutSagaPrefsInput, Prisma.UserUpdateWithoutSagaPrefsInput>, Prisma.UserUncheckedUpdateWithoutSagaPrefsInput>
+}
+
+export type UserCreateNestedOneWithoutBookSagasInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutBookSagasInput, Prisma.UserUncheckedCreateWithoutBookSagasInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutBookSagasInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutBookSagasNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutBookSagasInput, Prisma.UserUncheckedCreateWithoutBookSagasInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutBookSagasInput
+  upsert?: Prisma.UserUpsertWithoutBookSagasInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutBookSagasInput, Prisma.UserUpdateWithoutBookSagasInput>, Prisma.UserUncheckedUpdateWithoutBookSagasInput>
+}
+
 export type UserCreateNestedOneWithoutReadingsInput = {
   create?: Prisma.XOR<Prisma.UserCreateWithoutReadingsInput, Prisma.UserUncheckedCreateWithoutReadingsInput>
   connectOrCreate?: Prisma.UserCreateOrConnectWithoutReadingsInput
@@ -677,6 +742,9 @@ export type UserCreateWithoutSessionsInput = {
   challenges?: Prisma.ChallengeCreateNestedManyWithoutUserInput
   images?: Prisma.ImageCreateNestedManyWithoutUserInput
   manualBooks?: Prisma.BookCreateNestedManyWithoutCreatedByInput
+  sagas?: Prisma.SagaCreateNestedManyWithoutOwnerInput
+  sagaPrefs?: Prisma.UserSagaCreateNestedManyWithoutUserInput
+  bookSagas?: Prisma.UserBookSagaCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutSessionsInput = {
@@ -699,6 +767,9 @@ export type UserUncheckedCreateWithoutSessionsInput = {
   challenges?: Prisma.ChallengeUncheckedCreateNestedManyWithoutUserInput
   images?: Prisma.ImageUncheckedCreateNestedManyWithoutUserInput
   manualBooks?: Prisma.BookUncheckedCreateNestedManyWithoutCreatedByInput
+  sagas?: Prisma.SagaUncheckedCreateNestedManyWithoutOwnerInput
+  sagaPrefs?: Prisma.UserSagaUncheckedCreateNestedManyWithoutUserInput
+  bookSagas?: Prisma.UserBookSagaUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutSessionsInput = {
@@ -737,6 +808,9 @@ export type UserUpdateWithoutSessionsInput = {
   challenges?: Prisma.ChallengeUpdateManyWithoutUserNestedInput
   images?: Prisma.ImageUpdateManyWithoutUserNestedInput
   manualBooks?: Prisma.BookUpdateManyWithoutCreatedByNestedInput
+  sagas?: Prisma.SagaUpdateManyWithoutOwnerNestedInput
+  sagaPrefs?: Prisma.UserSagaUpdateManyWithoutUserNestedInput
+  bookSagas?: Prisma.UserBookSagaUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutSessionsInput = {
@@ -759,6 +833,9 @@ export type UserUncheckedUpdateWithoutSessionsInput = {
   challenges?: Prisma.ChallengeUncheckedUpdateManyWithoutUserNestedInput
   images?: Prisma.ImageUncheckedUpdateManyWithoutUserNestedInput
   manualBooks?: Prisma.BookUncheckedUpdateManyWithoutCreatedByNestedInput
+  sagas?: Prisma.SagaUncheckedUpdateManyWithoutOwnerNestedInput
+  sagaPrefs?: Prisma.UserSagaUncheckedUpdateManyWithoutUserNestedInput
+  bookSagas?: Prisma.UserBookSagaUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutResetTokensInput = {
@@ -781,6 +858,9 @@ export type UserCreateWithoutResetTokensInput = {
   challenges?: Prisma.ChallengeCreateNestedManyWithoutUserInput
   images?: Prisma.ImageCreateNestedManyWithoutUserInput
   manualBooks?: Prisma.BookCreateNestedManyWithoutCreatedByInput
+  sagas?: Prisma.SagaCreateNestedManyWithoutOwnerInput
+  sagaPrefs?: Prisma.UserSagaCreateNestedManyWithoutUserInput
+  bookSagas?: Prisma.UserBookSagaCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutResetTokensInput = {
@@ -803,6 +883,9 @@ export type UserUncheckedCreateWithoutResetTokensInput = {
   challenges?: Prisma.ChallengeUncheckedCreateNestedManyWithoutUserInput
   images?: Prisma.ImageUncheckedCreateNestedManyWithoutUserInput
   manualBooks?: Prisma.BookUncheckedCreateNestedManyWithoutCreatedByInput
+  sagas?: Prisma.SagaUncheckedCreateNestedManyWithoutOwnerInput
+  sagaPrefs?: Prisma.UserSagaUncheckedCreateNestedManyWithoutUserInput
+  bookSagas?: Prisma.UserBookSagaUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutResetTokensInput = {
@@ -841,6 +924,9 @@ export type UserUpdateWithoutResetTokensInput = {
   challenges?: Prisma.ChallengeUpdateManyWithoutUserNestedInput
   images?: Prisma.ImageUpdateManyWithoutUserNestedInput
   manualBooks?: Prisma.BookUpdateManyWithoutCreatedByNestedInput
+  sagas?: Prisma.SagaUpdateManyWithoutOwnerNestedInput
+  sagaPrefs?: Prisma.UserSagaUpdateManyWithoutUserNestedInput
+  bookSagas?: Prisma.UserBookSagaUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutResetTokensInput = {
@@ -863,6 +949,9 @@ export type UserUncheckedUpdateWithoutResetTokensInput = {
   challenges?: Prisma.ChallengeUncheckedUpdateManyWithoutUserNestedInput
   images?: Prisma.ImageUncheckedUpdateManyWithoutUserNestedInput
   manualBooks?: Prisma.BookUncheckedUpdateManyWithoutCreatedByNestedInput
+  sagas?: Prisma.SagaUncheckedUpdateManyWithoutOwnerNestedInput
+  sagaPrefs?: Prisma.UserSagaUncheckedUpdateManyWithoutUserNestedInput
+  bookSagas?: Prisma.UserBookSagaUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutManualBooksInput = {
@@ -885,6 +974,9 @@ export type UserCreateWithoutManualBooksInput = {
   quotes?: Prisma.QuoteCreateNestedManyWithoutUserInput
   challenges?: Prisma.ChallengeCreateNestedManyWithoutUserInput
   images?: Prisma.ImageCreateNestedManyWithoutUserInput
+  sagas?: Prisma.SagaCreateNestedManyWithoutOwnerInput
+  sagaPrefs?: Prisma.UserSagaCreateNestedManyWithoutUserInput
+  bookSagas?: Prisma.UserBookSagaCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutManualBooksInput = {
@@ -907,6 +999,9 @@ export type UserUncheckedCreateWithoutManualBooksInput = {
   quotes?: Prisma.QuoteUncheckedCreateNestedManyWithoutUserInput
   challenges?: Prisma.ChallengeUncheckedCreateNestedManyWithoutUserInput
   images?: Prisma.ImageUncheckedCreateNestedManyWithoutUserInput
+  sagas?: Prisma.SagaUncheckedCreateNestedManyWithoutOwnerInput
+  sagaPrefs?: Prisma.UserSagaUncheckedCreateNestedManyWithoutUserInput
+  bookSagas?: Prisma.UserBookSagaUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutManualBooksInput = {
@@ -945,6 +1040,9 @@ export type UserUpdateWithoutManualBooksInput = {
   quotes?: Prisma.QuoteUpdateManyWithoutUserNestedInput
   challenges?: Prisma.ChallengeUpdateManyWithoutUserNestedInput
   images?: Prisma.ImageUpdateManyWithoutUserNestedInput
+  sagas?: Prisma.SagaUpdateManyWithoutOwnerNestedInput
+  sagaPrefs?: Prisma.UserSagaUpdateManyWithoutUserNestedInput
+  bookSagas?: Prisma.UserBookSagaUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutManualBooksInput = {
@@ -967,6 +1065,9 @@ export type UserUncheckedUpdateWithoutManualBooksInput = {
   quotes?: Prisma.QuoteUncheckedUpdateManyWithoutUserNestedInput
   challenges?: Prisma.ChallengeUncheckedUpdateManyWithoutUserNestedInput
   images?: Prisma.ImageUncheckedUpdateManyWithoutUserNestedInput
+  sagas?: Prisma.SagaUncheckedUpdateManyWithoutOwnerNestedInput
+  sagaPrefs?: Prisma.UserSagaUncheckedUpdateManyWithoutUserNestedInput
+  bookSagas?: Prisma.UserBookSagaUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutBooksInput = {
@@ -989,6 +1090,9 @@ export type UserCreateWithoutBooksInput = {
   challenges?: Prisma.ChallengeCreateNestedManyWithoutUserInput
   images?: Prisma.ImageCreateNestedManyWithoutUserInput
   manualBooks?: Prisma.BookCreateNestedManyWithoutCreatedByInput
+  sagas?: Prisma.SagaCreateNestedManyWithoutOwnerInput
+  sagaPrefs?: Prisma.UserSagaCreateNestedManyWithoutUserInput
+  bookSagas?: Prisma.UserBookSagaCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutBooksInput = {
@@ -1011,6 +1115,9 @@ export type UserUncheckedCreateWithoutBooksInput = {
   challenges?: Prisma.ChallengeUncheckedCreateNestedManyWithoutUserInput
   images?: Prisma.ImageUncheckedCreateNestedManyWithoutUserInput
   manualBooks?: Prisma.BookUncheckedCreateNestedManyWithoutCreatedByInput
+  sagas?: Prisma.SagaUncheckedCreateNestedManyWithoutOwnerInput
+  sagaPrefs?: Prisma.UserSagaUncheckedCreateNestedManyWithoutUserInput
+  bookSagas?: Prisma.UserBookSagaUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutBooksInput = {
@@ -1049,6 +1156,9 @@ export type UserUpdateWithoutBooksInput = {
   challenges?: Prisma.ChallengeUpdateManyWithoutUserNestedInput
   images?: Prisma.ImageUpdateManyWithoutUserNestedInput
   manualBooks?: Prisma.BookUpdateManyWithoutCreatedByNestedInput
+  sagas?: Prisma.SagaUpdateManyWithoutOwnerNestedInput
+  sagaPrefs?: Prisma.UserSagaUpdateManyWithoutUserNestedInput
+  bookSagas?: Prisma.UserBookSagaUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutBooksInput = {
@@ -1071,6 +1181,9 @@ export type UserUncheckedUpdateWithoutBooksInput = {
   challenges?: Prisma.ChallengeUncheckedUpdateManyWithoutUserNestedInput
   images?: Prisma.ImageUncheckedUpdateManyWithoutUserNestedInput
   manualBooks?: Prisma.BookUncheckedUpdateManyWithoutCreatedByNestedInput
+  sagas?: Prisma.SagaUncheckedUpdateManyWithoutOwnerNestedInput
+  sagaPrefs?: Prisma.UserSagaUncheckedUpdateManyWithoutUserNestedInput
+  bookSagas?: Prisma.UserBookSagaUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutFoldersInput = {
@@ -1093,6 +1206,9 @@ export type UserCreateWithoutFoldersInput = {
   challenges?: Prisma.ChallengeCreateNestedManyWithoutUserInput
   images?: Prisma.ImageCreateNestedManyWithoutUserInput
   manualBooks?: Prisma.BookCreateNestedManyWithoutCreatedByInput
+  sagas?: Prisma.SagaCreateNestedManyWithoutOwnerInput
+  sagaPrefs?: Prisma.UserSagaCreateNestedManyWithoutUserInput
+  bookSagas?: Prisma.UserBookSagaCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutFoldersInput = {
@@ -1115,6 +1231,9 @@ export type UserUncheckedCreateWithoutFoldersInput = {
   challenges?: Prisma.ChallengeUncheckedCreateNestedManyWithoutUserInput
   images?: Prisma.ImageUncheckedCreateNestedManyWithoutUserInput
   manualBooks?: Prisma.BookUncheckedCreateNestedManyWithoutCreatedByInput
+  sagas?: Prisma.SagaUncheckedCreateNestedManyWithoutOwnerInput
+  sagaPrefs?: Prisma.UserSagaUncheckedCreateNestedManyWithoutUserInput
+  bookSagas?: Prisma.UserBookSagaUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutFoldersInput = {
@@ -1153,6 +1272,9 @@ export type UserUpdateWithoutFoldersInput = {
   challenges?: Prisma.ChallengeUpdateManyWithoutUserNestedInput
   images?: Prisma.ImageUpdateManyWithoutUserNestedInput
   manualBooks?: Prisma.BookUpdateManyWithoutCreatedByNestedInput
+  sagas?: Prisma.SagaUpdateManyWithoutOwnerNestedInput
+  sagaPrefs?: Prisma.UserSagaUpdateManyWithoutUserNestedInput
+  bookSagas?: Prisma.UserBookSagaUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutFoldersInput = {
@@ -1175,6 +1297,357 @@ export type UserUncheckedUpdateWithoutFoldersInput = {
   challenges?: Prisma.ChallengeUncheckedUpdateManyWithoutUserNestedInput
   images?: Prisma.ImageUncheckedUpdateManyWithoutUserNestedInput
   manualBooks?: Prisma.BookUncheckedUpdateManyWithoutCreatedByNestedInput
+  sagas?: Prisma.SagaUncheckedUpdateManyWithoutOwnerNestedInput
+  sagaPrefs?: Prisma.UserSagaUncheckedUpdateManyWithoutUserNestedInput
+  bookSagas?: Prisma.UserBookSagaUncheckedUpdateManyWithoutUserNestedInput
+}
+
+export type UserCreateWithoutSagasInput = {
+  id?: string
+  email: string
+  username: string
+  passwordHash: string
+  avatar?: runtime.Bytes | null
+  avatarMime?: string | null
+  avatarUpdatedAt?: Date | string | null
+  termsAcceptedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
+  resetTokens?: Prisma.PasswordResetTokenCreateNestedManyWithoutUserInput
+  books?: Prisma.UserBookCreateNestedManyWithoutUserInput
+  folders?: Prisma.FolderCreateNestedManyWithoutUserInput
+  readings?: Prisma.ReadingCreateNestedManyWithoutUserInput
+  reviews?: Prisma.ReviewCreateNestedManyWithoutUserInput
+  quotes?: Prisma.QuoteCreateNestedManyWithoutUserInput
+  challenges?: Prisma.ChallengeCreateNestedManyWithoutUserInput
+  images?: Prisma.ImageCreateNestedManyWithoutUserInput
+  manualBooks?: Prisma.BookCreateNestedManyWithoutCreatedByInput
+  sagaPrefs?: Prisma.UserSagaCreateNestedManyWithoutUserInput
+  bookSagas?: Prisma.UserBookSagaCreateNestedManyWithoutUserInput
+}
+
+export type UserUncheckedCreateWithoutSagasInput = {
+  id?: string
+  email: string
+  username: string
+  passwordHash: string
+  avatar?: runtime.Bytes | null
+  avatarMime?: string | null
+  avatarUpdatedAt?: Date | string | null
+  termsAcceptedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
+  resetTokens?: Prisma.PasswordResetTokenUncheckedCreateNestedManyWithoutUserInput
+  books?: Prisma.UserBookUncheckedCreateNestedManyWithoutUserInput
+  folders?: Prisma.FolderUncheckedCreateNestedManyWithoutUserInput
+  readings?: Prisma.ReadingUncheckedCreateNestedManyWithoutUserInput
+  reviews?: Prisma.ReviewUncheckedCreateNestedManyWithoutUserInput
+  quotes?: Prisma.QuoteUncheckedCreateNestedManyWithoutUserInput
+  challenges?: Prisma.ChallengeUncheckedCreateNestedManyWithoutUserInput
+  images?: Prisma.ImageUncheckedCreateNestedManyWithoutUserInput
+  manualBooks?: Prisma.BookUncheckedCreateNestedManyWithoutCreatedByInput
+  sagaPrefs?: Prisma.UserSagaUncheckedCreateNestedManyWithoutUserInput
+  bookSagas?: Prisma.UserBookSagaUncheckedCreateNestedManyWithoutUserInput
+}
+
+export type UserCreateOrConnectWithoutSagasInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutSagasInput, Prisma.UserUncheckedCreateWithoutSagasInput>
+}
+
+export type UserUpsertWithoutSagasInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutSagasInput, Prisma.UserUncheckedUpdateWithoutSagasInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutSagasInput, Prisma.UserUncheckedCreateWithoutSagasInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutSagasInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutSagasInput, Prisma.UserUncheckedUpdateWithoutSagasInput>
+}
+
+export type UserUpdateWithoutSagasInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  avatar?: Prisma.NullableBytesFieldUpdateOperationsInput | runtime.Bytes | null
+  avatarMime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  avatarUpdatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  termsAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
+  resetTokens?: Prisma.PasswordResetTokenUpdateManyWithoutUserNestedInput
+  books?: Prisma.UserBookUpdateManyWithoutUserNestedInput
+  folders?: Prisma.FolderUpdateManyWithoutUserNestedInput
+  readings?: Prisma.ReadingUpdateManyWithoutUserNestedInput
+  reviews?: Prisma.ReviewUpdateManyWithoutUserNestedInput
+  quotes?: Prisma.QuoteUpdateManyWithoutUserNestedInput
+  challenges?: Prisma.ChallengeUpdateManyWithoutUserNestedInput
+  images?: Prisma.ImageUpdateManyWithoutUserNestedInput
+  manualBooks?: Prisma.BookUpdateManyWithoutCreatedByNestedInput
+  sagaPrefs?: Prisma.UserSagaUpdateManyWithoutUserNestedInput
+  bookSagas?: Prisma.UserBookSagaUpdateManyWithoutUserNestedInput
+}
+
+export type UserUncheckedUpdateWithoutSagasInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  avatar?: Prisma.NullableBytesFieldUpdateOperationsInput | runtime.Bytes | null
+  avatarMime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  avatarUpdatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  termsAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
+  resetTokens?: Prisma.PasswordResetTokenUncheckedUpdateManyWithoutUserNestedInput
+  books?: Prisma.UserBookUncheckedUpdateManyWithoutUserNestedInput
+  folders?: Prisma.FolderUncheckedUpdateManyWithoutUserNestedInput
+  readings?: Prisma.ReadingUncheckedUpdateManyWithoutUserNestedInput
+  reviews?: Prisma.ReviewUncheckedUpdateManyWithoutUserNestedInput
+  quotes?: Prisma.QuoteUncheckedUpdateManyWithoutUserNestedInput
+  challenges?: Prisma.ChallengeUncheckedUpdateManyWithoutUserNestedInput
+  images?: Prisma.ImageUncheckedUpdateManyWithoutUserNestedInput
+  manualBooks?: Prisma.BookUncheckedUpdateManyWithoutCreatedByNestedInput
+  sagaPrefs?: Prisma.UserSagaUncheckedUpdateManyWithoutUserNestedInput
+  bookSagas?: Prisma.UserBookSagaUncheckedUpdateManyWithoutUserNestedInput
+}
+
+export type UserCreateWithoutSagaPrefsInput = {
+  id?: string
+  email: string
+  username: string
+  passwordHash: string
+  avatar?: runtime.Bytes | null
+  avatarMime?: string | null
+  avatarUpdatedAt?: Date | string | null
+  termsAcceptedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
+  resetTokens?: Prisma.PasswordResetTokenCreateNestedManyWithoutUserInput
+  books?: Prisma.UserBookCreateNestedManyWithoutUserInput
+  folders?: Prisma.FolderCreateNestedManyWithoutUserInput
+  readings?: Prisma.ReadingCreateNestedManyWithoutUserInput
+  reviews?: Prisma.ReviewCreateNestedManyWithoutUserInput
+  quotes?: Prisma.QuoteCreateNestedManyWithoutUserInput
+  challenges?: Prisma.ChallengeCreateNestedManyWithoutUserInput
+  images?: Prisma.ImageCreateNestedManyWithoutUserInput
+  manualBooks?: Prisma.BookCreateNestedManyWithoutCreatedByInput
+  sagas?: Prisma.SagaCreateNestedManyWithoutOwnerInput
+  bookSagas?: Prisma.UserBookSagaCreateNestedManyWithoutUserInput
+}
+
+export type UserUncheckedCreateWithoutSagaPrefsInput = {
+  id?: string
+  email: string
+  username: string
+  passwordHash: string
+  avatar?: runtime.Bytes | null
+  avatarMime?: string | null
+  avatarUpdatedAt?: Date | string | null
+  termsAcceptedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
+  resetTokens?: Prisma.PasswordResetTokenUncheckedCreateNestedManyWithoutUserInput
+  books?: Prisma.UserBookUncheckedCreateNestedManyWithoutUserInput
+  folders?: Prisma.FolderUncheckedCreateNestedManyWithoutUserInput
+  readings?: Prisma.ReadingUncheckedCreateNestedManyWithoutUserInput
+  reviews?: Prisma.ReviewUncheckedCreateNestedManyWithoutUserInput
+  quotes?: Prisma.QuoteUncheckedCreateNestedManyWithoutUserInput
+  challenges?: Prisma.ChallengeUncheckedCreateNestedManyWithoutUserInput
+  images?: Prisma.ImageUncheckedCreateNestedManyWithoutUserInput
+  manualBooks?: Prisma.BookUncheckedCreateNestedManyWithoutCreatedByInput
+  sagas?: Prisma.SagaUncheckedCreateNestedManyWithoutOwnerInput
+  bookSagas?: Prisma.UserBookSagaUncheckedCreateNestedManyWithoutUserInput
+}
+
+export type UserCreateOrConnectWithoutSagaPrefsInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutSagaPrefsInput, Prisma.UserUncheckedCreateWithoutSagaPrefsInput>
+}
+
+export type UserUpsertWithoutSagaPrefsInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutSagaPrefsInput, Prisma.UserUncheckedUpdateWithoutSagaPrefsInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutSagaPrefsInput, Prisma.UserUncheckedCreateWithoutSagaPrefsInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutSagaPrefsInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutSagaPrefsInput, Prisma.UserUncheckedUpdateWithoutSagaPrefsInput>
+}
+
+export type UserUpdateWithoutSagaPrefsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  avatar?: Prisma.NullableBytesFieldUpdateOperationsInput | runtime.Bytes | null
+  avatarMime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  avatarUpdatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  termsAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
+  resetTokens?: Prisma.PasswordResetTokenUpdateManyWithoutUserNestedInput
+  books?: Prisma.UserBookUpdateManyWithoutUserNestedInput
+  folders?: Prisma.FolderUpdateManyWithoutUserNestedInput
+  readings?: Prisma.ReadingUpdateManyWithoutUserNestedInput
+  reviews?: Prisma.ReviewUpdateManyWithoutUserNestedInput
+  quotes?: Prisma.QuoteUpdateManyWithoutUserNestedInput
+  challenges?: Prisma.ChallengeUpdateManyWithoutUserNestedInput
+  images?: Prisma.ImageUpdateManyWithoutUserNestedInput
+  manualBooks?: Prisma.BookUpdateManyWithoutCreatedByNestedInput
+  sagas?: Prisma.SagaUpdateManyWithoutOwnerNestedInput
+  bookSagas?: Prisma.UserBookSagaUpdateManyWithoutUserNestedInput
+}
+
+export type UserUncheckedUpdateWithoutSagaPrefsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  avatar?: Prisma.NullableBytesFieldUpdateOperationsInput | runtime.Bytes | null
+  avatarMime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  avatarUpdatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  termsAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
+  resetTokens?: Prisma.PasswordResetTokenUncheckedUpdateManyWithoutUserNestedInput
+  books?: Prisma.UserBookUncheckedUpdateManyWithoutUserNestedInput
+  folders?: Prisma.FolderUncheckedUpdateManyWithoutUserNestedInput
+  readings?: Prisma.ReadingUncheckedUpdateManyWithoutUserNestedInput
+  reviews?: Prisma.ReviewUncheckedUpdateManyWithoutUserNestedInput
+  quotes?: Prisma.QuoteUncheckedUpdateManyWithoutUserNestedInput
+  challenges?: Prisma.ChallengeUncheckedUpdateManyWithoutUserNestedInput
+  images?: Prisma.ImageUncheckedUpdateManyWithoutUserNestedInput
+  manualBooks?: Prisma.BookUncheckedUpdateManyWithoutCreatedByNestedInput
+  sagas?: Prisma.SagaUncheckedUpdateManyWithoutOwnerNestedInput
+  bookSagas?: Prisma.UserBookSagaUncheckedUpdateManyWithoutUserNestedInput
+}
+
+export type UserCreateWithoutBookSagasInput = {
+  id?: string
+  email: string
+  username: string
+  passwordHash: string
+  avatar?: runtime.Bytes | null
+  avatarMime?: string | null
+  avatarUpdatedAt?: Date | string | null
+  termsAcceptedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
+  resetTokens?: Prisma.PasswordResetTokenCreateNestedManyWithoutUserInput
+  books?: Prisma.UserBookCreateNestedManyWithoutUserInput
+  folders?: Prisma.FolderCreateNestedManyWithoutUserInput
+  readings?: Prisma.ReadingCreateNestedManyWithoutUserInput
+  reviews?: Prisma.ReviewCreateNestedManyWithoutUserInput
+  quotes?: Prisma.QuoteCreateNestedManyWithoutUserInput
+  challenges?: Prisma.ChallengeCreateNestedManyWithoutUserInput
+  images?: Prisma.ImageCreateNestedManyWithoutUserInput
+  manualBooks?: Prisma.BookCreateNestedManyWithoutCreatedByInput
+  sagas?: Prisma.SagaCreateNestedManyWithoutOwnerInput
+  sagaPrefs?: Prisma.UserSagaCreateNestedManyWithoutUserInput
+}
+
+export type UserUncheckedCreateWithoutBookSagasInput = {
+  id?: string
+  email: string
+  username: string
+  passwordHash: string
+  avatar?: runtime.Bytes | null
+  avatarMime?: string | null
+  avatarUpdatedAt?: Date | string | null
+  termsAcceptedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
+  resetTokens?: Prisma.PasswordResetTokenUncheckedCreateNestedManyWithoutUserInput
+  books?: Prisma.UserBookUncheckedCreateNestedManyWithoutUserInput
+  folders?: Prisma.FolderUncheckedCreateNestedManyWithoutUserInput
+  readings?: Prisma.ReadingUncheckedCreateNestedManyWithoutUserInput
+  reviews?: Prisma.ReviewUncheckedCreateNestedManyWithoutUserInput
+  quotes?: Prisma.QuoteUncheckedCreateNestedManyWithoutUserInput
+  challenges?: Prisma.ChallengeUncheckedCreateNestedManyWithoutUserInput
+  images?: Prisma.ImageUncheckedCreateNestedManyWithoutUserInput
+  manualBooks?: Prisma.BookUncheckedCreateNestedManyWithoutCreatedByInput
+  sagas?: Prisma.SagaUncheckedCreateNestedManyWithoutOwnerInput
+  sagaPrefs?: Prisma.UserSagaUncheckedCreateNestedManyWithoutUserInput
+}
+
+export type UserCreateOrConnectWithoutBookSagasInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutBookSagasInput, Prisma.UserUncheckedCreateWithoutBookSagasInput>
+}
+
+export type UserUpsertWithoutBookSagasInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutBookSagasInput, Prisma.UserUncheckedUpdateWithoutBookSagasInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutBookSagasInput, Prisma.UserUncheckedCreateWithoutBookSagasInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutBookSagasInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutBookSagasInput, Prisma.UserUncheckedUpdateWithoutBookSagasInput>
+}
+
+export type UserUpdateWithoutBookSagasInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  avatar?: Prisma.NullableBytesFieldUpdateOperationsInput | runtime.Bytes | null
+  avatarMime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  avatarUpdatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  termsAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
+  resetTokens?: Prisma.PasswordResetTokenUpdateManyWithoutUserNestedInput
+  books?: Prisma.UserBookUpdateManyWithoutUserNestedInput
+  folders?: Prisma.FolderUpdateManyWithoutUserNestedInput
+  readings?: Prisma.ReadingUpdateManyWithoutUserNestedInput
+  reviews?: Prisma.ReviewUpdateManyWithoutUserNestedInput
+  quotes?: Prisma.QuoteUpdateManyWithoutUserNestedInput
+  challenges?: Prisma.ChallengeUpdateManyWithoutUserNestedInput
+  images?: Prisma.ImageUpdateManyWithoutUserNestedInput
+  manualBooks?: Prisma.BookUpdateManyWithoutCreatedByNestedInput
+  sagas?: Prisma.SagaUpdateManyWithoutOwnerNestedInput
+  sagaPrefs?: Prisma.UserSagaUpdateManyWithoutUserNestedInput
+}
+
+export type UserUncheckedUpdateWithoutBookSagasInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  avatar?: Prisma.NullableBytesFieldUpdateOperationsInput | runtime.Bytes | null
+  avatarMime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  avatarUpdatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  termsAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
+  resetTokens?: Prisma.PasswordResetTokenUncheckedUpdateManyWithoutUserNestedInput
+  books?: Prisma.UserBookUncheckedUpdateManyWithoutUserNestedInput
+  folders?: Prisma.FolderUncheckedUpdateManyWithoutUserNestedInput
+  readings?: Prisma.ReadingUncheckedUpdateManyWithoutUserNestedInput
+  reviews?: Prisma.ReviewUncheckedUpdateManyWithoutUserNestedInput
+  quotes?: Prisma.QuoteUncheckedUpdateManyWithoutUserNestedInput
+  challenges?: Prisma.ChallengeUncheckedUpdateManyWithoutUserNestedInput
+  images?: Prisma.ImageUncheckedUpdateManyWithoutUserNestedInput
+  manualBooks?: Prisma.BookUncheckedUpdateManyWithoutCreatedByNestedInput
+  sagas?: Prisma.SagaUncheckedUpdateManyWithoutOwnerNestedInput
+  sagaPrefs?: Prisma.UserSagaUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutReadingsInput = {
@@ -1197,6 +1670,9 @@ export type UserCreateWithoutReadingsInput = {
   challenges?: Prisma.ChallengeCreateNestedManyWithoutUserInput
   images?: Prisma.ImageCreateNestedManyWithoutUserInput
   manualBooks?: Prisma.BookCreateNestedManyWithoutCreatedByInput
+  sagas?: Prisma.SagaCreateNestedManyWithoutOwnerInput
+  sagaPrefs?: Prisma.UserSagaCreateNestedManyWithoutUserInput
+  bookSagas?: Prisma.UserBookSagaCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutReadingsInput = {
@@ -1219,6 +1695,9 @@ export type UserUncheckedCreateWithoutReadingsInput = {
   challenges?: Prisma.ChallengeUncheckedCreateNestedManyWithoutUserInput
   images?: Prisma.ImageUncheckedCreateNestedManyWithoutUserInput
   manualBooks?: Prisma.BookUncheckedCreateNestedManyWithoutCreatedByInput
+  sagas?: Prisma.SagaUncheckedCreateNestedManyWithoutOwnerInput
+  sagaPrefs?: Prisma.UserSagaUncheckedCreateNestedManyWithoutUserInput
+  bookSagas?: Prisma.UserBookSagaUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutReadingsInput = {
@@ -1257,6 +1736,9 @@ export type UserUpdateWithoutReadingsInput = {
   challenges?: Prisma.ChallengeUpdateManyWithoutUserNestedInput
   images?: Prisma.ImageUpdateManyWithoutUserNestedInput
   manualBooks?: Prisma.BookUpdateManyWithoutCreatedByNestedInput
+  sagas?: Prisma.SagaUpdateManyWithoutOwnerNestedInput
+  sagaPrefs?: Prisma.UserSagaUpdateManyWithoutUserNestedInput
+  bookSagas?: Prisma.UserBookSagaUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutReadingsInput = {
@@ -1279,6 +1761,9 @@ export type UserUncheckedUpdateWithoutReadingsInput = {
   challenges?: Prisma.ChallengeUncheckedUpdateManyWithoutUserNestedInput
   images?: Prisma.ImageUncheckedUpdateManyWithoutUserNestedInput
   manualBooks?: Prisma.BookUncheckedUpdateManyWithoutCreatedByNestedInput
+  sagas?: Prisma.SagaUncheckedUpdateManyWithoutOwnerNestedInput
+  sagaPrefs?: Prisma.UserSagaUncheckedUpdateManyWithoutUserNestedInput
+  bookSagas?: Prisma.UserBookSagaUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutReviewsInput = {
@@ -1301,6 +1786,9 @@ export type UserCreateWithoutReviewsInput = {
   challenges?: Prisma.ChallengeCreateNestedManyWithoutUserInput
   images?: Prisma.ImageCreateNestedManyWithoutUserInput
   manualBooks?: Prisma.BookCreateNestedManyWithoutCreatedByInput
+  sagas?: Prisma.SagaCreateNestedManyWithoutOwnerInput
+  sagaPrefs?: Prisma.UserSagaCreateNestedManyWithoutUserInput
+  bookSagas?: Prisma.UserBookSagaCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutReviewsInput = {
@@ -1323,6 +1811,9 @@ export type UserUncheckedCreateWithoutReviewsInput = {
   challenges?: Prisma.ChallengeUncheckedCreateNestedManyWithoutUserInput
   images?: Prisma.ImageUncheckedCreateNestedManyWithoutUserInput
   manualBooks?: Prisma.BookUncheckedCreateNestedManyWithoutCreatedByInput
+  sagas?: Prisma.SagaUncheckedCreateNestedManyWithoutOwnerInput
+  sagaPrefs?: Prisma.UserSagaUncheckedCreateNestedManyWithoutUserInput
+  bookSagas?: Prisma.UserBookSagaUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutReviewsInput = {
@@ -1361,6 +1852,9 @@ export type UserUpdateWithoutReviewsInput = {
   challenges?: Prisma.ChallengeUpdateManyWithoutUserNestedInput
   images?: Prisma.ImageUpdateManyWithoutUserNestedInput
   manualBooks?: Prisma.BookUpdateManyWithoutCreatedByNestedInput
+  sagas?: Prisma.SagaUpdateManyWithoutOwnerNestedInput
+  sagaPrefs?: Prisma.UserSagaUpdateManyWithoutUserNestedInput
+  bookSagas?: Prisma.UserBookSagaUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutReviewsInput = {
@@ -1383,6 +1877,9 @@ export type UserUncheckedUpdateWithoutReviewsInput = {
   challenges?: Prisma.ChallengeUncheckedUpdateManyWithoutUserNestedInput
   images?: Prisma.ImageUncheckedUpdateManyWithoutUserNestedInput
   manualBooks?: Prisma.BookUncheckedUpdateManyWithoutCreatedByNestedInput
+  sagas?: Prisma.SagaUncheckedUpdateManyWithoutOwnerNestedInput
+  sagaPrefs?: Prisma.UserSagaUncheckedUpdateManyWithoutUserNestedInput
+  bookSagas?: Prisma.UserBookSagaUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutQuotesInput = {
@@ -1405,6 +1902,9 @@ export type UserCreateWithoutQuotesInput = {
   challenges?: Prisma.ChallengeCreateNestedManyWithoutUserInput
   images?: Prisma.ImageCreateNestedManyWithoutUserInput
   manualBooks?: Prisma.BookCreateNestedManyWithoutCreatedByInput
+  sagas?: Prisma.SagaCreateNestedManyWithoutOwnerInput
+  sagaPrefs?: Prisma.UserSagaCreateNestedManyWithoutUserInput
+  bookSagas?: Prisma.UserBookSagaCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutQuotesInput = {
@@ -1427,6 +1927,9 @@ export type UserUncheckedCreateWithoutQuotesInput = {
   challenges?: Prisma.ChallengeUncheckedCreateNestedManyWithoutUserInput
   images?: Prisma.ImageUncheckedCreateNestedManyWithoutUserInput
   manualBooks?: Prisma.BookUncheckedCreateNestedManyWithoutCreatedByInput
+  sagas?: Prisma.SagaUncheckedCreateNestedManyWithoutOwnerInput
+  sagaPrefs?: Prisma.UserSagaUncheckedCreateNestedManyWithoutUserInput
+  bookSagas?: Prisma.UserBookSagaUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutQuotesInput = {
@@ -1465,6 +1968,9 @@ export type UserUpdateWithoutQuotesInput = {
   challenges?: Prisma.ChallengeUpdateManyWithoutUserNestedInput
   images?: Prisma.ImageUpdateManyWithoutUserNestedInput
   manualBooks?: Prisma.BookUpdateManyWithoutCreatedByNestedInput
+  sagas?: Prisma.SagaUpdateManyWithoutOwnerNestedInput
+  sagaPrefs?: Prisma.UserSagaUpdateManyWithoutUserNestedInput
+  bookSagas?: Prisma.UserBookSagaUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutQuotesInput = {
@@ -1487,6 +1993,9 @@ export type UserUncheckedUpdateWithoutQuotesInput = {
   challenges?: Prisma.ChallengeUncheckedUpdateManyWithoutUserNestedInput
   images?: Prisma.ImageUncheckedUpdateManyWithoutUserNestedInput
   manualBooks?: Prisma.BookUncheckedUpdateManyWithoutCreatedByNestedInput
+  sagas?: Prisma.SagaUncheckedUpdateManyWithoutOwnerNestedInput
+  sagaPrefs?: Prisma.UserSagaUncheckedUpdateManyWithoutUserNestedInput
+  bookSagas?: Prisma.UserBookSagaUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutChallengesInput = {
@@ -1509,6 +2018,9 @@ export type UserCreateWithoutChallengesInput = {
   quotes?: Prisma.QuoteCreateNestedManyWithoutUserInput
   images?: Prisma.ImageCreateNestedManyWithoutUserInput
   manualBooks?: Prisma.BookCreateNestedManyWithoutCreatedByInput
+  sagas?: Prisma.SagaCreateNestedManyWithoutOwnerInput
+  sagaPrefs?: Prisma.UserSagaCreateNestedManyWithoutUserInput
+  bookSagas?: Prisma.UserBookSagaCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutChallengesInput = {
@@ -1531,6 +2043,9 @@ export type UserUncheckedCreateWithoutChallengesInput = {
   quotes?: Prisma.QuoteUncheckedCreateNestedManyWithoutUserInput
   images?: Prisma.ImageUncheckedCreateNestedManyWithoutUserInput
   manualBooks?: Prisma.BookUncheckedCreateNestedManyWithoutCreatedByInput
+  sagas?: Prisma.SagaUncheckedCreateNestedManyWithoutOwnerInput
+  sagaPrefs?: Prisma.UserSagaUncheckedCreateNestedManyWithoutUserInput
+  bookSagas?: Prisma.UserBookSagaUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutChallengesInput = {
@@ -1569,6 +2084,9 @@ export type UserUpdateWithoutChallengesInput = {
   quotes?: Prisma.QuoteUpdateManyWithoutUserNestedInput
   images?: Prisma.ImageUpdateManyWithoutUserNestedInput
   manualBooks?: Prisma.BookUpdateManyWithoutCreatedByNestedInput
+  sagas?: Prisma.SagaUpdateManyWithoutOwnerNestedInput
+  sagaPrefs?: Prisma.UserSagaUpdateManyWithoutUserNestedInput
+  bookSagas?: Prisma.UserBookSagaUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutChallengesInput = {
@@ -1591,6 +2109,9 @@ export type UserUncheckedUpdateWithoutChallengesInput = {
   quotes?: Prisma.QuoteUncheckedUpdateManyWithoutUserNestedInput
   images?: Prisma.ImageUncheckedUpdateManyWithoutUserNestedInput
   manualBooks?: Prisma.BookUncheckedUpdateManyWithoutCreatedByNestedInput
+  sagas?: Prisma.SagaUncheckedUpdateManyWithoutOwnerNestedInput
+  sagaPrefs?: Prisma.UserSagaUncheckedUpdateManyWithoutUserNestedInput
+  bookSagas?: Prisma.UserBookSagaUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutImagesInput = {
@@ -1613,6 +2134,9 @@ export type UserCreateWithoutImagesInput = {
   quotes?: Prisma.QuoteCreateNestedManyWithoutUserInput
   challenges?: Prisma.ChallengeCreateNestedManyWithoutUserInput
   manualBooks?: Prisma.BookCreateNestedManyWithoutCreatedByInput
+  sagas?: Prisma.SagaCreateNestedManyWithoutOwnerInput
+  sagaPrefs?: Prisma.UserSagaCreateNestedManyWithoutUserInput
+  bookSagas?: Prisma.UserBookSagaCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutImagesInput = {
@@ -1635,6 +2159,9 @@ export type UserUncheckedCreateWithoutImagesInput = {
   quotes?: Prisma.QuoteUncheckedCreateNestedManyWithoutUserInput
   challenges?: Prisma.ChallengeUncheckedCreateNestedManyWithoutUserInput
   manualBooks?: Prisma.BookUncheckedCreateNestedManyWithoutCreatedByInput
+  sagas?: Prisma.SagaUncheckedCreateNestedManyWithoutOwnerInput
+  sagaPrefs?: Prisma.UserSagaUncheckedCreateNestedManyWithoutUserInput
+  bookSagas?: Prisma.UserBookSagaUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutImagesInput = {
@@ -1673,6 +2200,9 @@ export type UserUpdateWithoutImagesInput = {
   quotes?: Prisma.QuoteUpdateManyWithoutUserNestedInput
   challenges?: Prisma.ChallengeUpdateManyWithoutUserNestedInput
   manualBooks?: Prisma.BookUpdateManyWithoutCreatedByNestedInput
+  sagas?: Prisma.SagaUpdateManyWithoutOwnerNestedInput
+  sagaPrefs?: Prisma.UserSagaUpdateManyWithoutUserNestedInput
+  bookSagas?: Prisma.UserBookSagaUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutImagesInput = {
@@ -1695,6 +2225,9 @@ export type UserUncheckedUpdateWithoutImagesInput = {
   quotes?: Prisma.QuoteUncheckedUpdateManyWithoutUserNestedInput
   challenges?: Prisma.ChallengeUncheckedUpdateManyWithoutUserNestedInput
   manualBooks?: Prisma.BookUncheckedUpdateManyWithoutCreatedByNestedInput
+  sagas?: Prisma.SagaUncheckedUpdateManyWithoutOwnerNestedInput
+  sagaPrefs?: Prisma.UserSagaUncheckedUpdateManyWithoutUserNestedInput
+  bookSagas?: Prisma.UserBookSagaUncheckedUpdateManyWithoutUserNestedInput
 }
 
 
@@ -1713,6 +2246,9 @@ export type UserCountOutputType = {
   challenges: number
   images: number
   manualBooks: number
+  sagas: number
+  sagaPrefs: number
+  bookSagas: number
 }
 
 export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1726,6 +2262,9 @@ export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.I
   challenges?: boolean | UserCountOutputTypeCountChallengesArgs
   images?: boolean | UserCountOutputTypeCountImagesArgs
   manualBooks?: boolean | UserCountOutputTypeCountManualBooksArgs
+  sagas?: boolean | UserCountOutputTypeCountSagasArgs
+  sagaPrefs?: boolean | UserCountOutputTypeCountSagaPrefsArgs
+  bookSagas?: boolean | UserCountOutputTypeCountBookSagasArgs
 }
 
 /**
@@ -1808,6 +2347,27 @@ export type UserCountOutputTypeCountManualBooksArgs<ExtArgs extends runtime.Type
   where?: Prisma.BookWhereInput
 }
 
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountSagasArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.SagaWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountSagaPrefsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.UserSagaWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountBookSagasArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.UserBookSagaWhereInput
+}
+
 
 export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -1830,6 +2390,9 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   challenges?: boolean | Prisma.User$challengesArgs<ExtArgs>
   images?: boolean | Prisma.User$imagesArgs<ExtArgs>
   manualBooks?: boolean | Prisma.User$manualBooksArgs<ExtArgs>
+  sagas?: boolean | Prisma.User$sagasArgs<ExtArgs>
+  sagaPrefs?: boolean | Prisma.User$sagaPrefsArgs<ExtArgs>
+  bookSagas?: boolean | Prisma.User$bookSagasArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["user"]>
 
@@ -1884,6 +2447,9 @@ export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   challenges?: boolean | Prisma.User$challengesArgs<ExtArgs>
   images?: boolean | Prisma.User$imagesArgs<ExtArgs>
   manualBooks?: boolean | Prisma.User$manualBooksArgs<ExtArgs>
+  sagas?: boolean | Prisma.User$sagasArgs<ExtArgs>
+  sagaPrefs?: boolean | Prisma.User$sagaPrefsArgs<ExtArgs>
+  bookSagas?: boolean | Prisma.User$bookSagasArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type UserIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
@@ -1902,6 +2468,9 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     challenges: Prisma.$ChallengePayload<ExtArgs>[]
     images: Prisma.$ImagePayload<ExtArgs>[]
     manualBooks: Prisma.$BookPayload<ExtArgs>[]
+    sagas: Prisma.$SagaPayload<ExtArgs>[]
+    sagaPrefs: Prisma.$UserSagaPayload<ExtArgs>[]
+    bookSagas: Prisma.$UserBookSagaPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -2321,6 +2890,9 @@ export interface Prisma__UserClient<T, Null = never, ExtArgs extends runtime.Typ
   challenges<T extends Prisma.User$challengesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$challengesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ChallengePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   images<T extends Prisma.User$imagesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$imagesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ImagePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   manualBooks<T extends Prisma.User$manualBooksArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$manualBooksArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$BookPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  sagas<T extends Prisma.User$sagasArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$sagasArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$SagaPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  sagaPrefs<T extends Prisma.User$sagaPrefsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$sagaPrefsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$UserSagaPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  bookSagas<T extends Prisma.User$bookSagasArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$bookSagasArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$UserBookSagaPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -2985,6 +3557,78 @@ export type User$manualBooksArgs<ExtArgs extends runtime.Types.Extensions.Intern
   take?: number
   skip?: number
   distinct?: Prisma.BookScalarFieldEnum | Prisma.BookScalarFieldEnum[]
+}
+
+/**
+ * User.sagas
+ */
+export type User$sagasArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Saga
+   */
+  select?: Prisma.SagaSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Saga
+   */
+  omit?: Prisma.SagaOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.SagaInclude<ExtArgs> | null
+  where?: Prisma.SagaWhereInput
+  orderBy?: Prisma.SagaOrderByWithRelationInput | Prisma.SagaOrderByWithRelationInput[]
+  cursor?: Prisma.SagaWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.SagaScalarFieldEnum | Prisma.SagaScalarFieldEnum[]
+}
+
+/**
+ * User.sagaPrefs
+ */
+export type User$sagaPrefsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the UserSaga
+   */
+  select?: Prisma.UserSagaSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the UserSaga
+   */
+  omit?: Prisma.UserSagaOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.UserSagaInclude<ExtArgs> | null
+  where?: Prisma.UserSagaWhereInput
+  orderBy?: Prisma.UserSagaOrderByWithRelationInput | Prisma.UserSagaOrderByWithRelationInput[]
+  cursor?: Prisma.UserSagaWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.UserSagaScalarFieldEnum | Prisma.UserSagaScalarFieldEnum[]
+}
+
+/**
+ * User.bookSagas
+ */
+export type User$bookSagasArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the UserBookSaga
+   */
+  select?: Prisma.UserBookSagaSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the UserBookSaga
+   */
+  omit?: Prisma.UserBookSagaOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.UserBookSagaInclude<ExtArgs> | null
+  where?: Prisma.UserBookSagaWhereInput
+  orderBy?: Prisma.UserBookSagaOrderByWithRelationInput | Prisma.UserBookSagaOrderByWithRelationInput[]
+  cursor?: Prisma.UserBookSagaWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.UserBookSagaScalarFieldEnum | Prisma.UserBookSagaScalarFieldEnum[]
 }
 
 /**

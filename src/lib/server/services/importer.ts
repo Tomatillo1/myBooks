@@ -24,6 +24,7 @@ import { googleEnabled } from '$lib/server/books/sources';
 import { DomainError } from '$lib/server/errors';
 import { prisma } from '$lib/server/prisma';
 import { refreshSagaTotal, resolveBookSaga } from './sagas';
+import { myLinksSql, myOverride } from './saga-links';
 import { fromCatalog } from './scan';
 
 export const IMPORT_FOLDER = 'Babelio – à trier';
@@ -156,15 +157,27 @@ async function createManual(userId: string, row: BabelioRow, title: string): Pro
 	});
 }
 
+/** Range le livre dans une saga pour moi seul (n° de tome Babelio), sans toucher à la saga partagée. */
+async function setMine(userId: string, bookId: string, sagaId: string, position: number) {
+	await prisma.userBookSaga.upsert({
+		where: { userId_bookId: { userId, bookId } },
+		create: { userId, bookId, sagaId, position },
+		update: { sagaId, position }
+	});
+}
+
 /**
  * Saga d'après le titre Babelio (« Fortune de France, tome 8 »), quand Wikidata ne la connaît pas :
- * même nom et même auteur qu'une saga déjà en base, sinon une saga perso.
+ * même nom et même auteur qu'une saga déjà en base (Wikidata ou à moi), sinon une saga perso.
  */
-async function linkBabelioSaga(book: Found, series: SeriesInfo, author: string) {
+async function linkBabelioSaga(userId: string, book: Found, series: SeriesInfo, author: string) {
 	const name = normalize(series.series);
 	const surname = normalize(babelioSurname(author));
 	const candidates = await prisma.saga.findMany({
-		where: { name: { contains: series.series.split(/\s+/).at(-1)!, mode: 'insensitive' } },
+		where: {
+			name: { contains: series.series.split(/\s+/).at(-1)!, mode: 'insensitive' },
+			OR: [{ ownerId: null }, { ownerId: userId }]
+		},
 		select: { id: true, name: true, author: true }
 	});
 	const same = candidates.find(
@@ -178,27 +191,21 @@ async function linkBabelioSaga(book: Found, series: SeriesInfo, author: string) 
 				id: sagaId,
 				name: series.series.slice(0, 200),
 				author: flipAuthor(author) || null,
-				total: series.position
+				total: series.position,
+				ownerId: userId
 			}
 		});
-	await prisma.bookSaga.upsert({
-		where: { bookId: book.id },
-		create: { bookId: book.id, sagaId, position: series.position },
-		update: { sagaId, position: series.position, checkedAt: new Date() }
-	});
-	await refreshSagaTotal(sagaId);
+	await setMine(userId, book.id, sagaId, series.position);
 }
 
-async function linkSaga(book: Found, series: SeriesInfo, author: string) {
+async function linkSaga(userId: string, book: Found, series: SeriesInfo, author: string) {
+	// Import relancé : ma saga pour ce livre (import précédent ou correction) est gardée
+	if ((await myOverride(userId, book.id)) !== undefined) return;
 	const link = await prisma.bookSaga.findUnique({ where: { bookId: book.id } });
 	// Le n° de tome de Babelio (choisi par le lecteur) prime sur celui deviné d'après Wikidata
 	if (link?.sagaId) {
 		if (link.position !== series.position)
-			await prisma.bookSaga.update({
-				where: { bookId: book.id },
-				data: { position: series.position }
-			});
-		await refreshSagaTotal(link.sagaId);
+			await setMine(userId, book.id, link.sagaId, series.position);
 		return;
 	}
 	if (!book.id.startsWith('m_')) {
@@ -206,15 +213,11 @@ async function linkSaga(book: Found, series: SeriesInfo, author: string) {
 		const wd = await resolveBookSaga(book).catch(() => null);
 		if (wd) {
 			if (wd.position !== series.position)
-				await prisma.bookSaga.update({
-					where: { bookId: book.id },
-					data: { position: series.position }
-				});
-			await refreshSagaTotal(wd.sagaId);
+				await setMine(userId, book.id, wd.sagaId, series.position);
 			return;
 		}
 	}
-	await linkBabelioSaga(book, series, author);
+	await linkBabelioSaga(userId, book, series, author);
 }
 
 /** Livre déjà dans ma bibliothèque pour cette ligne (même ISBN, ou même titre + auteur) : import relancé. */
@@ -303,7 +306,7 @@ async function importRow(userId: string, folderId: string, row: BabelioRow): Pro
 	}
 
 	if (series)
-		await linkSaga(book, series, row.author).catch((e) => console.warn('[import saga]', e));
+		await linkSaga(userId, book, series, row.author).catch((e) => console.warn('[import saga]', e));
 	return { line: row.line, title: row.title, kind, bookId: book.id };
 }
 
@@ -337,10 +340,12 @@ export async function importRows(userId: string, folderId: string, rows: Babelio
  * On regroupe par nom + auteur, en préférant la saga Wikidata.
  */
 export async function mergeImportSagas(userId: string) {
-	const mine = await prisma.$queryRaw<{ id: string; name: string; author: string | null }[]>`
-		SELECT DISTINCT s.id, s.name, s.author
-		FROM "UserBook" ub JOIN "BookSaga" bs ON bs."bookId" = ub."bookId" JOIN "Saga" s ON s.id = bs."sagaId"
-		WHERE ub."userId" = ${userId} AND s.id LIKE 'my\_%'`;
+	const mine = await prisma.$queryRaw<
+		{ id: string; name: string; author: string | null; ownerId: string | null }[]
+	>`
+		SELECT DISTINCT s.id, s.name, s.author, s."ownerId"
+		FROM (${myLinksSql(userId)}) l JOIN "Saga" s ON s.id = l."sagaId"
+		WHERE s.id LIKE 'my\_%'`;
 	let merged = 0;
 	for (const perso of mine) {
 		const name = normalize(perso.name);
@@ -348,6 +353,7 @@ export async function mergeImportSagas(userId: string) {
 		const candidates = await prisma.saga.findMany({
 			where: {
 				id: { not: perso.id },
+				OR: [{ ownerId: null }, { ownerId: userId }],
 				name: { contains: perso.name.split(/\s+/).at(-1)!, mode: 'insensitive' }
 			},
 			select: { id: true, name: true, author: true }
@@ -366,9 +372,22 @@ export async function mergeImportSagas(userId: string) {
 			);
 		const target = same[0];
 		if (!target || (target.id.startsWith('my_') && target.id > perso.id)) continue;
-		await prisma.bookSaga.updateMany({ where: { sagaId: perso.id }, data: { sagaId: target.id } });
-		await prisma.saga.delete({ where: { id: perso.id } }).catch(() => {});
-		await refreshSagaTotal(target.id);
+		await prisma.userBookSaga.updateMany({
+			where: { userId, sagaId: perso.id },
+			data: { sagaId: target.id }
+		});
+		if (perso.ownerId === userId) {
+			await prisma.saga.delete({ where: { id: perso.id } }).catch(() => {});
+		} else if (!perso.ownerId) {
+			// Ancienne saga perso partagée (avant les corrections perso)
+			await prisma.bookSaga.updateMany({
+				where: { sagaId: perso.id },
+				data: { sagaId: target.id }
+			});
+			const used = await prisma.userBookSaga.count({ where: { sagaId: perso.id } });
+			if (!used) await prisma.saga.delete({ where: { id: perso.id } }).catch(() => {});
+			await refreshSagaTotal(target.id);
+		}
 		merged++;
 	}
 	return { merged };

@@ -196,6 +196,37 @@ export const sagaAddSchema = z.object({
 	positions: z.array(z.number().int().min(1).max(500)).min(1).max(100),
 	...entryFields
 });
+/** Identifiant de saga en base : wd_Q… (Wikidata) ou my_… (créée à la main). */
+const sagaRefSchema = z.string().regex(/^(wd_Q\d{1,12}|my_[a-z0-9]{20,32})$/);
+const tomeNumber = z
+	.number()
+	.int()
+	.min(1, 'Numéro de tome invalide')
+	.max(500, 'Numéro de tome invalide');
+
+/** Saga d'un livre, pour moi : existante (sagaId), nouvelle (name) ou aucune (les deux à null). */
+export const bookSagaSchema = z
+	.object({
+		sagaId: sagaRefSchema.nullable(),
+		name: z.string().trim().max(120, '120 caractères maximum').nullable().default(null),
+		total: z.number().int().min(1).max(500).nullable().default(null),
+		position: tomeNumber.nullable().default(null)
+	})
+	.refine((x) => !(x.sagaId || x.name) || x.position, 'Indique le numéro du tome');
+
+/** « Modifier la saga » et ses actions (fusion, suppression, retour à l'automatique). */
+export const sagaEditSchema = z.discriminatedUnion('action', [
+	z.object({
+		action: z.literal('edit'),
+		name: z.string().trim().min(1, 'Donne un nom à la saga').max(120, '120 caractères maximum'),
+		total: z.number().int().min(1, 'Au moins 1 tome').max(500, '500 tomes maximum'),
+		books: z.array(z.object({ bookId: bookIdSchema, position: tomeNumber.nullable() })).max(500)
+	}),
+	z.object({ action: z.literal('merge'), into: sagaRefSchema }),
+	z.object({ action: z.literal('delete') }),
+	z.object({ action: z.literal('reset') })
+]);
+
 /** Saga dans l'adresse : Q… (Wikidata) ou my_… (saga créée à la main). */
 export const sagaIdSchema = z.string().regex(/^(Q\d{1,12}|my_[a-z0-9]{20,32})$/);
 /** Adresse → id en base (« Q8337 » → « wd_Q8337 »). */

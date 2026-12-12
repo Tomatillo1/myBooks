@@ -1,7 +1,7 @@
 /**
  * Sagas : saga d'un livre, tomes d'une saga vus par l'utilisateur, progression, tomes manquants,
  * ajout de plusieurs tomes d'un coup. Les données Wikidata sont gardées en base (Saga, SagaVolume,
- * BookSaga) et partagées entre tous les utilisateurs.
+ * BookSaga) et partagées entre tous les utilisateurs ; mes corrections (saga-links.ts) priment pour moi.
  */
 import type { BookSagaInfo, BookSummary, Entry, SagaProgress, SagaTome } from '$lib/books';
 import { searchMore } from '$lib/server/books/catalog';
@@ -11,6 +11,7 @@ import { findSaga, sagaVolumes, surname } from '$lib/server/books/wikidata';
 import { DomainError } from '$lib/server/errors';
 import { prisma } from '$lib/server/prisma';
 import { entriesFor, saveEntry } from './library';
+import { maxPositions, myLinks, myOverride, sagaMeta } from './saga-links';
 
 const RECHECK_DAYS = 30;
 const daysAgo = (d: number) => new Date(Date.now() - d * 86_400_000);
@@ -145,54 +146,44 @@ export async function resolveBookSaga(
 	return sagaId ? { sagaId, position } : null;
 }
 
-/** Positions des tomes que l'utilisateur a, a lus, possède. */
+/** Positions des tomes que l'utilisateur a, a lus, possède (avec ses corrections). */
 async function userPositions(userId: string, sagaId: string) {
-	const links = await prisma.bookSaga.findMany({
-		where: { sagaId, position: { not: null } },
-		select: { bookId: true, position: true }
-	});
-	const ubs = await prisma.userBook.findMany({
-		where: { userId, bookId: { in: links.map((l) => l.bookId) } },
-		select: { bookId: true, status: true, owned: true }
-	});
-	const pos = new Map(links.map((l) => [l.bookId, l.position!]));
+	const links = await myLinks(userId, [sagaId]);
 	const have = new Set<number>();
 	const read = new Set<number>();
 	const owned = new Set<number>();
-	for (const u of ubs) {
-		const p = pos.get(u.bookId)!;
-		have.add(p);
-		if (u.status === 'LU') read.add(p);
-		if (u.owned) owned.add(p);
+	for (const l of links) {
+		have.add(l.position);
+		if (l.status === 'LU') read.add(l.position);
+		if (l.owned) owned.add(l.position);
 	}
-	return {
-		have,
-		read,
-		owned,
-		mine: ubs.map((u) => ({ bookId: u.bookId, position: pos.get(u.bookId)! }))
-	};
+	return { have, read, owned, mine: links };
+}
+
+/** Saga d'un livre pour moi : ma correction, sinon la détection automatique. */
+async function mySagaOf(userId: string, book: BookRef) {
+	const o = await myOverride(userId, book.id);
+	if (o !== undefined) return o.sagaId ? { sagaId: o.sagaId, position: o.position } : null;
+	return resolveBookSaga(book);
 }
 
 /** Badge saga de la fiche livre (« Harry Potter · tome 5 sur 7 », « 3 tomes manquants »). */
 export async function bookSagaInfo(userId: string, book: BookRef): Promise<BookSagaInfo | null> {
-	const r = await resolveBookSaga(book);
+	const r = await mySagaOf(userId, book);
 	if (!r) return null;
-	const saga = await prisma.saga.findUnique({
-		where: { id: r.sagaId },
-		select: { name: true, total: true }
-	});
-	if (!saga) return null;
-	const [{ have }, volumes] = await Promise.all([
+	const [{ have, mine }, volumes] = await Promise.all([
 		userPositions(userId, r.sagaId),
 		prisma.sagaVolume.findMany({ where: { sagaId: r.sagaId }, select: { position: true } })
 	]);
+	const meta = (await sagaMeta(userId, [r.sagaId], maxPositions(mine))).get(r.sagaId);
+	if (!meta) return null;
 	return {
 		id: r.sagaId,
-		name: saga.name,
+		name: meta.name,
 		position: r.position,
-		total: saga.total,
+		total: meta.total,
 		// Tomes connus (Wikidata) pas encore chez moi ; une saga créée à la main n'en a pas
-		missing: volumes.filter((v) => !have.has(v.position)).length
+		missing: volumes.filter((v) => v.position <= meta.total && !have.has(v.position)).length
 	};
 }
 
@@ -253,8 +244,12 @@ export async function sagaTomes(userId: string, sagaId: string) {
 	});
 	if (!saga) throw new DomainError(404, 'Saga introuvable');
 	const { mine } = await userPositions(userId, sagaId);
+	const meta = (await sagaMeta(userId, [sagaId], maxPositions(mine))).get(sagaId)!;
 	const myByPos = new Map<number, string>();
 	for (const m of mine) if (!myByPos.has(m.position)) myByPos.set(m.position, m.bookId);
+	// Tomes au-delà du nombre que j'ai choisi : masqués
+	const known = saga.volumes.length > 0;
+	saga.volumes = saga.volumes.filter((v) => v.position <= meta.total);
 
 	// Tomes pas chez moi et jamais cherchés dans le catalogue : on les cherche (en parallèle, 5 par 5)
 	// (un tome introuvable est recherché à nouveau au bout de 7 jours)
@@ -271,25 +266,31 @@ export async function sagaTomes(userId: string, sagaId: string) {
 		});
 	}
 
-	// Tomes à moi absents de la liste Wikidata (saga créée à la main, tome 4 non relié…)
-	const known = new Set(saga.volumes.map((v) => v.position));
+	// Tomes à moi absents de la liste Wikidata (saga créée à la main, tome 4 non relié…),
+	// puis tomes encore inconnus jusqu'au nombre de tomes (saga perso : « Tome 3 » à trouver)
+	const blank = (position: number, bookId: string | null) => ({
+		sagaId,
+		position,
+		title: '',
+		year: null,
+		wikidataId: '',
+		bookId,
+		coverUrl: null,
+		matchedAt: null
+	});
+	const listed = new Set(saga.volumes.map((v) => v.position));
 	for (const [position, id] of myByPos) {
-		if (known.has(position)) continue;
-		saga.volumes.push({
-			sagaId,
-			position,
-			title: '',
-			year: null,
-			wikidataId: '',
-			bookId: id,
-			coverUrl: null,
-			matchedAt: null
-		});
+		if (!listed.has(position)) saga.volumes.push(blank(position, id));
+		listed.add(position);
 	}
+	for (let n = 1; n <= meta.total; n++) if (!listed.has(n)) saga.volumes.push(blank(n, null));
 	saga.volumes.sort((a, b) => a.position - b.position);
-	const bookIds = saga.volumes
-		.map((v) => myByPos.get(v.position) ?? v.bookId)
-		.filter((x): x is string => !!x);
+	const bookIds = [
+		...new Set([
+			...saga.volumes.map((v) => myByPos.get(v.position) ?? v.bookId),
+			...mine.map((m) => m.bookId)
+		])
+	].filter((x): x is string => !!x);
 	const [books, entries] = await Promise.all([
 		prisma.book.findMany({
 			where: { id: { in: bookIds } },
@@ -326,7 +327,27 @@ export async function sagaTomes(userId: string, sagaId: string) {
 			entry: id ? (entries[id] ?? null) : null
 		};
 	});
-	return { saga: { id: saga.id, name: saga.name, author: saga.author, total: saga.total }, tomes };
+	return {
+		saga: {
+			id: saga.id,
+			name: meta.name,
+			author: saga.author,
+			total: meta.total,
+			autoName: meta.autoName,
+			autoTotal: meta.autoTotal,
+			mine: meta.mine,
+			custom: meta.custom || mine.some((m) => m.corrected),
+			known
+		},
+		tomes,
+		/** Tous mes livres de la saga (même deux au même n°), pour « Modifier la saga » */
+		books: mine.map((m) => ({
+			bookId: m.bookId,
+			position: m.position,
+			title: byId.get(m.bookId)?.title ?? '',
+			coverUrl: byId.get(m.bookId)?.coverUrl ?? null
+		}))
+	};
 }
 
 /** Ajoute plusieurs tomes d'un coup avec les mêmes réglages. Renvoie les livres ajoutés (pour « Annuler »). */
@@ -357,7 +378,8 @@ export async function resolvePending(userId: string, max = 4) {
 		SELECT b.id, b.title, b.authors
 		FROM "UserBook" ub JOIN "Book" b ON b.id = ub."bookId"
 		LEFT JOIN "BookSaga" bs ON bs."bookId" = b.id
-		WHERE ub."userId" = ${userId} AND bs."bookId" IS NULL
+		LEFT JOIN "UserBookSaga" o ON o."userId" = ub."userId" AND o."bookId" = b.id
+		WHERE ub."userId" = ${userId} AND bs."bookId" IS NULL AND o."bookId" IS NULL
 		ORDER BY ub."addedAt" DESC
 		LIMIT ${max}`;
 	await Promise.all(pending.map((b) => resolveBookSaga(b).catch(() => null)));
@@ -366,38 +388,31 @@ export async function resolvePending(userId: string, max = 4) {
 
 /** Progression de toutes mes sagas (au moins un tome chez moi). */
 export async function mySagas(userId: string): Promise<SagaProgress[]> {
-	const rows = await prisma.$queryRaw<
-		{
-			sagaId: string;
-			position: number;
-			status: string | null;
-			owned: boolean;
-			coverUrl: string | null;
-		}[]
-	>`
-		SELECT bs."sagaId", bs.position, ub.status::text AS status, ub.owned, b."coverUrl"
-		FROM "UserBook" ub
-		JOIN "BookSaga" bs ON bs."bookId" = ub."bookId"
-		JOIN "Book" b ON b.id = ub."bookId"
-		WHERE ub."userId" = ${userId} AND bs."sagaId" IS NOT NULL AND bs.position IS NOT NULL
-		ORDER BY bs.position`;
+	const rows = await myLinks(userId);
 	if (!rows.length) return [];
-	const sagas = await prisma.saga.findMany({
-		where: { id: { in: [...new Set(rows.map((r) => r.sagaId))] } },
-		select: { id: true, name: true, author: true, total: true }
-	});
-	return sagas
+	const [meta, covers] = await Promise.all([
+		sagaMeta(userId, [...new Set(rows.map((r) => r.sagaId))], maxPositions(rows)),
+		prisma.book.findMany({
+			where: { id: { in: rows.map((r) => r.bookId) } },
+			select: { id: true, coverUrl: true }
+		})
+	]);
+	const cover = new Map(covers.map((c) => [c.id, c.coverUrl]));
+	return [...meta.values()]
 		.map((s) => {
 			const mine = rows.filter((r) => r.sagaId === s.id);
 			const set = (f: (r: (typeof mine)[number]) => boolean) =>
 				new Set(mine.filter(f).map((r) => r.position)).size;
 			return {
-				...s,
+				id: s.id,
+				name: s.name,
+				author: s.author,
+				total: s.total,
 				have: set(() => true),
 				read: set((r) => r.status === 'LU'),
 				owned: set((r) => r.owned),
 				covers: mine
-					.map((r) => r.coverUrl)
+					.map((r) => cover.get(r.bookId))
 					.filter((c): c is string => !!c)
 					.slice(0, 4)
 			};
@@ -430,33 +445,28 @@ export async function missingTomes(userId: string, sagas: SagaProgress[]): Promi
 			where: { sagaId: { in: ids } },
 			orderBy: [{ sagaId: 'asc' }, { position: 'asc' }]
 		}),
-		prisma.$queryRaw<
-			{ sagaId: string; position: number; bookId: string; owned: boolean; wishlist: boolean }[]
-		>`
-			SELECT bs."sagaId", bs.position, bs."bookId", ub.owned, ub.wishlist
-			FROM "BookSaga" bs JOIN "UserBook" ub ON ub."bookId" = bs."bookId" AND ub."userId" = ${userId}
-			WHERE bs."sagaId" = ANY(${ids}) AND bs.position IS NOT NULL`
+		myLinks(userId, ids)
 	]);
 	const out: MissingTome[] = [];
 	for (const s of sagas) {
 		const mine = rows.filter((r) => r.sagaId === s.id);
 		const at = (p: number) => mine.filter((r) => r.position === p);
 		const vols = volumes.filter((v) => v.sagaId === s.id);
-		const list = vols.length
-			? vols.map((v) => ({
-					position: v.position,
-					title: v.title,
-					year: v.year,
-					coverUrl: v.coverUrl,
-					bookId: v.bookId
-				}))
-			: Array.from({ length: s.total }, (_, i) => ({
-					position: i + 1,
-					title: `Tome ${i + 1}`,
-					year: null,
-					coverUrl: null,
-					bookId: null as string | null
-				}));
+		// Tomes connus (Wikidata) jusqu'au nombre de tomes, complétés par « Tome N »
+		const list = vols
+			.filter((v) => v.position <= s.total)
+			.map((v) => ({
+				position: v.position,
+				title: v.title,
+				year: v.year,
+				coverUrl: v.coverUrl,
+				bookId: v.bookId as string | null
+			}));
+		const listed = new Set(list.map((v) => v.position));
+		for (let n = 1; n <= s.total; n++)
+			if (!listed.has(n))
+				list.push({ position: n, title: `Tome ${n}`, year: null, coverUrl: null, bookId: null });
+		list.sort((x, y) => x.position - y.position);
 		for (const v of list) {
 			const here = at(v.position);
 			if (here.some((r) => r.owned)) continue;

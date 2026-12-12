@@ -6,6 +6,7 @@
 	import Cover from '$lib/components/Cover.svelte';
 	import Icon from '$lib/components/Icon.svelte';
 	import PlusButton from '$lib/components/PlusButton.svelte';
+	import SagaEditSheet from '$lib/components/SagaEditSheet.svelte';
 	import SagaSheet from '$lib/components/SagaSheet.svelte';
 	import StatusPill from '$lib/components/StatusPill.svelte';
 	import type { PageProps } from './$types';
@@ -13,6 +14,7 @@
 	let { data }: PageProps = $props();
 	let adding = $state<BookSummary | null>(null);
 	let sagaOpen = $state<string | null>(null);
+	let editing = $state(false);
 
 	const wished = $derived(data.tomes.filter((t) => t.entry?.wishlist).length);
 	const read = $derived(data.tomes.filter((t) => t.entry?.status === 'LU').length);
@@ -35,6 +37,12 @@
 			><Icon name="back" /></a
 		>
 		<h1>{data.saga.name}</h1>
+		<button
+			class="ico-btn head-edit"
+			type="button"
+			aria-label="Modifier la saga"
+			onclick={() => (editing = true)}><Icon name="edit" /></button
+		>
 	</header>
 	{#if data.saga.author}<p class="saga-author">{data.saga.author}</p>{/if}
 
@@ -73,7 +81,11 @@
 						<span class="book-row-txt">
 							<small class="tome-num">Tome {t.position}</small>
 							<b>{t.title}</b>
-							<span>Introuvable dans le catalogue</span>
+							<span
+								>{data.saga.known
+									? 'Introuvable dans le catalogue'
+									: 'Pas encore dans ta bibliothèque'}</span
+							>
 						</span>
 					</span>
 				{/if}
@@ -83,8 +95,20 @@
 			</div>
 		{/each}
 	</div>
-	<p class="sheet-note"><Icon name="external" />Liste des tomes : Wikidata.</p>
+	{#if data.saga.known}
+		<p class="sheet-note"><Icon name="external" />Liste des tomes : Wikidata.</p>
+	{/if}
+	{#if data.saga.custom}
+		<p class="sheet-note"><Icon name="edit" />Saga modifiée par toi (visible par toi seul).</p>
+	{/if}
 </main>
 
 <AddSheet book={adding} entry={null} onclose={() => (adding = null)} onsaved={() => {}} />
 <SagaSheet sagaId={sagaOpen} onclose={() => (sagaOpen = null)} />
+<SagaEditSheet
+	open={editing}
+	saga={data.saga}
+	books={data.books}
+	others={data.others}
+	onclose={() => (editing = false)}
+/>

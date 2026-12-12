@@ -14,7 +14,8 @@ import type * as Prisma from "../internal/prismaNamespace.ts"
 
 /**
  * Model Challenge
- * * Défi annuel : nombre de livres à lire dans l'année.
+ * *
+ *  * Défi annuel : nombre de livres à lire dans l'année.
  */
 export type ChallengeModel = runtime.Types.Result.DefaultSelection<Prisma.$ChallengePayload>
 

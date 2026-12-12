@@ -4501,3 +4501,109 @@
 		text-align: left;
 	}
 }
+
+/* =========================================================
+   myBooks — édition des sagas (corrections perso)
+   ========================================================= */
+@layer components {
+	.sub-head .head-edit {
+		margin: 0 -8px 0 auto;
+	}
+	.saga-line {
+		display: inline-flex;
+		align-items: center;
+		gap: 4px;
+	}
+	.saga-edit-btn {
+		margin-top: 10px;
+		display: grid;
+		place-items: center;
+		width: 32px;
+		height: 32px;
+		border-radius: 50%;
+		color: var(--text-muted);
+	}
+	.saga-edit-btn .ico {
+		width: 16px;
+		height: 16px;
+	}
+	.saga-badge.ghost {
+		background: transparent;
+		border: 1px dashed rgba(232, 199, 122, 0.4);
+	}
+	.saga-edit-list {
+		display: flex;
+		flex-direction: column;
+		gap: 8px;
+		margin-bottom: 8px;
+	}
+	.saga-edit-row {
+		display: flex;
+		align-items: center;
+		gap: 10px;
+		padding: 6px 4px 6px 8px;
+		border-radius: 12px;
+		background: var(--surface);
+	}
+	.saga-edit-row.removed {
+		opacity: 0.45;
+	}
+	.saga-edit-row.removed .saga-edit-title {
+		text-decoration: line-through;
+	}
+	.saga-edit-title {
+		flex: 1;
+		min-width: 0;
+		font-size: 14px;
+		font-weight: 600;
+		line-height: 1.25;
+		overflow: hidden;
+		display: -webkit-box;
+		-webkit-line-clamp: 2;
+		-webkit-box-orient: vertical;
+	}
+	.tome-input {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		gap: 1px;
+	}
+	.tome-input small {
+		font-size: 10.5px;
+		color: var(--text-muted);
+	}
+	.tome-input input {
+		width: 52px;
+		height: 34px;
+		border-radius: 9px;
+		background: var(--surface-2);
+		text-align: center;
+		font-size: 16px;
+		color: var(--text);
+	}
+	.saga-edit-more {
+		display: flex;
+		flex-direction: column;
+		gap: 10px;
+		margin-top: 22px;
+		padding-top: 16px;
+		border-top: 1px solid var(--line, rgba(255, 255, 255, 0.08));
+	}
+	.saga-edit-more .label-row,
+	.saga-edit-more .sheet-note {
+		margin: 0;
+	}
+	.merge-row {
+		display: flex;
+		gap: 8px;
+	}
+	.merge-row .form-input {
+		flex: 1;
+		min-width: 0;
+	}
+	.merge-row .btn {
+		width: auto;
+		flex: none;
+		padding: 0 16px;
+	}
+}

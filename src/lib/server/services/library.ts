@@ -17,6 +17,7 @@ import { ensureBook } from '$lib/server/books/catalog';
 import { ownFolderIds } from './folders';
 import { readingExtras, syncReadings } from './reading';
 import type { Prisma } from '../../../../generated/client';
+import { myLinksSql } from './saga-links';
 
 export type LibraryBook = BookSummary &
 	Entry & {
@@ -198,14 +199,20 @@ export async function list(userId: string, f: ListFilters) {
 		});
 	}
 	// Saga de chaque livre (étagère rangée par saga)
-	const sagas = await prisma.bookSaga.findMany({
-		where: { bookId: { in: items.map((b) => b.id) }, sagaId: { not: null } },
-		select: { bookId: true, position: true, saga: { select: { name: true } } }
-	});
+	// (avec mes corrections : saga choisie et nom que je lui ai donné)
+	const bookIds = items.map((b) => b.id);
+	const sagas = bookIds.length
+		? await prisma.$queryRaw<{ bookId: string; position: number | null; name: string }[]>`
+			SELECT l."bookId", l.position, COALESCE(us.name, s.name) AS name
+			FROM (${myLinksSql(userId)}) l
+			JOIN "Saga" s ON s.id = l."sagaId"
+			LEFT JOIN "UserSaga" us ON us."userId" = ${userId} AND us."sagaId" = s.id
+			WHERE l."bookId" = ANY(${bookIds})`
+		: [];
 	const bySaga = new Map(sagas.map((x) => [x.bookId, x]));
 	for (const b of items) {
 		const x = bySaga.get(b.id);
-		b.saga = x?.saga ? { name: x.saga.name, position: x.position } : null;
+		b.saga = x ? { name: x.name, position: x.position } : null;
 	}
 	return items;
 }

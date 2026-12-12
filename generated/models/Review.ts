@@ -14,7 +14,8 @@ import type * as Prisma from "../internal/prismaNamespace.ts"
 
 /**
  * Model Review
- * * Ma note (1 à 10 = demi-étoiles) et mon avis sur un livre.
+ * *
+ *  * Ma note (1 à 10 = demi-étoiles) et mon avis sur un livre.
  */
 export type ReviewModel = runtime.Types.Result.DefaultSelection<Prisma.$ReviewPayload>
 

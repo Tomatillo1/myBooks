@@ -39,6 +39,7 @@ export type SagaMinAggregateOutputType = {
   name: string | null
   author: string | null
   total: number | null
+  ownerId: string | null
   updatedAt: Date | null
 }
 
@@ -47,6 +48,7 @@ export type SagaMaxAggregateOutputType = {
   name: string | null
   author: string | null
   total: number | null
+  ownerId: string | null
   updatedAt: Date | null
 }
 
@@ -55,6 +57,7 @@ export type SagaCountAggregateOutputType = {
   name: number
   author: number
   total: number
+  ownerId: number
   updatedAt: number
   _all: number
 }
@@ -73,6 +76,7 @@ export type SagaMinAggregateInputType = {
   name?: true
   author?: true
   total?: true
+  ownerId?: true
   updatedAt?: true
 }
 
@@ -81,6 +85,7 @@ export type SagaMaxAggregateInputType = {
   name?: true
   author?: true
   total?: true
+  ownerId?: true
   updatedAt?: true
 }
 
@@ -89,6 +94,7 @@ export type SagaCountAggregateInputType = {
   name?: true
   author?: true
   total?: true
+  ownerId?: true
   updatedAt?: true
   _all?: true
 }
@@ -184,6 +190,7 @@ export type SagaGroupByOutputType = {
   name: string
   author: string | null
   total: number
+  ownerId: string | null
   updatedAt: Date
   _count: SagaCountAggregateOutputType | null
   _avg: SagaAvgAggregateOutputType | null
@@ -215,9 +222,13 @@ export type SagaWhereInput = {
   name?: Prisma.StringFilter<"Saga"> | string
   author?: Prisma.StringNullableFilter<"Saga"> | string | null
   total?: Prisma.IntFilter<"Saga"> | number
+  ownerId?: Prisma.StringNullableFilter<"Saga"> | string | null
   updatedAt?: Prisma.DateTimeFilter<"Saga"> | Date | string
+  owner?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
   volumes?: Prisma.SagaVolumeListRelationFilter
   books?: Prisma.BookSagaListRelationFilter
+  userSagas?: Prisma.UserSagaListRelationFilter
+  userBooks?: Prisma.UserBookSagaListRelationFilter
 }
 
 export type SagaOrderByWithRelationInput = {
@@ -225,9 +236,13 @@ export type SagaOrderByWithRelationInput = {
   name?: Prisma.SortOrder
   author?: Prisma.SortOrderInput | Prisma.SortOrder
   total?: Prisma.SortOrder
+  ownerId?: Prisma.SortOrderInput | Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+  owner?: Prisma.UserOrderByWithRelationInput
   volumes?: Prisma.SagaVolumeOrderByRelationAggregateInput
   books?: Prisma.BookSagaOrderByRelationAggregateInput
+  userSagas?: Prisma.UserSagaOrderByRelationAggregateInput
+  userBooks?: Prisma.UserBookSagaOrderByRelationAggregateInput
 }
 
 export type SagaWhereUniqueInput = Prisma.AtLeast<{
@@ -238,9 +253,13 @@ export type SagaWhereUniqueInput = Prisma.AtLeast<{
   name?: Prisma.StringFilter<"Saga"> | string
   author?: Prisma.StringNullableFilter<"Saga"> | string | null
   total?: Prisma.IntFilter<"Saga"> | number
+  ownerId?: Prisma.StringNullableFilter<"Saga"> | string | null
   updatedAt?: Prisma.DateTimeFilter<"Saga"> | Date | string
+  owner?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
   volumes?: Prisma.SagaVolumeListRelationFilter
   books?: Prisma.BookSagaListRelationFilter
+  userSagas?: Prisma.UserSagaListRelationFilter
+  userBooks?: Prisma.UserBookSagaListRelationFilter
 }, "id">
 
 export type SagaOrderByWithAggregationInput = {
@@ -248,6 +267,7 @@ export type SagaOrderByWithAggregationInput = {
   name?: Prisma.SortOrder
   author?: Prisma.SortOrderInput | Prisma.SortOrder
   total?: Prisma.SortOrder
+  ownerId?: Prisma.SortOrderInput | Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   _count?: Prisma.SagaCountOrderByAggregateInput
   _avg?: Prisma.SagaAvgOrderByAggregateInput
@@ -264,6 +284,7 @@ export type SagaScalarWhereWithAggregatesInput = {
   name?: Prisma.StringWithAggregatesFilter<"Saga"> | string
   author?: Prisma.StringNullableWithAggregatesFilter<"Saga"> | string | null
   total?: Prisma.IntWithAggregatesFilter<"Saga"> | number
+  ownerId?: Prisma.StringNullableWithAggregatesFilter<"Saga"> | string | null
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"Saga"> | Date | string
 }
 
@@ -273,8 +294,11 @@ export type SagaCreateInput = {
   author?: string | null
   total: number
   updatedAt?: Date | string
+  owner?: Prisma.UserCreateNestedOneWithoutSagasInput
   volumes?: Prisma.SagaVolumeCreateNestedManyWithoutSagaInput
   books?: Prisma.BookSagaCreateNestedManyWithoutSagaInput
+  userSagas?: Prisma.UserSagaCreateNestedManyWithoutSagaInput
+  userBooks?: Prisma.UserBookSagaCreateNestedManyWithoutSagaInput
 }
 
 export type SagaUncheckedCreateInput = {
@@ -282,9 +306,12 @@ export type SagaUncheckedCreateInput = {
   name: string
   author?: string | null
   total: number
+  ownerId?: string | null
   updatedAt?: Date | string
   volumes?: Prisma.SagaVolumeUncheckedCreateNestedManyWithoutSagaInput
   books?: Prisma.BookSagaUncheckedCreateNestedManyWithoutSagaInput
+  userSagas?: Prisma.UserSagaUncheckedCreateNestedManyWithoutSagaInput
+  userBooks?: Prisma.UserBookSagaUncheckedCreateNestedManyWithoutSagaInput
 }
 
 export type SagaUpdateInput = {
@@ -293,8 +320,11 @@ export type SagaUpdateInput = {
   author?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   total?: Prisma.IntFieldUpdateOperationsInput | number
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  owner?: Prisma.UserUpdateOneWithoutSagasNestedInput
   volumes?: Prisma.SagaVolumeUpdateManyWithoutSagaNestedInput
   books?: Prisma.BookSagaUpdateManyWithoutSagaNestedInput
+  userSagas?: Prisma.UserSagaUpdateManyWithoutSagaNestedInput
+  userBooks?: Prisma.UserBookSagaUpdateManyWithoutSagaNestedInput
 }
 
 export type SagaUncheckedUpdateInput = {
@@ -302,9 +332,12 @@ export type SagaUncheckedUpdateInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   author?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   total?: Prisma.IntFieldUpdateOperationsInput | number
+  ownerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   volumes?: Prisma.SagaVolumeUncheckedUpdateManyWithoutSagaNestedInput
   books?: Prisma.BookSagaUncheckedUpdateManyWithoutSagaNestedInput
+  userSagas?: Prisma.UserSagaUncheckedUpdateManyWithoutSagaNestedInput
+  userBooks?: Prisma.UserBookSagaUncheckedUpdateManyWithoutSagaNestedInput
 }
 
 export type SagaCreateManyInput = {
@@ -312,6 +345,7 @@ export type SagaCreateManyInput = {
   name: string
   author?: string | null
   total: number
+  ownerId?: string | null
   updatedAt?: Date | string
 }
 
@@ -328,7 +362,18 @@ export type SagaUncheckedUpdateManyInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   author?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   total?: Prisma.IntFieldUpdateOperationsInput | number
+  ownerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type SagaListRelationFilter = {
+  every?: Prisma.SagaWhereInput
+  some?: Prisma.SagaWhereInput
+  none?: Prisma.SagaWhereInput
+}
+
+export type SagaOrderByRelationAggregateInput = {
+  _count?: Prisma.SortOrder
 }
 
 export type SagaCountOrderByAggregateInput = {
@@ -336,6 +381,7 @@ export type SagaCountOrderByAggregateInput = {
   name?: Prisma.SortOrder
   author?: Prisma.SortOrder
   total?: Prisma.SortOrder
+  ownerId?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
 
@@ -348,6 +394,7 @@ export type SagaMaxOrderByAggregateInput = {
   name?: Prisma.SortOrder
   author?: Prisma.SortOrder
   total?: Prisma.SortOrder
+  ownerId?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
 
@@ -356,6 +403,7 @@ export type SagaMinOrderByAggregateInput = {
   name?: Prisma.SortOrder
   author?: Prisma.SortOrder
   total?: Prisma.SortOrder
+  ownerId?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
 
@@ -371,6 +419,78 @@ export type SagaScalarRelationFilter = {
 export type SagaNullableScalarRelationFilter = {
   is?: Prisma.SagaWhereInput | null
   isNot?: Prisma.SagaWhereInput | null
+}
+
+export type SagaCreateNestedManyWithoutOwnerInput = {
+  create?: Prisma.XOR<Prisma.SagaCreateWithoutOwnerInput, Prisma.SagaUncheckedCreateWithoutOwnerInput> | Prisma.SagaCreateWithoutOwnerInput[] | Prisma.SagaUncheckedCreateWithoutOwnerInput[]
+  connectOrCreate?: Prisma.SagaCreateOrConnectWithoutOwnerInput | Prisma.SagaCreateOrConnectWithoutOwnerInput[]
+  createMany?: Prisma.SagaCreateManyOwnerInputEnvelope
+  connect?: Prisma.SagaWhereUniqueInput | Prisma.SagaWhereUniqueInput[]
+}
+
+export type SagaUncheckedCreateNestedManyWithoutOwnerInput = {
+  create?: Prisma.XOR<Prisma.SagaCreateWithoutOwnerInput, Prisma.SagaUncheckedCreateWithoutOwnerInput> | Prisma.SagaCreateWithoutOwnerInput[] | Prisma.SagaUncheckedCreateWithoutOwnerInput[]
+  connectOrCreate?: Prisma.SagaCreateOrConnectWithoutOwnerInput | Prisma.SagaCreateOrConnectWithoutOwnerInput[]
+  createMany?: Prisma.SagaCreateManyOwnerInputEnvelope
+  connect?: Prisma.SagaWhereUniqueInput | Prisma.SagaWhereUniqueInput[]
+}
+
+export type SagaUpdateManyWithoutOwnerNestedInput = {
+  create?: Prisma.XOR<Prisma.SagaCreateWithoutOwnerInput, Prisma.SagaUncheckedCreateWithoutOwnerInput> | Prisma.SagaCreateWithoutOwnerInput[] | Prisma.SagaUncheckedCreateWithoutOwnerInput[]
+  connectOrCreate?: Prisma.SagaCreateOrConnectWithoutOwnerInput | Prisma.SagaCreateOrConnectWithoutOwnerInput[]
+  upsert?: Prisma.SagaUpsertWithWhereUniqueWithoutOwnerInput | Prisma.SagaUpsertWithWhereUniqueWithoutOwnerInput[]
+  createMany?: Prisma.SagaCreateManyOwnerInputEnvelope
+  set?: Prisma.SagaWhereUniqueInput | Prisma.SagaWhereUniqueInput[]
+  disconnect?: Prisma.SagaWhereUniqueInput | Prisma.SagaWhereUniqueInput[]
+  delete?: Prisma.SagaWhereUniqueInput | Prisma.SagaWhereUniqueInput[]
+  connect?: Prisma.SagaWhereUniqueInput | Prisma.SagaWhereUniqueInput[]
+  update?: Prisma.SagaUpdateWithWhereUniqueWithoutOwnerInput | Prisma.SagaUpdateWithWhereUniqueWithoutOwnerInput[]
+  updateMany?: Prisma.SagaUpdateManyWithWhereWithoutOwnerInput | Prisma.SagaUpdateManyWithWhereWithoutOwnerInput[]
+  deleteMany?: Prisma.SagaScalarWhereInput | Prisma.SagaScalarWhereInput[]
+}
+
+export type SagaUncheckedUpdateManyWithoutOwnerNestedInput = {
+  create?: Prisma.XOR<Prisma.SagaCreateWithoutOwnerInput, Prisma.SagaUncheckedCreateWithoutOwnerInput> | Prisma.SagaCreateWithoutOwnerInput[] | Prisma.SagaUncheckedCreateWithoutOwnerInput[]
+  connectOrCreate?: Prisma.SagaCreateOrConnectWithoutOwnerInput | Prisma.SagaCreateOrConnectWithoutOwnerInput[]
+  upsert?: Prisma.SagaUpsertWithWhereUniqueWithoutOwnerInput | Prisma.SagaUpsertWithWhereUniqueWithoutOwnerInput[]
+  createMany?: Prisma.SagaCreateManyOwnerInputEnvelope
+  set?: Prisma.SagaWhereUniqueInput | Prisma.SagaWhereUniqueInput[]
+  disconnect?: Prisma.SagaWhereUniqueInput | Prisma.SagaWhereUniqueInput[]
+  delete?: Prisma.SagaWhereUniqueInput | Prisma.SagaWhereUniqueInput[]
+  connect?: Prisma.SagaWhereUniqueInput | Prisma.SagaWhereUniqueInput[]
+  update?: Prisma.SagaUpdateWithWhereUniqueWithoutOwnerInput | Prisma.SagaUpdateWithWhereUniqueWithoutOwnerInput[]
+  updateMany?: Prisma.SagaUpdateManyWithWhereWithoutOwnerInput | Prisma.SagaUpdateManyWithWhereWithoutOwnerInput[]
+  deleteMany?: Prisma.SagaScalarWhereInput | Prisma.SagaScalarWhereInput[]
+}
+
+export type SagaCreateNestedOneWithoutUserSagasInput = {
+  create?: Prisma.XOR<Prisma.SagaCreateWithoutUserSagasInput, Prisma.SagaUncheckedCreateWithoutUserSagasInput>
+  connectOrCreate?: Prisma.SagaCreateOrConnectWithoutUserSagasInput
+  connect?: Prisma.SagaWhereUniqueInput
+}
+
+export type SagaUpdateOneRequiredWithoutUserSagasNestedInput = {
+  create?: Prisma.XOR<Prisma.SagaCreateWithoutUserSagasInput, Prisma.SagaUncheckedCreateWithoutUserSagasInput>
+  connectOrCreate?: Prisma.SagaCreateOrConnectWithoutUserSagasInput
+  upsert?: Prisma.SagaUpsertWithoutUserSagasInput
+  connect?: Prisma.SagaWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.SagaUpdateToOneWithWhereWithoutUserSagasInput, Prisma.SagaUpdateWithoutUserSagasInput>, Prisma.SagaUncheckedUpdateWithoutUserSagasInput>
+}
+
+export type SagaCreateNestedOneWithoutUserBooksInput = {
+  create?: Prisma.XOR<Prisma.SagaCreateWithoutUserBooksInput, Prisma.SagaUncheckedCreateWithoutUserBooksInput>
+  connectOrCreate?: Prisma.SagaCreateOrConnectWithoutUserBooksInput
+  connect?: Prisma.SagaWhereUniqueInput
+}
+
+export type SagaUpdateOneWithoutUserBooksNestedInput = {
+  create?: Prisma.XOR<Prisma.SagaCreateWithoutUserBooksInput, Prisma.SagaUncheckedCreateWithoutUserBooksInput>
+  connectOrCreate?: Prisma.SagaCreateOrConnectWithoutUserBooksInput
+  upsert?: Prisma.SagaUpsertWithoutUserBooksInput
+  disconnect?: Prisma.SagaWhereInput | boolean
+  delete?: Prisma.SagaWhereInput | boolean
+  connect?: Prisma.SagaWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.SagaUpdateToOneWithWhereWithoutUserBooksInput, Prisma.SagaUpdateWithoutUserBooksInput>, Prisma.SagaUncheckedUpdateWithoutUserBooksInput>
 }
 
 export type SagaCreateNestedOneWithoutVolumesInput = {
@@ -403,13 +523,206 @@ export type SagaUpdateOneWithoutBooksNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.SagaUpdateToOneWithWhereWithoutBooksInput, Prisma.SagaUpdateWithoutBooksInput>, Prisma.SagaUncheckedUpdateWithoutBooksInput>
 }
 
+export type SagaCreateWithoutOwnerInput = {
+  id: string
+  name: string
+  author?: string | null
+  total: number
+  updatedAt?: Date | string
+  volumes?: Prisma.SagaVolumeCreateNestedManyWithoutSagaInput
+  books?: Prisma.BookSagaCreateNestedManyWithoutSagaInput
+  userSagas?: Prisma.UserSagaCreateNestedManyWithoutSagaInput
+  userBooks?: Prisma.UserBookSagaCreateNestedManyWithoutSagaInput
+}
+
+export type SagaUncheckedCreateWithoutOwnerInput = {
+  id: string
+  name: string
+  author?: string | null
+  total: number
+  updatedAt?: Date | string
+  volumes?: Prisma.SagaVolumeUncheckedCreateNestedManyWithoutSagaInput
+  books?: Prisma.BookSagaUncheckedCreateNestedManyWithoutSagaInput
+  userSagas?: Prisma.UserSagaUncheckedCreateNestedManyWithoutSagaInput
+  userBooks?: Prisma.UserBookSagaUncheckedCreateNestedManyWithoutSagaInput
+}
+
+export type SagaCreateOrConnectWithoutOwnerInput = {
+  where: Prisma.SagaWhereUniqueInput
+  create: Prisma.XOR<Prisma.SagaCreateWithoutOwnerInput, Prisma.SagaUncheckedCreateWithoutOwnerInput>
+}
+
+export type SagaCreateManyOwnerInputEnvelope = {
+  data: Prisma.SagaCreateManyOwnerInput | Prisma.SagaCreateManyOwnerInput[]
+  skipDuplicates?: boolean
+}
+
+export type SagaUpsertWithWhereUniqueWithoutOwnerInput = {
+  where: Prisma.SagaWhereUniqueInput
+  update: Prisma.XOR<Prisma.SagaUpdateWithoutOwnerInput, Prisma.SagaUncheckedUpdateWithoutOwnerInput>
+  create: Prisma.XOR<Prisma.SagaCreateWithoutOwnerInput, Prisma.SagaUncheckedCreateWithoutOwnerInput>
+}
+
+export type SagaUpdateWithWhereUniqueWithoutOwnerInput = {
+  where: Prisma.SagaWhereUniqueInput
+  data: Prisma.XOR<Prisma.SagaUpdateWithoutOwnerInput, Prisma.SagaUncheckedUpdateWithoutOwnerInput>
+}
+
+export type SagaUpdateManyWithWhereWithoutOwnerInput = {
+  where: Prisma.SagaScalarWhereInput
+  data: Prisma.XOR<Prisma.SagaUpdateManyMutationInput, Prisma.SagaUncheckedUpdateManyWithoutOwnerInput>
+}
+
+export type SagaScalarWhereInput = {
+  AND?: Prisma.SagaScalarWhereInput | Prisma.SagaScalarWhereInput[]
+  OR?: Prisma.SagaScalarWhereInput[]
+  NOT?: Prisma.SagaScalarWhereInput | Prisma.SagaScalarWhereInput[]
+  id?: Prisma.StringFilter<"Saga"> | string
+  name?: Prisma.StringFilter<"Saga"> | string
+  author?: Prisma.StringNullableFilter<"Saga"> | string | null
+  total?: Prisma.IntFilter<"Saga"> | number
+  ownerId?: Prisma.StringNullableFilter<"Saga"> | string | null
+  updatedAt?: Prisma.DateTimeFilter<"Saga"> | Date | string
+}
+
+export type SagaCreateWithoutUserSagasInput = {
+  id: string
+  name: string
+  author?: string | null
+  total: number
+  updatedAt?: Date | string
+  owner?: Prisma.UserCreateNestedOneWithoutSagasInput
+  volumes?: Prisma.SagaVolumeCreateNestedManyWithoutSagaInput
+  books?: Prisma.BookSagaCreateNestedManyWithoutSagaInput
+  userBooks?: Prisma.UserBookSagaCreateNestedManyWithoutSagaInput
+}
+
+export type SagaUncheckedCreateWithoutUserSagasInput = {
+  id: string
+  name: string
+  author?: string | null
+  total: number
+  ownerId?: string | null
+  updatedAt?: Date | string
+  volumes?: Prisma.SagaVolumeUncheckedCreateNestedManyWithoutSagaInput
+  books?: Prisma.BookSagaUncheckedCreateNestedManyWithoutSagaInput
+  userBooks?: Prisma.UserBookSagaUncheckedCreateNestedManyWithoutSagaInput
+}
+
+export type SagaCreateOrConnectWithoutUserSagasInput = {
+  where: Prisma.SagaWhereUniqueInput
+  create: Prisma.XOR<Prisma.SagaCreateWithoutUserSagasInput, Prisma.SagaUncheckedCreateWithoutUserSagasInput>
+}
+
+export type SagaUpsertWithoutUserSagasInput = {
+  update: Prisma.XOR<Prisma.SagaUpdateWithoutUserSagasInput, Prisma.SagaUncheckedUpdateWithoutUserSagasInput>
+  create: Prisma.XOR<Prisma.SagaCreateWithoutUserSagasInput, Prisma.SagaUncheckedCreateWithoutUserSagasInput>
+  where?: Prisma.SagaWhereInput
+}
+
+export type SagaUpdateToOneWithWhereWithoutUserSagasInput = {
+  where?: Prisma.SagaWhereInput
+  data: Prisma.XOR<Prisma.SagaUpdateWithoutUserSagasInput, Prisma.SagaUncheckedUpdateWithoutUserSagasInput>
+}
+
+export type SagaUpdateWithoutUserSagasInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  author?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  total?: Prisma.IntFieldUpdateOperationsInput | number
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  owner?: Prisma.UserUpdateOneWithoutSagasNestedInput
+  volumes?: Prisma.SagaVolumeUpdateManyWithoutSagaNestedInput
+  books?: Prisma.BookSagaUpdateManyWithoutSagaNestedInput
+  userBooks?: Prisma.UserBookSagaUpdateManyWithoutSagaNestedInput
+}
+
+export type SagaUncheckedUpdateWithoutUserSagasInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  author?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  total?: Prisma.IntFieldUpdateOperationsInput | number
+  ownerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  volumes?: Prisma.SagaVolumeUncheckedUpdateManyWithoutSagaNestedInput
+  books?: Prisma.BookSagaUncheckedUpdateManyWithoutSagaNestedInput
+  userBooks?: Prisma.UserBookSagaUncheckedUpdateManyWithoutSagaNestedInput
+}
+
+export type SagaCreateWithoutUserBooksInput = {
+  id: string
+  name: string
+  author?: string | null
+  total: number
+  updatedAt?: Date | string
+  owner?: Prisma.UserCreateNestedOneWithoutSagasInput
+  volumes?: Prisma.SagaVolumeCreateNestedManyWithoutSagaInput
+  books?: Prisma.BookSagaCreateNestedManyWithoutSagaInput
+  userSagas?: Prisma.UserSagaCreateNestedManyWithoutSagaInput
+}
+
+export type SagaUncheckedCreateWithoutUserBooksInput = {
+  id: string
+  name: string
+  author?: string | null
+  total: number
+  ownerId?: string | null
+  updatedAt?: Date | string
+  volumes?: Prisma.SagaVolumeUncheckedCreateNestedManyWithoutSagaInput
+  books?: Prisma.BookSagaUncheckedCreateNestedManyWithoutSagaInput
+  userSagas?: Prisma.UserSagaUncheckedCreateNestedManyWithoutSagaInput
+}
+
+export type SagaCreateOrConnectWithoutUserBooksInput = {
+  where: Prisma.SagaWhereUniqueInput
+  create: Prisma.XOR<Prisma.SagaCreateWithoutUserBooksInput, Prisma.SagaUncheckedCreateWithoutUserBooksInput>
+}
+
+export type SagaUpsertWithoutUserBooksInput = {
+  update: Prisma.XOR<Prisma.SagaUpdateWithoutUserBooksInput, Prisma.SagaUncheckedUpdateWithoutUserBooksInput>
+  create: Prisma.XOR<Prisma.SagaCreateWithoutUserBooksInput, Prisma.SagaUncheckedCreateWithoutUserBooksInput>
+  where?: Prisma.SagaWhereInput
+}
+
+export type SagaUpdateToOneWithWhereWithoutUserBooksInput = {
+  where?: Prisma.SagaWhereInput
+  data: Prisma.XOR<Prisma.SagaUpdateWithoutUserBooksInput, Prisma.SagaUncheckedUpdateWithoutUserBooksInput>
+}
+
+export type SagaUpdateWithoutUserBooksInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  author?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  total?: Prisma.IntFieldUpdateOperationsInput | number
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  owner?: Prisma.UserUpdateOneWithoutSagasNestedInput
+  volumes?: Prisma.SagaVolumeUpdateManyWithoutSagaNestedInput
+  books?: Prisma.BookSagaUpdateManyWithoutSagaNestedInput
+  userSagas?: Prisma.UserSagaUpdateManyWithoutSagaNestedInput
+}
+
+export type SagaUncheckedUpdateWithoutUserBooksInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  author?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  total?: Prisma.IntFieldUpdateOperationsInput | number
+  ownerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  volumes?: Prisma.SagaVolumeUncheckedUpdateManyWithoutSagaNestedInput
+  books?: Prisma.BookSagaUncheckedUpdateManyWithoutSagaNestedInput
+  userSagas?: Prisma.UserSagaUncheckedUpdateManyWithoutSagaNestedInput
+}
+
 export type SagaCreateWithoutVolumesInput = {
   id: string
   name: string
   author?: string | null
   total: number
   updatedAt?: Date | string
+  owner?: Prisma.UserCreateNestedOneWithoutSagasInput
   books?: Prisma.BookSagaCreateNestedManyWithoutSagaInput
+  userSagas?: Prisma.UserSagaCreateNestedManyWithoutSagaInput
+  userBooks?: Prisma.UserBookSagaCreateNestedManyWithoutSagaInput
 }
 
 export type SagaUncheckedCreateWithoutVolumesInput = {
@@ -417,8 +730,11 @@ export type SagaUncheckedCreateWithoutVolumesInput = {
   name: string
   author?: string | null
   total: number
+  ownerId?: string | null
   updatedAt?: Date | string
   books?: Prisma.BookSagaUncheckedCreateNestedManyWithoutSagaInput
+  userSagas?: Prisma.UserSagaUncheckedCreateNestedManyWithoutSagaInput
+  userBooks?: Prisma.UserBookSagaUncheckedCreateNestedManyWithoutSagaInput
 }
 
 export type SagaCreateOrConnectWithoutVolumesInput = {
@@ -443,7 +759,10 @@ export type SagaUpdateWithoutVolumesInput = {
   author?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   total?: Prisma.IntFieldUpdateOperationsInput | number
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  owner?: Prisma.UserUpdateOneWithoutSagasNestedInput
   books?: Prisma.BookSagaUpdateManyWithoutSagaNestedInput
+  userSagas?: Prisma.UserSagaUpdateManyWithoutSagaNestedInput
+  userBooks?: Prisma.UserBookSagaUpdateManyWithoutSagaNestedInput
 }
 
 export type SagaUncheckedUpdateWithoutVolumesInput = {
@@ -451,8 +770,11 @@ export type SagaUncheckedUpdateWithoutVolumesInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   author?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   total?: Prisma.IntFieldUpdateOperationsInput | number
+  ownerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   books?: Prisma.BookSagaUncheckedUpdateManyWithoutSagaNestedInput
+  userSagas?: Prisma.UserSagaUncheckedUpdateManyWithoutSagaNestedInput
+  userBooks?: Prisma.UserBookSagaUncheckedUpdateManyWithoutSagaNestedInput
 }
 
 export type SagaCreateWithoutBooksInput = {
@@ -461,7 +783,10 @@ export type SagaCreateWithoutBooksInput = {
   author?: string | null
   total: number
   updatedAt?: Date | string
+  owner?: Prisma.UserCreateNestedOneWithoutSagasInput
   volumes?: Prisma.SagaVolumeCreateNestedManyWithoutSagaInput
+  userSagas?: Prisma.UserSagaCreateNestedManyWithoutSagaInput
+  userBooks?: Prisma.UserBookSagaCreateNestedManyWithoutSagaInput
 }
 
 export type SagaUncheckedCreateWithoutBooksInput = {
@@ -469,8 +794,11 @@ export type SagaUncheckedCreateWithoutBooksInput = {
   name: string
   author?: string | null
   total: number
+  ownerId?: string | null
   updatedAt?: Date | string
   volumes?: Prisma.SagaVolumeUncheckedCreateNestedManyWithoutSagaInput
+  userSagas?: Prisma.UserSagaUncheckedCreateNestedManyWithoutSagaInput
+  userBooks?: Prisma.UserBookSagaUncheckedCreateNestedManyWithoutSagaInput
 }
 
 export type SagaCreateOrConnectWithoutBooksInput = {
@@ -495,7 +823,10 @@ export type SagaUpdateWithoutBooksInput = {
   author?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   total?: Prisma.IntFieldUpdateOperationsInput | number
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  owner?: Prisma.UserUpdateOneWithoutSagasNestedInput
   volumes?: Prisma.SagaVolumeUpdateManyWithoutSagaNestedInput
+  userSagas?: Prisma.UserSagaUpdateManyWithoutSagaNestedInput
+  userBooks?: Prisma.UserBookSagaUpdateManyWithoutSagaNestedInput
 }
 
 export type SagaUncheckedUpdateWithoutBooksInput = {
@@ -503,8 +834,51 @@ export type SagaUncheckedUpdateWithoutBooksInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   author?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   total?: Prisma.IntFieldUpdateOperationsInput | number
+  ownerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   volumes?: Prisma.SagaVolumeUncheckedUpdateManyWithoutSagaNestedInput
+  userSagas?: Prisma.UserSagaUncheckedUpdateManyWithoutSagaNestedInput
+  userBooks?: Prisma.UserBookSagaUncheckedUpdateManyWithoutSagaNestedInput
+}
+
+export type SagaCreateManyOwnerInput = {
+  id: string
+  name: string
+  author?: string | null
+  total: number
+  updatedAt?: Date | string
+}
+
+export type SagaUpdateWithoutOwnerInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  author?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  total?: Prisma.IntFieldUpdateOperationsInput | number
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  volumes?: Prisma.SagaVolumeUpdateManyWithoutSagaNestedInput
+  books?: Prisma.BookSagaUpdateManyWithoutSagaNestedInput
+  userSagas?: Prisma.UserSagaUpdateManyWithoutSagaNestedInput
+  userBooks?: Prisma.UserBookSagaUpdateManyWithoutSagaNestedInput
+}
+
+export type SagaUncheckedUpdateWithoutOwnerInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  author?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  total?: Prisma.IntFieldUpdateOperationsInput | number
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  volumes?: Prisma.SagaVolumeUncheckedUpdateManyWithoutSagaNestedInput
+  books?: Prisma.BookSagaUncheckedUpdateManyWithoutSagaNestedInput
+  userSagas?: Prisma.UserSagaUncheckedUpdateManyWithoutSagaNestedInput
+  userBooks?: Prisma.UserBookSagaUncheckedUpdateManyWithoutSagaNestedInput
+}
+
+export type SagaUncheckedUpdateManyWithoutOwnerInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  author?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  total?: Prisma.IntFieldUpdateOperationsInput | number
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 
@@ -515,11 +889,15 @@ export type SagaUncheckedUpdateWithoutBooksInput = {
 export type SagaCountOutputType = {
   volumes: number
   books: number
+  userSagas: number
+  userBooks: number
 }
 
 export type SagaCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   volumes?: boolean | SagaCountOutputTypeCountVolumesArgs
   books?: boolean | SagaCountOutputTypeCountBooksArgs
+  userSagas?: boolean | SagaCountOutputTypeCountUserSagasArgs
+  userBooks?: boolean | SagaCountOutputTypeCountUserBooksArgs
 }
 
 /**
@@ -546,15 +924,33 @@ export type SagaCountOutputTypeCountBooksArgs<ExtArgs extends runtime.Types.Exte
   where?: Prisma.BookSagaWhereInput
 }
 
+/**
+ * SagaCountOutputType without action
+ */
+export type SagaCountOutputTypeCountUserSagasArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.UserSagaWhereInput
+}
+
+/**
+ * SagaCountOutputType without action
+ */
+export type SagaCountOutputTypeCountUserBooksArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.UserBookSagaWhereInput
+}
+
 
 export type SagaSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   name?: boolean
   author?: boolean
   total?: boolean
+  ownerId?: boolean
   updatedAt?: boolean
+  owner?: boolean | Prisma.Saga$ownerArgs<ExtArgs>
   volumes?: boolean | Prisma.Saga$volumesArgs<ExtArgs>
   books?: boolean | Prisma.Saga$booksArgs<ExtArgs>
+  userSagas?: boolean | Prisma.Saga$userSagasArgs<ExtArgs>
+  userBooks?: boolean | Prisma.Saga$userBooksArgs<ExtArgs>
   _count?: boolean | Prisma.SagaCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["saga"]>
 
@@ -563,7 +959,9 @@ export type SagaSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   name?: boolean
   author?: boolean
   total?: boolean
+  ownerId?: boolean
   updatedAt?: boolean
+  owner?: boolean | Prisma.Saga$ownerArgs<ExtArgs>
 }, ExtArgs["result"]["saga"]>
 
 export type SagaSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -571,7 +969,9 @@ export type SagaSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   name?: boolean
   author?: boolean
   total?: boolean
+  ownerId?: boolean
   updatedAt?: boolean
+  owner?: boolean | Prisma.Saga$ownerArgs<ExtArgs>
 }, ExtArgs["result"]["saga"]>
 
 export type SagaSelectScalar = {
@@ -579,23 +979,34 @@ export type SagaSelectScalar = {
   name?: boolean
   author?: boolean
   total?: boolean
+  ownerId?: boolean
   updatedAt?: boolean
 }
 
-export type SagaOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "author" | "total" | "updatedAt", ExtArgs["result"]["saga"]>
+export type SagaOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "author" | "total" | "ownerId" | "updatedAt", ExtArgs["result"]["saga"]>
 export type SagaInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  owner?: boolean | Prisma.Saga$ownerArgs<ExtArgs>
   volumes?: boolean | Prisma.Saga$volumesArgs<ExtArgs>
   books?: boolean | Prisma.Saga$booksArgs<ExtArgs>
+  userSagas?: boolean | Prisma.Saga$userSagasArgs<ExtArgs>
+  userBooks?: boolean | Prisma.Saga$userBooksArgs<ExtArgs>
   _count?: boolean | Prisma.SagaCountOutputTypeDefaultArgs<ExtArgs>
 }
-export type SagaIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
-export type SagaIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
+export type SagaIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  owner?: boolean | Prisma.Saga$ownerArgs<ExtArgs>
+}
+export type SagaIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  owner?: boolean | Prisma.Saga$ownerArgs<ExtArgs>
+}
 
 export type $SagaPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "Saga"
   objects: {
+    owner: Prisma.$UserPayload<ExtArgs> | null
     volumes: Prisma.$SagaVolumePayload<ExtArgs>[]
     books: Prisma.$BookSagaPayload<ExtArgs>[]
+    userSagas: Prisma.$UserSagaPayload<ExtArgs>[]
+    userBooks: Prisma.$UserBookSagaPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -605,6 +1016,10 @@ export type $SagaPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
      * Nombre de tomes numérotés
      */
     total: number
+    /**
+     * Saga créée par un utilisateur (null = Wikidata ou ancienne saga perso partagée)
+     */
+    ownerId: string | null
     updatedAt: Date
   }, ExtArgs["result"]["saga"]>
   composites: {}
@@ -1000,8 +1415,11 @@ readonly fields: SagaFieldRefs;
  */
 export interface Prisma__SagaClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
+  owner<T extends Prisma.Saga$ownerArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Saga$ownerArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   volumes<T extends Prisma.Saga$volumesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Saga$volumesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$SagaVolumePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   books<T extends Prisma.Saga$booksArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Saga$booksArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$BookSagaPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  userSagas<T extends Prisma.Saga$userSagasArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Saga$userSagasArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$UserSagaPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  userBooks<T extends Prisma.Saga$userBooksArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Saga$userBooksArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$UserBookSagaPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1035,6 +1453,7 @@ export interface SagaFieldRefs {
   readonly name: Prisma.FieldRef<"Saga", 'String'>
   readonly author: Prisma.FieldRef<"Saga", 'String'>
   readonly total: Prisma.FieldRef<"Saga", 'Int'>
+  readonly ownerId: Prisma.FieldRef<"Saga", 'String'>
   readonly updatedAt: Prisma.FieldRef<"Saga", 'DateTime'>
 }
     
@@ -1285,6 +1704,10 @@ export type SagaCreateManyAndReturnArgs<ExtArgs extends runtime.Types.Extensions
    */
   data: Prisma.SagaCreateManyInput | Prisma.SagaCreateManyInput[]
   skipDuplicates?: boolean
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.SagaIncludeCreateManyAndReturn<ExtArgs> | null
 }
 
 /**
@@ -1355,6 +1778,10 @@ export type SagaUpdateManyAndReturnArgs<ExtArgs extends runtime.Types.Extensions
    * Limit how many Sagas to update.
    */
   limit?: number
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.SagaIncludeUpdateManyAndReturn<ExtArgs> | null
 }
 
 /**
@@ -1424,6 +1851,25 @@ export type SagaDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.Internal
 }
 
 /**
+ * Saga.owner
+ */
+export type Saga$ownerArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the User
+   */
+  select?: Prisma.UserSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the User
+   */
+  omit?: Prisma.UserOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.UserInclude<ExtArgs> | null
+  where?: Prisma.UserWhereInput
+}
+
+/**
  * Saga.volumes
  */
 export type Saga$volumesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1469,6 +1915,54 @@ export type Saga$booksArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs
   take?: number
   skip?: number
   distinct?: Prisma.BookSagaScalarFieldEnum | Prisma.BookSagaScalarFieldEnum[]
+}
+
+/**
+ * Saga.userSagas
+ */
+export type Saga$userSagasArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the UserSaga
+   */
+  select?: Prisma.UserSagaSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the UserSaga
+   */
+  omit?: Prisma.UserSagaOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.UserSagaInclude<ExtArgs> | null
+  where?: Prisma.UserSagaWhereInput
+  orderBy?: Prisma.UserSagaOrderByWithRelationInput | Prisma.UserSagaOrderByWithRelationInput[]
+  cursor?: Prisma.UserSagaWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.UserSagaScalarFieldEnum | Prisma.UserSagaScalarFieldEnum[]
+}
+
+/**
+ * Saga.userBooks
+ */
+export type Saga$userBooksArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the UserBookSaga
+   */
+  select?: Prisma.UserBookSagaSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the UserBookSaga
+   */
+  omit?: Prisma.UserBookSagaOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.UserBookSagaInclude<ExtArgs> | null
+  where?: Prisma.UserBookSagaWhereInput
+  orderBy?: Prisma.UserBookSagaOrderByWithRelationInput | Prisma.UserBookSagaOrderByWithRelationInput[]
+  cursor?: Prisma.UserBookSagaWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.UserBookSagaScalarFieldEnum | Prisma.UserBookSagaScalarFieldEnum[]
 }
 
 /**

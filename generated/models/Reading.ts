@@ -14,7 +14,8 @@ import type * as Prisma from "../internal/prismaNamespace.ts"
 
 /**
  * Model Reading
- * * Une lecture d'un livre (plusieurs = relectures). Dates du calendrier, sans heure.
+ * *
+ *  * Une lecture d'un livre (plusieurs = relectures). Dates du calendrier, sans heure.
  */
 export type ReadingModel = runtime.Types.Result.DefaultSelection<Prisma.$ReadingPayload>
 

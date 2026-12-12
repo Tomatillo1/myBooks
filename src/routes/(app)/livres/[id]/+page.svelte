@@ -18,6 +18,7 @@
 	import Icon from '$lib/components/Icon.svelte';
 	import FolderPills from '$lib/components/FolderPills.svelte';
 	import PlusButton from '$lib/components/PlusButton.svelte';
+	import BookSagaSheet from '$lib/components/BookSagaSheet.svelte';
 	import SagaSheet from '$lib/components/SagaSheet.svelte';
 	import Sheet from '$lib/components/Sheet.svelte';
 	import QuoteSheet from '$lib/components/QuoteSheet.svelte';
@@ -43,6 +44,7 @@
 	let expanded = $state(false);
 	let saga = $state<BookSagaInfo | null>(null);
 	let sagaOpen = $state<string | null>(null);
+	let sagaEdit = $state(false);
 	let foldersOpen = $state(false);
 	let folderDraft = $state<string[]>([]);
 	// Ma lecture : feuille ouverte (null = fermée ; 'new' = nouvelle lecture / citation)
@@ -146,10 +148,24 @@
 			>
 		{/if}
 		{#if saga}
-			<a class="saga-badge" href={resolve(`/sagas/${sagaSlug(saga.id)}`)}
-				><Icon name="stack" />{saga.name}{saga.position
-					? ` · tome ${saga.position} sur ${saga.total}`
-					: ` · ${saga.total} tomes`}</a
+			<span class="saga-line">
+				<a class="saga-badge" href={resolve(`/sagas/${sagaSlug(saga.id)}`)}
+					><Icon name="stack" />{saga.name}{saga.position
+						? ` · tome ${saga.position} sur ${saga.total}`
+						: ` · ${saga.total} tomes`}</a
+				>
+				{#if entry}
+					<button
+						class="saga-edit-btn"
+						type="button"
+						aria-label="Changer la saga"
+						onclick={() => (sagaEdit = true)}><Icon name="edit" /></button
+					>
+				{/if}
+			</span>
+		{:else if entry}
+			<button class="saga-badge ghost" type="button" onclick={() => (sagaEdit = true)}
+				><Icon name="plus" />Ranger dans une saga</button
 			>
 		{/if}
 	</div>
@@ -449,6 +465,13 @@
 </Sheet>
 
 <SagaSheet sagaId={sagaOpen} onclose={() => (sagaOpen = null)} onadded={refreshSaga} />
+<BookSagaSheet
+	open={sagaEdit}
+	bookId={b.id}
+	current={saga}
+	onclose={() => (sagaEdit = false)}
+	onsaved={(s) => (saga = s)}
+/>
 
 <Sheet open={foldersOpen} label="Dossiers" onclose={() => (foldersOpen = false)}>
 	<h3 class="sheet-title">Dossiers</h3>

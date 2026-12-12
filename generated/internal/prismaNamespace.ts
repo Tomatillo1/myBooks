@@ -393,6 +393,8 @@ export const ModelName = {
   Folder: 'Folder',
   FolderBook: 'FolderBook',
   Saga: 'Saga',
+  UserSaga: 'UserSaga',
+  UserBookSaga: 'UserBookSaga',
   SagaVolume: 'SagaVolume',
   BookSaga: 'BookSaga',
   Reading: 'Reading',
@@ -415,7 +417,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "user" | "session" | "passwordResetToken" | "rateLimit" | "book" | "userBook" | "folder" | "folderBook" | "saga" | "sagaVolume" | "bookSaga" | "reading" | "review" | "quote" | "challenge" | "image"
+    modelProps: "user" | "session" | "passwordResetToken" | "rateLimit" | "book" | "userBook" | "folder" | "folderBook" | "saga" | "userSaga" | "userBookSaga" | "sagaVolume" | "bookSaga" | "reading" | "review" | "quote" | "challenge" | "image"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -1082,6 +1084,154 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         count: {
           args: Prisma.SagaCountArgs<ExtArgs>
           result: runtime.Types.Utils.Optional<Prisma.SagaCountAggregateOutputType> | number
+        }
+      }
+    }
+    UserSaga: {
+      payload: Prisma.$UserSagaPayload<ExtArgs>
+      fields: Prisma.UserSagaFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.UserSagaFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$UserSagaPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.UserSagaFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$UserSagaPayload>
+        }
+        findFirst: {
+          args: Prisma.UserSagaFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$UserSagaPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.UserSagaFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$UserSagaPayload>
+        }
+        findMany: {
+          args: Prisma.UserSagaFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$UserSagaPayload>[]
+        }
+        create: {
+          args: Prisma.UserSagaCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$UserSagaPayload>
+        }
+        createMany: {
+          args: Prisma.UserSagaCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.UserSagaCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$UserSagaPayload>[]
+        }
+        delete: {
+          args: Prisma.UserSagaDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$UserSagaPayload>
+        }
+        update: {
+          args: Prisma.UserSagaUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$UserSagaPayload>
+        }
+        deleteMany: {
+          args: Prisma.UserSagaDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.UserSagaUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.UserSagaUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$UserSagaPayload>[]
+        }
+        upsert: {
+          args: Prisma.UserSagaUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$UserSagaPayload>
+        }
+        aggregate: {
+          args: Prisma.UserSagaAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateUserSaga>
+        }
+        groupBy: {
+          args: Prisma.UserSagaGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.UserSagaGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.UserSagaCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.UserSagaCountAggregateOutputType> | number
+        }
+      }
+    }
+    UserBookSaga: {
+      payload: Prisma.$UserBookSagaPayload<ExtArgs>
+      fields: Prisma.UserBookSagaFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.UserBookSagaFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$UserBookSagaPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.UserBookSagaFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$UserBookSagaPayload>
+        }
+        findFirst: {
+          args: Prisma.UserBookSagaFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$UserBookSagaPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.UserBookSagaFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$UserBookSagaPayload>
+        }
+        findMany: {
+          args: Prisma.UserBookSagaFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$UserBookSagaPayload>[]
+        }
+        create: {
+          args: Prisma.UserBookSagaCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$UserBookSagaPayload>
+        }
+        createMany: {
+          args: Prisma.UserBookSagaCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.UserBookSagaCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$UserBookSagaPayload>[]
+        }
+        delete: {
+          args: Prisma.UserBookSagaDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$UserBookSagaPayload>
+        }
+        update: {
+          args: Prisma.UserBookSagaUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$UserBookSagaPayload>
+        }
+        deleteMany: {
+          args: Prisma.UserBookSagaDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.UserBookSagaUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.UserBookSagaUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$UserBookSagaPayload>[]
+        }
+        upsert: {
+          args: Prisma.UserBookSagaUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$UserBookSagaPayload>
+        }
+        aggregate: {
+          args: Prisma.UserBookSagaAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateUserBookSaga>
+        }
+        groupBy: {
+          args: Prisma.UserBookSagaGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.UserBookSagaGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.UserBookSagaCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.UserBookSagaCountAggregateOutputType> | number
         }
       }
     }
@@ -1756,10 +1906,33 @@ export const SagaScalarFieldEnum = {
   name: 'name',
   author: 'author',
   total: 'total',
+  ownerId: 'ownerId',
   updatedAt: 'updatedAt'
 } as const
 
 export type SagaScalarFieldEnum = (typeof SagaScalarFieldEnum)[keyof typeof SagaScalarFieldEnum]
+
+
+export const UserSagaScalarFieldEnum = {
+  userId: 'userId',
+  sagaId: 'sagaId',
+  name: 'name',
+  total: 'total',
+  updatedAt: 'updatedAt'
+} as const
+
+export type UserSagaScalarFieldEnum = (typeof UserSagaScalarFieldEnum)[keyof typeof UserSagaScalarFieldEnum]
+
+
+export const UserBookSagaScalarFieldEnum = {
+  userId: 'userId',
+  bookId: 'bookId',
+  sagaId: 'sagaId',
+  position: 'position',
+  updatedAt: 'updatedAt'
+} as const
+
+export type UserBookSagaScalarFieldEnum = (typeof UserBookSagaScalarFieldEnum)[keyof typeof UserBookSagaScalarFieldEnum]
 
 
 export const SagaVolumeScalarFieldEnum = {
@@ -2101,6 +2274,8 @@ export type GlobalOmitConfig = {
   folder?: Prisma.FolderOmit
   folderBook?: Prisma.FolderBookOmit
   saga?: Prisma.SagaOmit
+  userSaga?: Prisma.UserSagaOmit
+  userBookSaga?: Prisma.UserBookSagaOmit
   sagaVolume?: Prisma.SagaVolumeOmit
   bookSaga?: Prisma.BookSagaOmit
   reading?: Prisma.ReadingOmit

@@ -39,6 +39,9 @@ model User {
   challenges  Challenge[]
   images      Image[]
   manualBooks Book[]
+  sagas       Saga[]
+  sagaPrefs   UserSaga[]
+  bookSagas   UserBookSaga[]
 }
 
 // ==============================
@@ -117,11 +120,12 @@ model Book {
   createdAt     DateTime @default(now())
   updatedAt     DateTime @updatedAt
 
-  createdBy User? @relation(fields: [createdById], references: [id], onDelete: SetNull)
-  entries  UserBook[]
-  readings Reading[]
-  reviews  Review[]
-  quotes   Quote[]
+  createdBy User?          @relation(fields: [createdById], references: [id], onDelete: SetNull)
+  entries   UserBook[]
+  readings  Reading[]
+  reviews   Review[]
+  quotes    Quote[]
+  userSagas UserBookSaga[]
 
   @@index([isbn13])
 }
@@ -199,10 +203,45 @@ model Saga {
   author    String?
   /// Nombre de tomes numérotés
   total     Int
+  /// Saga créée par un utilisateur (null = Wikidata ou ancienne saga perso partagée)
+  ownerId   String?
   updatedAt DateTime @updatedAt
 
-  volumes SagaVolume[]
-  books   BookSaga[]
+  owner     User?          @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+  volumes   SagaVolume[]
+  books     BookSaga[]
+  userSagas UserSaga[]
+  userBooks UserBookSaga[]
+}
+
+/// Mes réglages d'une saga (nom, nombre de tomes) ; null = valeur de la détection automatique.
+model UserSaga {
+  userId    String
+  sagaId    String
+  name      String?
+  total     Int?
+  updatedAt DateTime @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  saga Saga @relation(fields: [sagaId], references: [id], onDelete: Cascade)
+
+  @@id([userId, sagaId])
+}
+
+/// Ma correction de la saga d'un livre (prime sur BookSaga, pour moi seul). sagaId null = « pas de saga ».
+model UserBookSaga {
+  userId    String
+  bookId    String
+  sagaId    String?
+  position  Int?
+  updatedAt DateTime @updatedAt
+
+  user User  @relation(fields: [userId], references: [id], onDelete: Cascade)
+  book Book  @relation(fields: [bookId], references: [id], onDelete: Cascade)
+  saga Saga? @relation(fields: [sagaId], references: [id], onDelete: Cascade)
+
+  @@id([userId, bookId])
+  @@index([userId, sagaId])
 }
 
 /// Un tome d'une saga, dans l'ordre. bookId = livre du catalogue trouvé pour ce tome (à la demande).
@@ -239,7 +278,9 @@ model BookSaga {
 // de la bibliothèque garde ses lectures, son avis et ses citations.
 // ---------------------------------------------------------------------
 
-/** Une lecture d'un livre (plusieurs = relectures). Dates du calendrier, sans heure. */
+/**
+ * Une lecture d'un livre (plusieurs = relectures). Dates du calendrier, sans heure.
+ */
 model Reading {
   id         String    @id @default(cuid())
   userId     String
@@ -256,7 +297,9 @@ model Reading {
   @@index([userId, finishedAt])
 }
 
-/** Ma note (1 à 10 = demi-étoiles) et mon avis sur un livre. */
+/**
+ * Ma note (1 à 10 = demi-étoiles) et mon avis sur un livre.
+ */
 model Review {
   userId     String
   bookId     String
@@ -272,7 +315,9 @@ model Review {
   @@id([userId, bookId])
 }
 
-/** Citation favorite (avec la page). */
+/**
+ * Citation favorite (avec la page).
+ */
 model Quote {
   id        String   @id @default(cuid())
   userId    String
@@ -291,7 +336,9 @@ model Quote {
   @@index([userId, bookId])
 }
 
-/** Défi annuel : nombre de livres à lire dans l'année. */
+/**
+ * Défi annuel : nombre de livres à lire dans l'année.
+ */
 model Challenge {
   userId String
   year   Int

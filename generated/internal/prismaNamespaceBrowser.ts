@@ -60,6 +60,8 @@ export const ModelName = {
   Folder: 'Folder',
   FolderBook: 'FolderBook',
   Saga: 'Saga',
+  UserSaga: 'UserSaga',
+  UserBookSaga: 'UserBookSaga',
   SagaVolume: 'SagaVolume',
   BookSaga: 'BookSaga',
   Reading: 'Reading',
@@ -199,10 +201,33 @@ export const SagaScalarFieldEnum = {
   name: 'name',
   author: 'author',
   total: 'total',
+  ownerId: 'ownerId',
   updatedAt: 'updatedAt'
 } as const
 
 export type SagaScalarFieldEnum = (typeof SagaScalarFieldEnum)[keyof typeof SagaScalarFieldEnum]
+
+
+export const UserSagaScalarFieldEnum = {
+  userId: 'userId',
+  sagaId: 'sagaId',
+  name: 'name',
+  total: 'total',
+  updatedAt: 'updatedAt'
+} as const
+
+export type UserSagaScalarFieldEnum = (typeof UserSagaScalarFieldEnum)[keyof typeof UserSagaScalarFieldEnum]
+
+
+export const UserBookSagaScalarFieldEnum = {
+  userId: 'userId',
+  bookId: 'bookId',
+  sagaId: 'sagaId',
+  position: 'position',
+  updatedAt: 'updatedAt'
+} as const
+
+export type UserBookSagaScalarFieldEnum = (typeof UserBookSagaScalarFieldEnum)[keyof typeof UserBookSagaScalarFieldEnum]
 
 
 export const SagaVolumeScalarFieldEnum = {

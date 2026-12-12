@@ -14,7 +14,8 @@ import type * as Prisma from "../internal/prismaNamespace.ts"
 
 /**
  * Model Quote
- * * Citation favorite (avec la page).
+ * *
+ *  * Citation favorite (avec la page).
  */
 export type QuoteModel = runtime.Types.Result.DefaultSelection<Prisma.$QuotePayload>
 

@@ -8,6 +8,7 @@ import { DomainError } from '$lib/server/errors';
 import { dropImage, imageUrl, ownImage } from '$lib/server/images';
 import { prisma } from '$lib/server/prisma';
 import { refreshSagaTotal } from './sagas';
+import { myOverride, mySagaChoices } from './saga-links';
 import type { ManualBookInput } from '$lib/server/validation';
 import { saveEntry } from './library';
 
@@ -19,10 +20,22 @@ const createId = () =>
 export async function manualBookForEdit(userId: string, id: string) {
 	const b = await prisma.book.findFirst({ where: { id, createdById: userId } });
 	if (!b) return null;
-	const bs = await prisma.bookSaga.findUnique({
-		where: { bookId: id },
-		include: { saga: { select: { id: true, name: true } } }
-	});
+	// Saga effective : ma correction (fiche du livre) si elle existe, sinon celle du formulaire
+	const o = await myOverride(userId, id);
+	const bs = o
+		? {
+				position: o.position,
+				saga: o.sagaId
+					? await prisma.saga.findUnique({
+							where: { id: o.sagaId },
+							select: { id: true, name: true }
+						})
+					: null
+			}
+		: await prisma.bookSaga.findUnique({
+				where: { bookId: id },
+				include: { saga: { select: { id: true, name: true } } }
+			});
 	return {
 		id: b.id,
 		title: b.title,
@@ -43,15 +56,7 @@ export async function manualBookForEdit(userId: string, id: string) {
 }
 
 /** Sagas proposées dans le formulaire : celles de ma bibliothèque et celles que j'ai créées. */
-export async function sagaChoices(userId: string) {
-	return prisma.$queryRaw<{ id: string; name: string; author: string | null; total: number }[]>`
-		SELECT DISTINCT s.id, s.name, s.author, s.total
-		FROM "Saga" s
-		WHERE s.id IN (
-			SELECT bs."sagaId" FROM "BookSaga" bs JOIN "UserBook" ub ON ub."bookId" = bs."bookId"
-			WHERE ub."userId" = ${userId} AND bs."sagaId" IS NOT NULL)
-		ORDER BY s.name`;
-}
+export const sagaChoices = mySagaChoices;
 
 function fields(input: ManualBookInput, coverImageId: string | null) {
 	return {
@@ -73,6 +78,8 @@ function fields(input: ManualBookInput, coverImageId: string | null) {
 
 /** Saga choisie : existante, ou nouvelle (créée pour l'occasion, id « my_… »). */
 async function linkSaga(userId: string, bookId: string, saga: ManualBookInput['saga']) {
+	// Le choix du formulaire remplace une correction faite depuis la fiche
+	await prisma.userBookSaga.deleteMany({ where: { userId, bookId } });
 	if (!saga) {
 		const old = await prisma.bookSaga.findUnique({ where: { bookId }, select: { sagaId: true } });
 		// « Pas de saga » : on le note pour ne pas aller la chercher sur Wikidata
@@ -91,7 +98,13 @@ async function linkSaga(userId: string, bookId: string, saga: ManualBookInput['s
 		const book = await prisma.book.findUnique({ where: { id: bookId }, select: { authors: true } });
 		sagaId = `my_${createId()}`;
 		await prisma.saga.create({
-			data: { id: sagaId, name: saga.name!, author: book?.authors[0] ?? null, total: saga.position }
+			data: {
+				id: sagaId,
+				name: saga.name!,
+				author: book?.authors[0] ?? null,
+				total: saga.position,
+				ownerId: userId
+			}
 		});
 	}
 	const before = await prisma.bookSaga.findUnique({ where: { bookId }, select: { sagaId: true } });
@@ -108,7 +121,6 @@ async function linkSaga(userId: string, bookId: string, saga: ManualBookInput['s
 	});
 	if (before?.sagaId && before.sagaId !== sagaId) await refreshSagaTotal(before.sagaId);
 	else await refreshSagaTotal(sagaId);
-	void userId;
 }
 
 export async function createManualBook(userId: string, input: ManualBookInput, entry: Entry) {

@@ -87,6 +87,16 @@ export type FolderBook = Prisma.FolderBookModel
  */
 export type Saga = Prisma.SagaModel
 /**
+ * Model UserSaga
+ * Mes réglages d'une saga (nom, nombre de tomes) ; null = valeur de la détection automatique.
+ */
+export type UserSaga = Prisma.UserSagaModel
+/**
+ * Model UserBookSaga
+ * Ma correction de la saga d'un livre (prime sur BookSaga, pour moi seul). sagaId null = « pas de saga ».
+ */
+export type UserBookSaga = Prisma.UserBookSagaModel
+/**
  * Model SagaVolume
  * Un tome d'une saga, dans l'ordre. bookId = livre du catalogue trouvé pour ce tome (à la demande).
  */
@@ -98,22 +108,26 @@ export type SagaVolume = Prisma.SagaVolumeModel
 export type BookSaga = Prisma.BookSagaModel
 /**
  * Model Reading
- * * Une lecture d'un livre (plusieurs = relectures). Dates du calendrier, sans heure.
+ * *
+ *  * Une lecture d'un livre (plusieurs = relectures). Dates du calendrier, sans heure.
  */
 export type Reading = Prisma.ReadingModel
 /**
  * Model Review
- * * Ma note (1 à 10 = demi-étoiles) et mon avis sur un livre.
+ * *
+ *  * Ma note (1 à 10 = demi-étoiles) et mon avis sur un livre.
  */
 export type Review = Prisma.ReviewModel
 /**
  * Model Quote
- * * Citation favorite (avec la page).
+ * *
+ *  * Citation favorite (avec la page).
  */
 export type Quote = Prisma.QuoteModel
 /**
  * Model Challenge
- * * Défi annuel : nombre de livres à lire dans l'année.
+ * *
+ *  * Défi annuel : nombre de livres à lire dans l'année.
  */
 export type Challenge = Prisma.ChallengeModel
 /**
