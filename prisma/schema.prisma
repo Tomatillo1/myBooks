@@ -26,6 +26,8 @@ model User {
   avatarMime      String?
   avatarUpdatedAt DateTime?
   termsAcceptedAt DateTime?
+  /// Réglages › « Modifier les sagas » : affiche les boutons d'édition (les corrections restent sinon)
+  sagaEdit        Boolean   @default(false)
   createdAt       DateTime  @default(now())
   updatedAt       DateTime  @updatedAt
 

@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { enhance } from '$app/forms';
+	import { invalidateAll } from '$app/navigation';
 	import { resolve } from '$app/paths';
 	import { showToast } from '$lib/toast.svelte';
 	import Field from '$lib/components/Field.svelte';
@@ -50,6 +51,33 @@
 	const emailDirty = $derived(email.trim().toLowerCase() !== data.user.email);
 	const pwdDirty = $derived(newPassword !== '');
 	const dirty = $derived(usernameDirty || emailDirty || pwdDirty);
+
+	// Réglages › Sagas : affiche ou cache les boutons d'édition (les corrections restent)
+	let sagaEdit = $derived(data.user.sagaEdit);
+	let prefBusy = $state(false);
+	async function toggleSagaEdit() {
+		const on = !sagaEdit;
+		sagaEdit = on;
+		prefBusy = true;
+		try {
+			const r = await fetch(resolve('/profil/reglages/preferences'), {
+				method: 'POST',
+				headers: { 'Content-Type': 'application/json' },
+				body: JSON.stringify({ sagaEdit: on })
+			});
+			if (!r.ok) throw new Error();
+			showToast({
+				title: on ? 'Modification des sagas activée' : 'Modification des sagas désactivée',
+				sub: on ? undefined : 'Tes changements sont gardés'
+			});
+			await invalidateAll();
+		} catch {
+			sagaEdit = !on;
+			showToast({ title: 'Erreur, réessaie' });
+		} finally {
+			prefBusy = false;
+		}
+	}
 </script>
 
 <svelte:head><title>Réglages · myBooks</title></svelte:head>
@@ -159,6 +187,26 @@
 			><Icon name="check" />Enregistrer les modifications</button
 		>
 	</form>
+
+	<div class="section-title" style="margin-top:26px">Sagas</div>
+	<button
+		class="set-switch"
+		type="button"
+		role="switch"
+		aria-checked={sagaEdit}
+		disabled={prefBusy}
+		onclick={toggleSagaEdit}
+	>
+		<Icon name="stack" />
+		<span class="set-switch-txt">
+			<b>Modifier les sagas</b>
+			<small
+				>Affiche les boutons pour renommer, fusionner, ranger un livre… Tes changements restent
+				quand tu désactives.</small
+			>
+		</span>
+		<span class="switch-knob" class:on={sagaEdit}></span>
+	</button>
 
 	<button
 		class="btn btn-outline-danger"

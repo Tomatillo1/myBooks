@@ -4607,3 +4607,62 @@
 		padding: 0 16px;
 	}
 }
+
+@layer components {
+	/* Réglages : interrupteur (ex. « Modifier les sagas ») */
+	.set-switch {
+		display: flex;
+		align-items: center;
+		gap: 12px;
+		width: 100%;
+		padding: 14px 16px;
+		border-radius: var(--radius-md);
+		background: var(--surface);
+		text-align: left;
+	}
+	.set-switch > .ico {
+		flex: none;
+		color: var(--gold);
+	}
+	.set-switch-txt {
+		flex: 1;
+		min-width: 0;
+		display: flex;
+		flex-direction: column;
+		gap: 3px;
+	}
+	.set-switch-txt b {
+		font-size: 15px;
+	}
+	.set-switch-txt small {
+		font-size: 12.5px;
+		line-height: 1.35;
+		color: var(--text-muted);
+	}
+	.switch-knob {
+		flex: none;
+		position: relative;
+		width: 50px;
+		height: 30px;
+		border-radius: 15px;
+		background: var(--surface-2);
+		transition: background 0.2s;
+	}
+	.switch-knob::after {
+		content: '';
+		position: absolute;
+		top: 3px;
+		left: 3px;
+		width: 24px;
+		height: 24px;
+		border-radius: 50%;
+		background: #fff;
+		transition: transform 0.2s;
+	}
+	.switch-knob.on {
+		background: var(--gold);
+	}
+	.switch-knob.on::after {
+		transform: translateX(20px);
+	}
+}

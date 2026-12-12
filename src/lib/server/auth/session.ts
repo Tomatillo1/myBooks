@@ -17,6 +17,8 @@ export type SessionUser = {
 	username: string;
 	createdAt: Date;
 	avatarVersion: number | null;
+	/** Réglages › « Modifier les sagas » */
+	sagaEdit: boolean;
 };
 
 export async function createSession(userId: string, cookies: Cookies) {
@@ -36,7 +38,14 @@ export async function validateSession(
 		where: { id },
 		include: {
 			user: {
-				select: { id: true, email: true, username: true, createdAt: true, avatarUpdatedAt: true }
+				select: {
+					id: true,
+					email: true,
+					username: true,
+					createdAt: true,
+					avatarUpdatedAt: true,
+					sagaEdit: true
+				}
 			}
 		}
 	});

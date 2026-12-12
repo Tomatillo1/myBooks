@@ -33,6 +33,7 @@ export type UserMinAggregateOutputType = {
   avatarMime: string | null
   avatarUpdatedAt: Date | null
   termsAcceptedAt: Date | null
+  sagaEdit: boolean | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -46,6 +47,7 @@ export type UserMaxAggregateOutputType = {
   avatarMime: string | null
   avatarUpdatedAt: Date | null
   termsAcceptedAt: Date | null
+  sagaEdit: boolean | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -59,6 +61,7 @@ export type UserCountAggregateOutputType = {
   avatarMime: number
   avatarUpdatedAt: number
   termsAcceptedAt: number
+  sagaEdit: number
   createdAt: number
   updatedAt: number
   _all: number
@@ -74,6 +77,7 @@ export type UserMinAggregateInputType = {
   avatarMime?: true
   avatarUpdatedAt?: true
   termsAcceptedAt?: true
+  sagaEdit?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -87,6 +91,7 @@ export type UserMaxAggregateInputType = {
   avatarMime?: true
   avatarUpdatedAt?: true
   termsAcceptedAt?: true
+  sagaEdit?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -100,6 +105,7 @@ export type UserCountAggregateInputType = {
   avatarMime?: true
   avatarUpdatedAt?: true
   termsAcceptedAt?: true
+  sagaEdit?: true
   createdAt?: true
   updatedAt?: true
   _all?: true
@@ -186,6 +192,7 @@ export type UserGroupByOutputType = {
   avatarMime: string | null
   avatarUpdatedAt: Date | null
   termsAcceptedAt: Date | null
+  sagaEdit: boolean
   createdAt: Date
   updatedAt: Date
   _count: UserCountAggregateOutputType | null
@@ -220,6 +227,7 @@ export type UserWhereInput = {
   avatarMime?: Prisma.StringNullableFilter<"User"> | string | null
   avatarUpdatedAt?: Prisma.DateTimeNullableFilter<"User"> | Date | string | null
   termsAcceptedAt?: Prisma.DateTimeNullableFilter<"User"> | Date | string | null
+  sagaEdit?: Prisma.BoolFilter<"User"> | boolean
   createdAt?: Prisma.DateTimeFilter<"User"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"User"> | Date | string
   sessions?: Prisma.SessionListRelationFilter
@@ -246,6 +254,7 @@ export type UserOrderByWithRelationInput = {
   avatarMime?: Prisma.SortOrderInput | Prisma.SortOrder
   avatarUpdatedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   termsAcceptedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  sagaEdit?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   sessions?: Prisma.SessionOrderByRelationAggregateInput
@@ -275,6 +284,7 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   avatarMime?: Prisma.StringNullableFilter<"User"> | string | null
   avatarUpdatedAt?: Prisma.DateTimeNullableFilter<"User"> | Date | string | null
   termsAcceptedAt?: Prisma.DateTimeNullableFilter<"User"> | Date | string | null
+  sagaEdit?: Prisma.BoolFilter<"User"> | boolean
   createdAt?: Prisma.DateTimeFilter<"User"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"User"> | Date | string
   sessions?: Prisma.SessionListRelationFilter
@@ -301,6 +311,7 @@ export type UserOrderByWithAggregationInput = {
   avatarMime?: Prisma.SortOrderInput | Prisma.SortOrder
   avatarUpdatedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   termsAcceptedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  sagaEdit?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   _count?: Prisma.UserCountOrderByAggregateInput
@@ -320,6 +331,7 @@ export type UserScalarWhereWithAggregatesInput = {
   avatarMime?: Prisma.StringNullableWithAggregatesFilter<"User"> | string | null
   avatarUpdatedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"User"> | Date | string | null
   termsAcceptedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"User"> | Date | string | null
+  sagaEdit?: Prisma.BoolWithAggregatesFilter<"User"> | boolean
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"User"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"User"> | Date | string
 }
@@ -333,6 +345,7 @@ export type UserCreateInput = {
   avatarMime?: string | null
   avatarUpdatedAt?: Date | string | null
   termsAcceptedAt?: Date | string | null
+  sagaEdit?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
@@ -359,6 +372,7 @@ export type UserUncheckedCreateInput = {
   avatarMime?: string | null
   avatarUpdatedAt?: Date | string | null
   termsAcceptedAt?: Date | string | null
+  sagaEdit?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
@@ -385,6 +399,7 @@ export type UserUpdateInput = {
   avatarMime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   avatarUpdatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   termsAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  sagaEdit?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
@@ -411,6 +426,7 @@ export type UserUncheckedUpdateInput = {
   avatarMime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   avatarUpdatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   termsAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  sagaEdit?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
@@ -437,6 +453,7 @@ export type UserCreateManyInput = {
   avatarMime?: string | null
   avatarUpdatedAt?: Date | string | null
   termsAcceptedAt?: Date | string | null
+  sagaEdit?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -450,6 +467,7 @@ export type UserUpdateManyMutationInput = {
   avatarMime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   avatarUpdatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   termsAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  sagaEdit?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -463,6 +481,7 @@ export type UserUncheckedUpdateManyInput = {
   avatarMime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   avatarUpdatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   termsAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  sagaEdit?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -476,6 +495,7 @@ export type UserCountOrderByAggregateInput = {
   avatarMime?: Prisma.SortOrder
   avatarUpdatedAt?: Prisma.SortOrder
   termsAcceptedAt?: Prisma.SortOrder
+  sagaEdit?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -489,6 +509,7 @@ export type UserMaxOrderByAggregateInput = {
   avatarMime?: Prisma.SortOrder
   avatarUpdatedAt?: Prisma.SortOrder
   termsAcceptedAt?: Prisma.SortOrder
+  sagaEdit?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -502,6 +523,7 @@ export type UserMinOrderByAggregateInput = {
   avatarMime?: Prisma.SortOrder
   avatarUpdatedAt?: Prisma.SortOrder
   termsAcceptedAt?: Prisma.SortOrder
+  sagaEdit?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -530,6 +552,10 @@ export type NullableStringFieldUpdateOperationsInput = {
 
 export type NullableDateTimeFieldUpdateOperationsInput = {
   set?: Date | string | null
+}
+
+export type BoolFieldUpdateOperationsInput = {
+  set?: boolean
 }
 
 export type DateTimeFieldUpdateOperationsInput = {
@@ -731,6 +757,7 @@ export type UserCreateWithoutSessionsInput = {
   avatarMime?: string | null
   avatarUpdatedAt?: Date | string | null
   termsAcceptedAt?: Date | string | null
+  sagaEdit?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   resetTokens?: Prisma.PasswordResetTokenCreateNestedManyWithoutUserInput
@@ -756,6 +783,7 @@ export type UserUncheckedCreateWithoutSessionsInput = {
   avatarMime?: string | null
   avatarUpdatedAt?: Date | string | null
   termsAcceptedAt?: Date | string | null
+  sagaEdit?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   resetTokens?: Prisma.PasswordResetTokenUncheckedCreateNestedManyWithoutUserInput
@@ -797,6 +825,7 @@ export type UserUpdateWithoutSessionsInput = {
   avatarMime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   avatarUpdatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   termsAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  sagaEdit?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   resetTokens?: Prisma.PasswordResetTokenUpdateManyWithoutUserNestedInput
@@ -822,6 +851,7 @@ export type UserUncheckedUpdateWithoutSessionsInput = {
   avatarMime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   avatarUpdatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   termsAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  sagaEdit?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   resetTokens?: Prisma.PasswordResetTokenUncheckedUpdateManyWithoutUserNestedInput
@@ -847,6 +877,7 @@ export type UserCreateWithoutResetTokensInput = {
   avatarMime?: string | null
   avatarUpdatedAt?: Date | string | null
   termsAcceptedAt?: Date | string | null
+  sagaEdit?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
@@ -872,6 +903,7 @@ export type UserUncheckedCreateWithoutResetTokensInput = {
   avatarMime?: string | null
   avatarUpdatedAt?: Date | string | null
   termsAcceptedAt?: Date | string | null
+  sagaEdit?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
@@ -913,6 +945,7 @@ export type UserUpdateWithoutResetTokensInput = {
   avatarMime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   avatarUpdatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   termsAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  sagaEdit?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
@@ -938,6 +971,7 @@ export type UserUncheckedUpdateWithoutResetTokensInput = {
   avatarMime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   avatarUpdatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   termsAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  sagaEdit?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
@@ -963,6 +997,7 @@ export type UserCreateWithoutManualBooksInput = {
   avatarMime?: string | null
   avatarUpdatedAt?: Date | string | null
   termsAcceptedAt?: Date | string | null
+  sagaEdit?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
@@ -988,6 +1023,7 @@ export type UserUncheckedCreateWithoutManualBooksInput = {
   avatarMime?: string | null
   avatarUpdatedAt?: Date | string | null
   termsAcceptedAt?: Date | string | null
+  sagaEdit?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
@@ -1029,6 +1065,7 @@ export type UserUpdateWithoutManualBooksInput = {
   avatarMime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   avatarUpdatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   termsAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  sagaEdit?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
@@ -1054,6 +1091,7 @@ export type UserUncheckedUpdateWithoutManualBooksInput = {
   avatarMime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   avatarUpdatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   termsAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  sagaEdit?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
@@ -1079,6 +1117,7 @@ export type UserCreateWithoutBooksInput = {
   avatarMime?: string | null
   avatarUpdatedAt?: Date | string | null
   termsAcceptedAt?: Date | string | null
+  sagaEdit?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
@@ -1104,6 +1143,7 @@ export type UserUncheckedCreateWithoutBooksInput = {
   avatarMime?: string | null
   avatarUpdatedAt?: Date | string | null
   termsAcceptedAt?: Date | string | null
+  sagaEdit?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
@@ -1145,6 +1185,7 @@ export type UserUpdateWithoutBooksInput = {
   avatarMime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   avatarUpdatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   termsAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  sagaEdit?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
@@ -1170,6 +1211,7 @@ export type UserUncheckedUpdateWithoutBooksInput = {
   avatarMime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   avatarUpdatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   termsAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  sagaEdit?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
@@ -1195,6 +1237,7 @@ export type UserCreateWithoutFoldersInput = {
   avatarMime?: string | null
   avatarUpdatedAt?: Date | string | null
   termsAcceptedAt?: Date | string | null
+  sagaEdit?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
@@ -1220,6 +1263,7 @@ export type UserUncheckedCreateWithoutFoldersInput = {
   avatarMime?: string | null
   avatarUpdatedAt?: Date | string | null
   termsAcceptedAt?: Date | string | null
+  sagaEdit?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
@@ -1261,6 +1305,7 @@ export type UserUpdateWithoutFoldersInput = {
   avatarMime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   avatarUpdatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   termsAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  sagaEdit?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
@@ -1286,6 +1331,7 @@ export type UserUncheckedUpdateWithoutFoldersInput = {
   avatarMime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   avatarUpdatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   termsAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  sagaEdit?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
@@ -1311,6 +1357,7 @@ export type UserCreateWithoutSagasInput = {
   avatarMime?: string | null
   avatarUpdatedAt?: Date | string | null
   termsAcceptedAt?: Date | string | null
+  sagaEdit?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
@@ -1336,6 +1383,7 @@ export type UserUncheckedCreateWithoutSagasInput = {
   avatarMime?: string | null
   avatarUpdatedAt?: Date | string | null
   termsAcceptedAt?: Date | string | null
+  sagaEdit?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
@@ -1377,6 +1425,7 @@ export type UserUpdateWithoutSagasInput = {
   avatarMime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   avatarUpdatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   termsAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  sagaEdit?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
@@ -1402,6 +1451,7 @@ export type UserUncheckedUpdateWithoutSagasInput = {
   avatarMime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   avatarUpdatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   termsAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  sagaEdit?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
@@ -1427,6 +1477,7 @@ export type UserCreateWithoutSagaPrefsInput = {
   avatarMime?: string | null
   avatarUpdatedAt?: Date | string | null
   termsAcceptedAt?: Date | string | null
+  sagaEdit?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
@@ -1452,6 +1503,7 @@ export type UserUncheckedCreateWithoutSagaPrefsInput = {
   avatarMime?: string | null
   avatarUpdatedAt?: Date | string | null
   termsAcceptedAt?: Date | string | null
+  sagaEdit?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
@@ -1493,6 +1545,7 @@ export type UserUpdateWithoutSagaPrefsInput = {
   avatarMime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   avatarUpdatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   termsAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  sagaEdit?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
@@ -1518,6 +1571,7 @@ export type UserUncheckedUpdateWithoutSagaPrefsInput = {
   avatarMime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   avatarUpdatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   termsAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  sagaEdit?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
@@ -1543,6 +1597,7 @@ export type UserCreateWithoutBookSagasInput = {
   avatarMime?: string | null
   avatarUpdatedAt?: Date | string | null
   termsAcceptedAt?: Date | string | null
+  sagaEdit?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
@@ -1568,6 +1623,7 @@ export type UserUncheckedCreateWithoutBookSagasInput = {
   avatarMime?: string | null
   avatarUpdatedAt?: Date | string | null
   termsAcceptedAt?: Date | string | null
+  sagaEdit?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
@@ -1609,6 +1665,7 @@ export type UserUpdateWithoutBookSagasInput = {
   avatarMime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   avatarUpdatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   termsAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  sagaEdit?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
@@ -1634,6 +1691,7 @@ export type UserUncheckedUpdateWithoutBookSagasInput = {
   avatarMime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   avatarUpdatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   termsAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  sagaEdit?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
@@ -1659,6 +1717,7 @@ export type UserCreateWithoutReadingsInput = {
   avatarMime?: string | null
   avatarUpdatedAt?: Date | string | null
   termsAcceptedAt?: Date | string | null
+  sagaEdit?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
@@ -1684,6 +1743,7 @@ export type UserUncheckedCreateWithoutReadingsInput = {
   avatarMime?: string | null
   avatarUpdatedAt?: Date | string | null
   termsAcceptedAt?: Date | string | null
+  sagaEdit?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
@@ -1725,6 +1785,7 @@ export type UserUpdateWithoutReadingsInput = {
   avatarMime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   avatarUpdatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   termsAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  sagaEdit?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
@@ -1750,6 +1811,7 @@ export type UserUncheckedUpdateWithoutReadingsInput = {
   avatarMime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   avatarUpdatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   termsAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  sagaEdit?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
@@ -1775,6 +1837,7 @@ export type UserCreateWithoutReviewsInput = {
   avatarMime?: string | null
   avatarUpdatedAt?: Date | string | null
   termsAcceptedAt?: Date | string | null
+  sagaEdit?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
@@ -1800,6 +1863,7 @@ export type UserUncheckedCreateWithoutReviewsInput = {
   avatarMime?: string | null
   avatarUpdatedAt?: Date | string | null
   termsAcceptedAt?: Date | string | null
+  sagaEdit?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
@@ -1841,6 +1905,7 @@ export type UserUpdateWithoutReviewsInput = {
   avatarMime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   avatarUpdatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   termsAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  sagaEdit?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
@@ -1866,6 +1931,7 @@ export type UserUncheckedUpdateWithoutReviewsInput = {
   avatarMime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   avatarUpdatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   termsAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  sagaEdit?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
@@ -1891,6 +1957,7 @@ export type UserCreateWithoutQuotesInput = {
   avatarMime?: string | null
   avatarUpdatedAt?: Date | string | null
   termsAcceptedAt?: Date | string | null
+  sagaEdit?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
@@ -1916,6 +1983,7 @@ export type UserUncheckedCreateWithoutQuotesInput = {
   avatarMime?: string | null
   avatarUpdatedAt?: Date | string | null
   termsAcceptedAt?: Date | string | null
+  sagaEdit?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
@@ -1957,6 +2025,7 @@ export type UserUpdateWithoutQuotesInput = {
   avatarMime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   avatarUpdatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   termsAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  sagaEdit?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
@@ -1982,6 +2051,7 @@ export type UserUncheckedUpdateWithoutQuotesInput = {
   avatarMime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   avatarUpdatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   termsAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  sagaEdit?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
@@ -2007,6 +2077,7 @@ export type UserCreateWithoutChallengesInput = {
   avatarMime?: string | null
   avatarUpdatedAt?: Date | string | null
   termsAcceptedAt?: Date | string | null
+  sagaEdit?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
@@ -2032,6 +2103,7 @@ export type UserUncheckedCreateWithoutChallengesInput = {
   avatarMime?: string | null
   avatarUpdatedAt?: Date | string | null
   termsAcceptedAt?: Date | string | null
+  sagaEdit?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
@@ -2073,6 +2145,7 @@ export type UserUpdateWithoutChallengesInput = {
   avatarMime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   avatarUpdatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   termsAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  sagaEdit?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
@@ -2098,6 +2171,7 @@ export type UserUncheckedUpdateWithoutChallengesInput = {
   avatarMime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   avatarUpdatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   termsAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  sagaEdit?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
@@ -2123,6 +2197,7 @@ export type UserCreateWithoutImagesInput = {
   avatarMime?: string | null
   avatarUpdatedAt?: Date | string | null
   termsAcceptedAt?: Date | string | null
+  sagaEdit?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
@@ -2148,6 +2223,7 @@ export type UserUncheckedCreateWithoutImagesInput = {
   avatarMime?: string | null
   avatarUpdatedAt?: Date | string | null
   termsAcceptedAt?: Date | string | null
+  sagaEdit?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
@@ -2189,6 +2265,7 @@ export type UserUpdateWithoutImagesInput = {
   avatarMime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   avatarUpdatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   termsAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  sagaEdit?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
@@ -2214,6 +2291,7 @@ export type UserUncheckedUpdateWithoutImagesInput = {
   avatarMime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   avatarUpdatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   termsAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  sagaEdit?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
@@ -2378,6 +2456,7 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   avatarMime?: boolean
   avatarUpdatedAt?: boolean
   termsAcceptedAt?: boolean
+  sagaEdit?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   sessions?: boolean | Prisma.User$sessionsArgs<ExtArgs>
@@ -2405,6 +2484,7 @@ export type UserSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   avatarMime?: boolean
   avatarUpdatedAt?: boolean
   termsAcceptedAt?: boolean
+  sagaEdit?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }, ExtArgs["result"]["user"]>
@@ -2418,6 +2498,7 @@ export type UserSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   avatarMime?: boolean
   avatarUpdatedAt?: boolean
   termsAcceptedAt?: boolean
+  sagaEdit?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }, ExtArgs["result"]["user"]>
@@ -2431,11 +2512,12 @@ export type UserSelectScalar = {
   avatarMime?: boolean
   avatarUpdatedAt?: boolean
   termsAcceptedAt?: boolean
+  sagaEdit?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type UserOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "email" | "username" | "passwordHash" | "avatar" | "avatarMime" | "avatarUpdatedAt" | "termsAcceptedAt" | "createdAt" | "updatedAt", ExtArgs["result"]["user"]>
+export type UserOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "email" | "username" | "passwordHash" | "avatar" | "avatarMime" | "avatarUpdatedAt" | "termsAcceptedAt" | "sagaEdit" | "createdAt" | "updatedAt", ExtArgs["result"]["user"]>
 export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   sessions?: boolean | Prisma.User$sessionsArgs<ExtArgs>
   resetTokens?: boolean | Prisma.User$resetTokensArgs<ExtArgs>
@@ -2484,6 +2566,10 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     avatarMime: string | null
     avatarUpdatedAt: Date | null
     termsAcceptedAt: Date | null
+    /**
+     * Réglages › « Modifier les sagas » : affiche les boutons d'édition (les corrections restent sinon)
+     */
+    sagaEdit: boolean
     createdAt: Date
     updatedAt: Date
   }, ExtArgs["result"]["user"]>
@@ -2930,6 +3016,7 @@ export interface UserFieldRefs {
   readonly avatarMime: Prisma.FieldRef<"User", 'String'>
   readonly avatarUpdatedAt: Prisma.FieldRef<"User", 'DateTime'>
   readonly termsAcceptedAt: Prisma.FieldRef<"User", 'DateTime'>
+  readonly sagaEdit: Prisma.FieldRef<"User", 'Boolean'>
   readonly createdAt: Prisma.FieldRef<"User", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"User", 'DateTime'>
 }

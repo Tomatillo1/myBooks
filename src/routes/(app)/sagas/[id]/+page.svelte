@@ -37,12 +37,12 @@
 			><Icon name="back" /></a
 		>
 		<h1>{data.saga.name}</h1>
-		<button
-			class="ico-btn head-edit"
-			type="button"
-			aria-label="Modifier la saga"
-			onclick={() => (editing = true)}><Icon name="edit" /></button
-		>
+		{#if data.user.sagaEdit}<button
+				class="ico-btn head-edit"
+				type="button"
+				aria-label="Modifier la saga"
+				onclick={() => (editing = true)}><Icon name="edit" /></button
+			>{/if}
 	</header>
 	{#if data.saga.author}<p class="saga-author">{data.saga.author}</p>{/if}
 
@@ -98,8 +98,8 @@
 	{#if data.saga.known}
 		<p class="sheet-note"><Icon name="external" />Liste des tomes : Wikidata.</p>
 	{/if}
-	{#if data.saga.custom}
-		<p class="sheet-note"><Icon name="edit" />Saga modifiée par toi (visible par toi seul).</p>
+	{#if data.saga.custom && data.user.sagaEdit}
+		<p class="sheet-note"><Icon name="edit" />Tu as modifié cette saga.</p>
 	{/if}
 </main>
 

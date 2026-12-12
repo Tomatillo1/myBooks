@@ -514,10 +514,6 @@ export type NullableEnumReadingStatusFieldUpdateOperationsInput = {
   set?: $Enums.ReadingStatus | null
 }
 
-export type BoolFieldUpdateOperationsInput = {
-  set?: boolean
-}
-
 export type UserBookCreateNestedOneWithoutFoldersInput = {
   create?: Prisma.XOR<Prisma.UserBookCreateWithoutFoldersInput, Prisma.UserBookUncheckedCreateWithoutFoldersInput>
   connectOrCreate?: Prisma.UserBookCreateOrConnectWithoutFoldersInput

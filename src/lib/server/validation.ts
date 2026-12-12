@@ -196,6 +196,9 @@ export const sagaAddSchema = z.object({
 	positions: z.array(z.number().int().min(1).max(500)).min(1).max(100),
 	...entryFields
 });
+/** Réglages › interrupteurs. */
+export const preferencesSchema = z.object({ sagaEdit: z.boolean() });
+
 /** Identifiant de saga en base : wd_Q… (Wikidata) ou my_… (créée à la main). */
 const sagaRefSchema = z.string().regex(/^(wd_Q\d{1,12}|my_[a-z0-9]{20,32})$/);
 const tomeNumber = z

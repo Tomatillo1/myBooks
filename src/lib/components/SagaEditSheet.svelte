@@ -173,8 +173,8 @@
 			{/each}
 		</div>
 		<p class="sheet-note">
-			<Icon name="lock" />Ces changements ne concernent que toi. Un livre retiré reste dans ta
-			bibliothèque.
+			<Icon name="lock" />Ces changements ne s’appliquent qu’à ta bibliothèque, pas à celle de tes
+			amis. Un livre retiré reste dans ta bibliothèque.
 		</p>
 
 		{#if err}<p class="inline-error">{err}</p>{/if}

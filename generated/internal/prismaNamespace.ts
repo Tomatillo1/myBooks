@@ -1801,6 +1801,7 @@ export const UserScalarFieldEnum = {
   avatarMime: 'avatarMime',
   avatarUpdatedAt: 'avatarUpdatedAt',
   termsAcceptedAt: 'termsAcceptedAt',
+  sagaEdit: 'sagaEdit',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
@@ -2095,6 +2096,13 @@ export type ListDateTimeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaM
 
 
 /**
+ * Reference to a field of type 'Boolean'
+ */
+export type BooleanFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Boolean'>
+    
+
+
+/**
  * Reference to a field of type 'Int'
  */
 export type IntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Int'>
@@ -2119,13 +2127,6 @@ export type EnumReadingStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$Pr
  * Reference to a field of type 'ReadingStatus[]'
  */
 export type ListEnumReadingStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ReadingStatus[]'>
-    
-
-
-/**
- * Reference to a field of type 'Boolean'
- */
-export type BooleanFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Boolean'>
     
 
 

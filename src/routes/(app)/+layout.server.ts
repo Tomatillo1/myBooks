@@ -8,7 +8,9 @@ export const load: LayoutServerLoad = async ({ locals }) => {
 			username: user.username,
 			email: user.email,
 			createdAt: user.createdAt,
-			avatarVersion: user.avatarVersion
+			avatarVersion: user.avatarVersion,
+			/** Réglages › « Modifier les sagas » */
+			sagaEdit: user.sagaEdit
 		},
 		// Mes dossiers : pastilles de la feuille d'ajout, tuiles de la bibliothèque
 		folders: await listFolders(user.id)

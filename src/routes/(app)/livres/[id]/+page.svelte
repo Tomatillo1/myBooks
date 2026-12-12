@@ -154,7 +154,7 @@
 						? ` · tome ${saga.position} sur ${saga.total}`
 						: ` · ${saga.total} tomes`}</a
 				>
-				{#if entry}
+				{#if entry && data.user.sagaEdit}
 					<button
 						class="saga-edit-btn"
 						type="button"
@@ -163,7 +163,7 @@
 					>
 				{/if}
 			</span>
-		{:else if entry}
+		{:else if entry && data.user.sagaEdit}
 			<button class="saga-badge ghost" type="button" onclick={() => (sagaEdit = true)}
 				><Icon name="plus" />Ranger dans une saga</button
 			>

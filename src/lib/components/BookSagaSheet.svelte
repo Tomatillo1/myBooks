@@ -119,7 +119,7 @@
 			</label>
 		{/if}
 		<p class="sheet-note">
-			<Icon name="lock" />Ce rangement ne concerne que toi.
+			<Icon name="lock" />Ce changement ne s’applique qu’à ta bibliothèque, pas à celle de tes amis.
 		</p>
 		{#if err}<p class="inline-error">{err}</p>{/if}
 		<button class="btn btn-primary" type="submit" disabled={busy || !choices}>Enregistrer</button>
