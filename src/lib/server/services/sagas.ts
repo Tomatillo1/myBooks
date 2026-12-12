@@ -12,6 +12,7 @@ import { DomainError } from '$lib/server/errors';
 import { prisma } from '$lib/server/prisma';
 import { entriesFor, saveEntry } from './library';
 import { maxPositions, myLinks, myOverride, sagaMeta } from './saga-links';
+import { hasCorrections } from './saga-edit';
 
 const RECHECK_DAYS = 30;
 const daysAgo = (d: number) => new Date(Date.now() - d * 86_400_000);
@@ -336,7 +337,7 @@ export async function sagaTomes(userId: string, sagaId: string) {
 			autoName: meta.autoName,
 			autoTotal: meta.autoTotal,
 			mine: meta.mine,
-			custom: meta.custom || mine.some((m) => m.corrected),
+			custom: await hasCorrections(userId, sagaId),
 			known
 		},
 		tomes,

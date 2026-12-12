@@ -144,13 +144,30 @@ export async function deleteSaga(userId: string, sagaId: string) {
 }
 
 /**
- * Revenir à la détection automatique : mon nom et mon nombre de tomes sont oubliés, et mes livres
- * détectés dans cette saga y retrouvent leur place d'origine (retirés ou renumérotés).
+ * Revenir à la détection automatique : mon nom et mon nombre de tomes sont oubliés, mes livres
+ * détectés dans cette saga y retrouvent leur place d'origine (retirés ou renumérotés), et ceux que
+ * j'y avais ajoutés (ou fusionnés) retournent dans leur saga automatique.
  */
 export async function resetSaga(userId: string, sagaId: string) {
 	await mustExist(sagaId);
 	await prisma.userSaga.deleteMany({ where: { userId, sagaId } });
 	await prisma.$executeRaw`
-		DELETE FROM "UserBookSaga" o USING "BookSaga" bs
-		WHERE o."userId" = ${userId} AND bs."bookId" = o."bookId" AND bs."sagaId" = ${sagaId}`;
+		DELETE FROM "UserBookSaga" o
+		WHERE o."userId" = ${userId} AND (o."sagaId" = ${sagaId} OR o."bookId" IN (
+			SELECT bs."bookId" FROM "BookSaga" bs WHERE bs."sagaId" = ${sagaId}))`;
+}
+
+/** Ai-je corrigé cette saga (nom, nombre de tomes, livres retirés, renumérotés ou ajoutés) ? */
+export async function hasCorrections(userId: string, sagaId: string) {
+	const [pref, rows] = await Promise.all([
+		prisma.userSaga.findUnique({
+			where: { userId_sagaId: { userId, sagaId } },
+			select: { name: true, total: true }
+		}),
+		prisma.$queryRaw<{ n: number }[]>`
+			SELECT count(*)::int AS n FROM "UserBookSaga" o
+			LEFT JOIN "BookSaga" bs ON bs."bookId" = o."bookId"
+			WHERE o."userId" = ${userId} AND (o."sagaId" = ${sagaId} OR bs."sagaId" = ${sagaId})`
+	]);
+	return !!(pref && (pref.name || pref.total)) || rows[0].n > 0;
 }

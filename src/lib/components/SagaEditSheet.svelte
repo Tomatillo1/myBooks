@@ -233,7 +233,7 @@
 <ConfirmSheet
 	open={confirm === 'reset'}
 	title="Revenir à l’automatique ?"
-	text="Le nom « {saga.autoName} », le nombre de tomes et les numéros détectés automatiquement reviennent."
+	text="Le nom « {saga.autoName} », le nombre de tomes et les numéros détectés automatiquement reviennent. Les livres que tu as ajoutés à cette saga retournent dans leur saga d’origine."
 	icon="undo"
 	confirmLabel="Rétablir"
 	danger={false}
