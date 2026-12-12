@@ -58,7 +58,9 @@
 			headers: { 'Content-Type': 'application/json' },
 			body: JSON.stringify(body)
 		});
-		if (!r.ok) throw new Error((await r.json().catch(() => null))?.message ?? 'Erreur, réessaie');
+		const d = await r.json().catch(() => null);
+		if (!r.ok) throw new Error(d?.message ?? 'Erreur, réessaie');
+		return d;
 	}
 
 	async function save(e: SubmitEvent) {
@@ -93,8 +95,20 @@
 		busy = true;
 		try {
 			if (kind === 'merge') {
-				await post({ action: 'merge', into: mergeInto });
-				showToast({ title: 'Sagas fusionnées' });
+				const d: { count: number; moved: number[] } = await post({
+					action: 'merge',
+					into: mergeInto
+				});
+				const n = d.count;
+				showToast(
+					{
+						title: `Sagas fusionnées · ${n} livre${n > 1 ? 's' : ''} déplacé${n > 1 ? 's' : ''}`,
+						sub: d.moved.length
+							? `N° déjà pris : placé${d.moved.length > 1 ? 's' : ''} en tome ${d.moved.join(', ')}. Corrige avec le crayon si besoin.`
+							: undefined
+					},
+					d.moved.length ? 6000 : 2500
+				);
 				confirm = null;
 				onclose();
 				await goto(resolve(`/sagas/${sagaSlug(mergeInto)}`), { replaceState: true });

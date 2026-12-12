@@ -190,6 +190,8 @@ export type SagaTome = {
 	book: BookSummary | null;
 	/** Ma place pour ce tome (null = pas chez moi) */
 	entry: Entry | null;
+	/** Un autre de mes livres au même n° de tome */
+	extra?: boolean;
 };
 
 /** Progression d'une saga dans ma bibliothèque. */

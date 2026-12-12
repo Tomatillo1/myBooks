@@ -328,6 +328,31 @@ export async function sagaTomes(userId: string, sagaId: string) {
 			entry: id ? (entries[id] ?? null) : null
 		};
 	});
+	// Deux de mes livres au même n° (fusion, doublon d'édition) : le second est affiché aussi
+	const shown = new Set(myByPos.values());
+	for (const m of mine) {
+		if (shown.has(m.bookId)) continue;
+		shown.add(m.bookId);
+		const b = byId.get(m.bookId);
+		tomes.push({
+			position: m.position,
+			title: b?.title ?? '',
+			year: b?.publishedDate?.match(/\d{4}/)?.[0] ?? null,
+			book: b
+				? {
+						id: b.id,
+						title: b.title,
+						authors: b.authors,
+						year: b.publishedDate?.match(/\d{4}/)?.[0] ?? null,
+						coverUrl: b.coverUrl,
+						isbn13: b.isbn13
+					}
+				: null,
+			entry: entries[m.bookId] ?? null,
+			extra: true
+		});
+	}
+	tomes.sort((a, b) => a.position - b.position || Number(!!a.extra) - Number(!!b.extra));
 	return {
 		saga: {
 			id: saga.id,

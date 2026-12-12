@@ -14,7 +14,7 @@ export const POST: RequestHandler = async ({ params, request, locals }) => {
 	const d = parsed.data;
 	try {
 		if (d.action === 'edit') await editSaga(userId, sagaId, d);
-		else if (d.action === 'merge') await mergeSaga(userId, sagaId, d.into);
+		else if (d.action === 'merge') return json(await mergeSaga(userId, sagaId, d.into));
 		else if (d.action === 'delete') await deleteSaga(userId, sagaId);
 		else await resetSaga(userId, sagaId);
 		return json({ ok: true });

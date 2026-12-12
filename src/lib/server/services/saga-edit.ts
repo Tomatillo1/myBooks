@@ -7,7 +7,7 @@
 import { randomBytes } from 'node:crypto';
 import { DomainError } from '$lib/server/errors';
 import { prisma } from '$lib/server/prisma';
-import { myLinks } from './saga-links';
+import { maxPositions, myLinks, sagaMeta } from './saga-links';
 import { bookSagaInfo } from './sagas';
 
 const createId = () =>
@@ -117,16 +117,26 @@ export async function editSaga(
 export async function mergeSaga(userId: string, from: string, into: string) {
 	if (from === into) throw new DomainError(400, 'Choisis une autre saga');
 	const [src] = await Promise.all([mustExist(from), mustExist(into)]);
-	const links = await myLinks(userId, [from]);
-	for (const l of links)
+	const [links, target] = await Promise.all([myLinks(userId, [from]), myLinks(userId, [into])]);
+	const meta = (await sagaMeta(userId, [into], maxPositions(target))).get(into)!;
+	// N° déjà pris dans la saga de destination : le livre est placé à la suite (modifiable ensuite)
+	const taken = new Set(target.map((t) => t.position));
+	let next = Math.max(meta.total, ...target.map((t) => t.position)) + 1;
+	const moved: { bookId: string; position: number }[] = [];
+	for (const l of links) {
+		const position = taken.has(l.position) ? next++ : l.position;
+		taken.add(position);
 		await prisma.userBookSaga.upsert({
 			where: { userId_bookId: { userId, bookId: l.bookId } },
-			create: { userId, bookId: l.bookId, sagaId: into, position: l.position },
-			update: { sagaId: into, position: l.position }
+			create: { userId, bookId: l.bookId, sagaId: into, position },
+			update: { sagaId: into, position }
 		});
+		if (position !== l.position) moved.push({ bookId: l.bookId, position });
+	}
 	await prisma.userSaga.deleteMany({ where: { userId, sagaId: from } });
 	// Saga que j'avais créée : plus utile
 	if (src.ownerId === userId) await prisma.saga.delete({ where: { id: from } }).catch(() => {});
+	return { count: links.length, moved: moved.map((m) => m.position) };
 }
 
 /** « Ce n'est pas une saga » : retire tous mes livres de cette saga. */

@@ -115,7 +115,7 @@
 			{/if}
 		</div>
 		<div class="tome-list">
-			{#each tomes as t (t.position)}
+			{#each tomes.filter((x) => !x.extra) as t (t.position)}
 				{@const can = !!t.book && !t.entry}
 				<button
 					type="button"

@@ -16,10 +16,12 @@
 	let sagaOpen = $state<string | null>(null);
 	let editing = $state(false);
 
-	const wished = $derived(data.tomes.filter((t) => t.entry?.wishlist).length);
-	const read = $derived(data.tomes.filter((t) => t.entry?.status === 'LU').length);
-	const owned = $derived(data.tomes.filter((t) => t.entry?.owned).length);
-	const missing = $derived(data.tomes.filter((t) => !t.entry && t.book).length);
+	// Un seul compte par n° de tome (un 2e livre au même n° ne compte pas double)
+	const main = $derived(data.tomes.filter((t) => !t.extra));
+	const wished = $derived(main.filter((t) => t.entry?.wishlist).length);
+	const read = $derived(main.filter((t) => t.entry?.status === 'LU').length);
+	const owned = $derived(main.filter((t) => t.entry?.owned).length);
+	const missing = $derived(main.filter((t) => !t.entry && t.book).length);
 
 	function back(e: MouseEvent) {
 		if (navMemory.inApp && history.length > 1) {
@@ -64,13 +66,15 @@
 	{/if}
 
 	<div style="margin-top:10px">
-		{#each data.tomes as t (t.position)}
+		{#each data.tomes as t (`${t.position}-${t.book?.id ?? ''}`)}
 			<div class="book-row" class:ghost={!t.entry}>
 				{#if t.book}
 					<a class="book-row-link" href={resolve(`/livres/${t.book.id}`)}>
 						<Cover book={t.book} width={50} />
 						<span class="book-row-txt">
-							<small class="tome-num">Tome {t.position}</small>
+							<small class="tome-num"
+								>Tome {t.position}{t.extra ? ' · même n° qu’un autre livre' : ''}</small
+							>
 							<b>{t.title}</b>
 							<span>{t.year ?? ''}</span>
 						</span>
