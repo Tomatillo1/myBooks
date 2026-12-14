@@ -3,7 +3,7 @@
  * Toujours limité à l'utilisateur connecté. Ces données sont rattachées au livre (pas à la
  * bibliothèque) : retirer un livre les garde, elles reviennent si on le rajoute.
  */
-import { onReview, onStatusSet } from './activity';
+import { onStatusSet } from './activity';
 import type { BookSummary, Status, Visibility } from '$lib/books';
 import { ensureBook } from '$lib/server/books/catalog';
 import { DomainError, notFound } from '$lib/server/errors';
@@ -204,16 +204,11 @@ export async function saveReview(userId: string, bookId: string, r: ReviewInput)
 		return;
 	}
 	await mustHaveBook(bookId);
-	const prev = await prisma.review.findUnique({
-		where: { userId_bookId: { userId, bookId } },
-		select: { text: true }
-	});
 	await prisma.review.upsert({
 		where: { userId_bookId: { userId, bookId } },
 		create: { userId, bookId, ...r },
 		update: r
 	});
-	await onReview(userId, bookId, !!prev?.text, r.text);
 }
 
 /**

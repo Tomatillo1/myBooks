@@ -2,7 +2,7 @@
  * Étape 6b : fil d'activité des amis, recommandations, livres en commun.
  */
 import { EMPTY_ENTRY, type BookSummary, type Entry, type Status } from '$lib/books';
-import type { CommonBook, FeedItem, Person, RecoItem } from '$lib/friends';
+import type { CommonBook, FeedItem, Person, RecoItem, RecoTarget } from '$lib/friends';
 import { ensureBook } from '$lib/server/books/catalog';
 import { DomainError } from '$lib/server/errors';
 import { prisma } from '$lib/server/prisma';
@@ -54,7 +54,12 @@ export async function feed(me: string, before: Date | null) {
 	const ids = await friendIds(me);
 	if (!ids.length) return { items: [] as FeedItem[], next: null, entries: {}, hasFriends: false };
 	const raw = await prisma.activity.findMany({
-		where: { userId: { in: ids }, ...(before ? { createdAt: { lt: before } } : {}) },
+		// Seulement « a commencé » et « a fini » (fil plus lisible)
+		where: {
+			userId: { in: ids },
+			kind: { in: ['STARTED', 'FINISHED'] },
+			...(before ? { createdAt: { lt: before } } : {})
+		},
 		orderBy: { createdAt: 'desc' },
 		take: PAGE,
 		include: { user: { select: PERSON }, book: { select: BOOK } }
@@ -129,75 +134,76 @@ export async function recoTargets(me: string, bookId: string) {
 		}),
 		prisma.userBook.findMany({
 			where: { bookId, userId: { in: ids } },
-			select: { userId: true, status: true, wishlist: true }
+			select: { userId: true, status: true, owned: true, wishlist: true }
 		})
 	]);
 	const sentTo = new Set(sent.map((s) => s.toId));
 	const hasIt = new Map(has.map((h) => [h.userId, h]));
 	return users
-		.map((u) => ({
-			...toPerson(u),
-			sent: sentTo.has(u.id),
-			has: hasIt.has(u.id)
-		}))
-		.sort((a, b) => a.username.localeCompare(b.username, 'fr'));
+		.map((u): RecoTarget => {
+			const e = hasIt.get(u.id);
+			const sent = sentTo.has(u.id);
+			return {
+				...toPerson(u),
+				status: e?.status ?? null,
+				owned: e?.owned ?? false,
+				wishlist: e?.wishlist ?? false,
+				sent,
+				// Déjà lu, en cours ou déjà recommandé par moi : impossible
+				available: !sent && e?.status !== 'LU' && e?.status !== 'EN_COURS'
+			};
+		})
+		.sort(
+			(a, b) =>
+				Number(b.available) - Number(a.available) || a.username.localeCompare(b.username, 'fr')
+		);
 }
 
-/** Recommander un livre à un ou plusieurs amis (relancer = remet la recommandation en haut). */
+/** Recommander un livre à un ou plusieurs amis (pas à ceux qui l'ont lu / le lisent / l'ont déjà reçu de moi). */
 export async function recommend(
 	me: string,
 	bookId: string,
 	usernames: string[],
 	message: string | null
 ) {
-	const ids = await friendIds(me);
+	const ok = (await recoTargets(me, bookId)).filter(
+		(t) => t.available && usernames.includes(t.username)
+	);
+	if (!ok.length)
+		throw new DomainError(400, 'Déjà lu, en cours de lecture ou déjà recommandé par toi');
+	if (!(await ensureBook(bookId))) throw new DomainError(404, 'Livre introuvable');
 	const users = await prisma.user.findMany({
-		where: { id: { in: ids }, username: { in: usernames } },
+		where: { username: { in: ok.map((t) => t.username) } },
 		select: { id: true }
 	});
-	if (!users.length) throw new DomainError(400, 'Choisis au moins un ami');
-	if (!(await ensureBook(bookId))) throw new DomainError(404, 'Livre introuvable');
-	for (const u of users)
-		await prisma.recommendation.upsert({
-			where: { fromId_toId_bookId: { fromId: me, toId: u.id, bookId } },
-			create: { fromId: me, toId: u.id, bookId, message },
-			update: { message, status: 'NEW', seenAt: null, createdAt: new Date() }
-		});
+	await prisma.recommendation.createMany({
+		data: users.map((u) => ({ fromId: me, toId: u.id, bookId, message })),
+		skipDuplicates: true
+	});
 	return users.length;
 }
 
-/** Onglet Recommandations : reçues (toutes, même ignorées) et envoyées. */
+/** Onglet Recommandations : reçues (toutes, même ignorées). */
 export async function recos(me: string) {
-	const [received, sent] = await Promise.all([
-		prisma.recommendation.findMany({
-			where: { toId: me },
-			orderBy: { createdAt: 'desc' },
-			take: 200,
-			include: { from: { select: PERSON }, book: { select: BOOK } }
-		}),
-		prisma.recommendation.findMany({
-			where: { fromId: me },
-			orderBy: { createdAt: 'desc' },
-			take: 100,
-			include: { to: { select: PERSON }, book: { select: BOOK } }
-		})
-	]);
-	const toItem = (
-		r: (typeof received)[number] | (typeof sent)[number],
-		p: { username: string; avatarUpdatedAt: Date | null }
-	): RecoItem => ({
-		id: r.id,
-		person: toPerson(p),
-		book: toSummary(r.book),
-		message: r.message,
-		status: r.status,
-		at: r.createdAt.toISOString(),
-		seen: !!r.seenAt
+	const received = await prisma.recommendation.findMany({
+		where: { toId: me },
+		orderBy: { createdAt: 'desc' },
+		take: 200,
+		include: { from: { select: PERSON }, book: { select: BOOK } }
 	});
 	const entries = await entriesFor(me, [...new Set(received.map((r) => r.bookId))]);
 	return {
-		received: received.map((r) => toItem(r, r.from)),
-		sent: sent.map((r) => toItem(r, r.to)),
+		received: received.map(
+			(r): RecoItem => ({
+				id: r.id,
+				person: toPerson(r.from),
+				book: toSummary(r.book),
+				message: r.message,
+				status: r.status,
+				at: r.createdAt.toISOString(),
+				seen: !!r.seenAt
+			})
+		),
 		entries
 	};
 }

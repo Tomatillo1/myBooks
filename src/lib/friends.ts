@@ -84,3 +84,26 @@ export function timeAgo(iso: string, now = Date.now()): string {
 		timeZone: 'Europe/Paris'
 	});
 }
+
+/** Ami dans la feuille « Recommander » : ce qu'il a déjà de ce livre. */
+export type RecoTarget = Person & {
+	status: Status | null;
+	owned: boolean;
+	wishlist: boolean;
+	sent: boolean;
+	/** false : déjà lu, en cours ou déjà recommandé par moi */
+	available: boolean;
+};
+
+/** « L'a déjà lu », « À lire · possédé », « Dans sa wishlist », « Ne l'a pas »… */
+export function recoTargetLabel(t: RecoTarget): string {
+	if (t.sent) return 'Déjà recommandé par toi';
+	if (t.status === 'LU') return 'L’a déjà lu';
+	if (t.status === 'EN_COURS') return 'Le lit en ce moment';
+	const own = t.owned ? 'possédé' : 'non possédé';
+	if (t.status === 'A_LIRE') return `À lire · ${own}`;
+	if (t.status === 'ABANDONNE') return `Abandonné · ${own}`;
+	if (t.wishlist) return t.owned ? 'Possédé · dans sa wishlist' : 'Dans sa wishlist';
+	if (t.owned) return 'Possédé';
+	return 'Ne l’a pas';
+}

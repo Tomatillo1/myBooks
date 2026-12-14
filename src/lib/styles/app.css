@@ -5089,3 +5089,19 @@
 		color: var(--gold);
 	}
 }
+
+@layer components {
+	.reco-friend.off {
+		cursor: default;
+	}
+	.reco-friend.off .person-avatar,
+	.reco-friend.off b {
+		opacity: 0.5;
+	}
+	.reco-search {
+		margin-bottom: 6px;
+	}
+	.reco-pick {
+		max-height: none;
+	}
+}

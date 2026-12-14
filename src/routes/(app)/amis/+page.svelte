@@ -239,15 +239,15 @@
 			<div class="empty">
 				<div class="big-icon"><Icon name="users" /></div>
 				<h3>Ton fil est vide</h3>
-				<p>Ajoute des amis pour voir ce qu’ils lisent : livres commencés, finis, avis.</p>
+				<p>Ajoute des amis pour voir ce qu’ils lisent : livres commencés et finis.</p>
 				<button class="btn btn-primary" type="button" onclick={() => (tab = 'amis')}
 					>Trouver des amis</button
 				>
 			</div>
 		{:else if !feedItems.length}
 			<p class="empty-line" style="margin-top:18px">
-				Rien de neuf pour l’instant. Quand tes amis ajoutent, commencent ou finissent un livre, ça
-				s’affiche ici.
+				Rien de neuf pour l’instant. Quand tes amis commencent ou finissent un livre, ça s’affiche
+				ici.
 			</p>
 		{:else}
 			<div class="feed">
@@ -292,7 +292,7 @@
 			{/if}
 		{/if}
 	{:else if tab === 'recos'}
-		{#if !data.recos.received.length && !data.recos.sent.length}
+		{#if !data.recos.received.length}
 			<div class="empty">
 				<div class="big-icon"><Icon name="paper-plane" /></div>
 				<h3>Aucune recommandation</h3>
@@ -317,22 +317,6 @@
 					{@render reco(r)}
 				{/each}
 			{/if}
-		{/if}
-		{#if data.recos.sent.length}
-			<div class="section-head"><h2>Envoyées</h2></div>
-			{#each data.recos.sent as r (r.id)}
-				<div class="reco-card sent">
-					<p class="feed-line">
-						À <a href={resolve(`/u/${r.person.username}`)}><b>{r.person.username}</b></a>
-						<small>· {timeAgo(r.at)}</small>
-						{#if r.status === 'ADDED'}<span class="reco-state"
-								><Icon name="heart" fill />dans sa wishlist</span
-							>{/if}
-					</p>
-					<BookRow book={r.book} entry={entryOf(r.book.id)} onedit={() => (adding = r.book)} />
-					{#if r.message}<p class="feed-review">« {r.message} »</p>{/if}
-				</div>
-			{/each}
 		{/if}
 	{:else}
 		<form

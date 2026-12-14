@@ -1,18 +1,23 @@
 <script lang="ts">
-	import { avatarUrl, type Person } from '$lib/friends';
+	import { avatarUrl, recoTargetLabel, type RecoTarget } from '$lib/friends';
 	import { showToast } from '$lib/toast.svelte';
 	import Avatar from './Avatar.svelte';
 	import Icon from './Icon.svelte';
 	import Sheet from './Sheet.svelte';
 
-	/** Recommander un livre : amis à cocher, petit mot facultatif, « Envoyer ». */
+	/**
+	 * Recommander un livre : amis à cocher (avec ce qu'ils ont déjà de ce livre), petit mot, « Envoyer ».
+	 * Impossible pour un ami qui l'a lu, le lit, ou à qui je l'ai déjà recommandé.
+	 */
 	type Props = { open: boolean; bookId: string; title: string; onclose: () => void };
 	let { open, bookId, title, onclose }: Props = $props();
 
-	type Target = Person & { sent: boolean; has: boolean };
-	let friends = $state<Target[] | null>(null);
+	const SHOWN = 5;
+	let friends = $state<RecoTarget[] | null>(null);
 	let picked = $state<string[]>([]);
 	let message = $state('');
+	let q = $state('');
+	let all = $state(false);
 	let busy = $state(false);
 	let err = $state<string | null>(null);
 
@@ -21,6 +26,8 @@
 		friends = null;
 		picked = [];
 		message = '';
+		q = '';
+		all = false;
 		err = null;
 		fetch(`/livres/${bookId}/recommander`)
 			.then((r) => r.json())
@@ -28,8 +35,18 @@
 			.catch(() => (err = 'Erreur de chargement, réessaie'));
 	});
 
-	function toggle(u: string) {
-		picked = picked.includes(u) ? picked.filter((x) => x !== u) : [...picked, u];
+	const filtered = $derived(
+		(friends ?? []).filter((f) => f.username.toLowerCase().includes(q.trim().toLowerCase()))
+	);
+	// 5 amis, puis « Voir les N autres » (et une recherche par pseudo au-delà de 8 amis)
+	const shown = $derived(all || q.trim() ? filtered : filtered.slice(0, SHOWN));
+	const available = $derived((friends ?? []).filter((f) => f.available).length);
+
+	function toggle(f: RecoTarget) {
+		if (!f.available) return;
+		picked = picked.includes(f.username)
+			? picked.filter((x) => x !== f.username)
+			: [...picked, f.username];
 	}
 
 	async function send() {
@@ -66,41 +83,67 @@
 			Tu n’as pas encore d’amis. Ajoute-en depuis l’onglet Amis pour leur recommander des livres.
 		</p>
 	{:else}
+		{#if friends.length > 8}
+			<form class="search reco-search" role="search" onsubmit={(e) => e.preventDefault()}>
+				<Icon name="search" />
+				<input
+					type="search"
+					placeholder="Rechercher un ami"
+					bind:value={q}
+					autocapitalize="off"
+					autocomplete="off"
+				/>
+			</form>
+		{/if}
 		<div class="reco-pick">
-			{#each friends as f (f.username)}
+			{#each shown as f (f.username)}
 				<button
 					type="button"
 					class="reco-friend"
 					class:on={picked.includes(f.username)}
+					class:off={!f.available}
+					disabled={!f.available}
 					aria-pressed={picked.includes(f.username)}
-					onclick={() => toggle(f.username)}
+					onclick={() => toggle(f)}
 				>
 					<span class="person-avatar"
 						><Avatar username={f.username} version={f.avatarVersion} url={avatarUrl(f)} /></span
 					>
-					<span class="person-txt"
-						><b>{f.username}</b>{#if f.has}<small>l’a déjà dans sa bibliothèque</small
-							>{:else if f.sent}<small>déjà recommandé par toi</small>{/if}</span
-					>
-					<Icon name={picked.includes(f.username) ? 'check-square' : 'square'} />
+					<span class="person-txt"><b>{f.username}</b><small>{recoTargetLabel(f)}</small></span>
+					{#if f.available}<Icon
+							name={picked.includes(f.username) ? 'check-square' : 'square'}
+						/>{/if}
 				</button>
+			{:else}
+				<p class="empty-line">Aucun ami ne s’appelle comme ça.</p>
 			{/each}
+			{#if !all && !q.trim() && filtered.length > SHOWN}
+				<button class="more-link" type="button" onclick={() => (all = true)}
+					>Voir les {filtered.length - SHOWN} autres</button
+				>
+			{/if}
 		</div>
-		<label class="form-row">
-			<span class="label-row">Un petit mot <span>· facultatif</span></span>
-			<textarea
-				class="text-area"
-				rows="3"
-				maxlength="300"
-				placeholder="Pourquoi il va lui plaire…"
-				bind:value={message}
-			></textarea>
-		</label>
-		{#if err}<p class="inline-error">{err}</p>{/if}
-		<button class="btn btn-primary" type="button" disabled={busy || !picked.length} onclick={send}
-			><Icon name="paper-plane" />{picked.length > 1
-				? `Envoyer à ${picked.length} amis`
-				: 'Envoyer'}</button
-		>
+		{#if !available}
+			<p class="sheet-note">
+				<Icon name="check-circle" />Tes amis l’ont déjà lu, le lisent ou l’ont déjà reçu de toi.
+			</p>
+		{:else}
+			<label class="form-row">
+				<span class="label-row">Un petit mot <span>· facultatif</span></span>
+				<textarea
+					class="text-area"
+					rows="3"
+					maxlength="300"
+					placeholder="Pourquoi il va lui plaire…"
+					bind:value={message}
+				></textarea>
+			</label>
+			{#if err}<p class="inline-error">{err}</p>{/if}
+			<button class="btn btn-primary" type="button" disabled={busy || !picked.length} onclick={send}
+				><Icon name="paper-plane" />{picked.length > 1
+					? `Envoyer à ${picked.length} amis`
+					: 'Envoyer'}</button
+			>
+		{/if}
 	{/if}
 </Sheet>
