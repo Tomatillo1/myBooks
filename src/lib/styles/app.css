@@ -5144,6 +5144,182 @@
 		opacity: 0.4;
 	}
 
+	/* Transitions entre pages : fondu court + couverture qui vole vers la fiche */
+	:root:not(.vt-pick) .fiche-head .cover {
+		view-transition-name: book-cover;
+	}
+	::view-transition-old(root),
+	::view-transition-new(root) {
+		animation-duration: 0.18s;
+		animation-timing-function: ease-out;
+	}
+	::view-transition-group(book-cover) {
+		animation-duration: 0.32s;
+		animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1);
+	}
+	::view-transition-old(book-cover),
+	::view-transition-new(book-cover) {
+		height: 100%;
+		animation-duration: 0.32s;
+	}
+	@media (prefers-reduced-motion: reduce) {
+		::view-transition-group(*),
+		::view-transition-old(*),
+		::view-transition-new(*) {
+			animation: none !important;
+		}
+	}
+
+	/* Couverture en plein écran (fiche) */
+	.cover-zoom-btn {
+		display: block;
+		padding: 0;
+		border: 0;
+		background: none;
+		border-radius: var(--radius-sm);
+	}
+	.cover-zoom {
+		position: fixed;
+		inset: 0;
+		z-index: 80;
+		display: grid;
+		place-items: center;
+		padding: calc(env(safe-area-inset-top) + 56px) 20px calc(env(safe-area-inset-bottom) + 40px);
+		background: rgba(4, 7, 12, 0.94);
+		animation: fade 0.18s ease-out;
+	}
+	.cover-zoom img {
+		max-width: 100%;
+		max-height: 100%;
+		width: auto;
+		height: auto;
+		border-radius: 6px;
+		box-shadow: 0 30px 60px rgba(0, 0, 0, 0.6);
+		animation: zoomIn 0.24s cubic-bezier(0.2, 0.8, 0.2, 1);
+	}
+	.cover-zoom .glass-btn {
+		position: absolute;
+		top: calc(env(safe-area-inset-top) + 12px);
+		right: 16px;
+	}
+	@keyframes zoomIn {
+		from {
+			transform: scale(0.6);
+			opacity: 0;
+		}
+	}
+
+	/* Bienvenue (après l'inscription) : 3 écrans qu'on fait glisser */
+	.welcome {
+		position: absolute;
+		inset: 0;
+		z-index: 70;
+		display: flex;
+		flex-direction: column;
+		background: var(--bg);
+	}
+	.welcome-top {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		padding: calc(env(safe-area-inset-top) + 14px) 20px 6px;
+	}
+	.welcome-dots {
+		display: flex;
+		gap: 6px;
+	}
+	.welcome-dots span {
+		width: 7px;
+		height: 7px;
+		border-radius: 4px;
+		background: var(--border-strong);
+		transition:
+			width 0.25s var(--ease),
+			background 0.25s;
+	}
+	.welcome-dots span.on {
+		width: 22px;
+		background: var(--gold);
+	}
+	.welcome-track {
+		flex: 1;
+		display: flex;
+		overflow-x: auto;
+		overflow-y: hidden;
+		scroll-snap-type: x mandatory;
+		scrollbar-width: none;
+		overscroll-behavior-x: contain;
+	}
+	.welcome-track::-webkit-scrollbar {
+		display: none;
+	}
+	.welcome-slide {
+		flex: 0 0 100%;
+		scroll-snap-align: center;
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		justify-content: center;
+		gap: 12px;
+		padding: 0 28px calc(env(safe-area-inset-bottom) + 70px);
+		text-align: center;
+		overflow-y: auto;
+	}
+	.welcome-slide h1 {
+		font-size: 25px;
+		font-weight: 700;
+		letter-spacing: -0.01em;
+	}
+	.welcome-slide p {
+		max-width: 330px;
+		font-size: 15px;
+		line-height: 1.45;
+	}
+	.welcome-slide p.welcome-sub {
+		color: var(--text-muted);
+	}
+	.welcome-art {
+		width: 112px;
+		height: 112px;
+		margin-bottom: 10px;
+		display: grid;
+		place-items: center;
+		border-radius: 50%;
+		background: var(--warn-soft);
+		color: var(--gold);
+	}
+	.welcome-art .ico {
+		width: 52px;
+		height: 52px;
+	}
+	.welcome-actions {
+		width: 100%;
+		max-width: 330px;
+		display: flex;
+		flex-direction: column;
+		gap: 10px;
+		margin-top: 14px;
+	}
+	.welcome-actions .btn + .btn {
+		margin-top: 0;
+	}
+	.welcome-actions .link-btn {
+		align-self: center;
+		margin-top: 4px;
+	}
+	.welcome-next {
+		position: absolute;
+		right: 20px;
+		bottom: calc(env(safe-area-inset-bottom) + 20px);
+		width: 48px;
+		height: 48px;
+		display: grid;
+		place-items: center;
+		border-radius: 50%;
+		background: var(--surface-2);
+		color: var(--text);
+	}
+
 	/* Tirer pour actualiser */
 	.ptr {
 		position: fixed;

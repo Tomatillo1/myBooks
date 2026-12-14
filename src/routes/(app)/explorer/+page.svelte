@@ -214,6 +214,13 @@
 					>
 				</div>
 			{/each}
+		{:else}
+			<!-- Aucune recherche récente : une indication plutôt qu'une page vide -->
+			<div class="empty">
+				<div class="big-icon"><Icon name="search" /></div>
+				<h3>Trouve ton prochain livre</h3>
+				<p>Cherche par titre, auteur ou ISBN, ou scanne le code-barres d’un livre.</p>
+			</div>
 		{/if}
 	{:else if data.result}
 		<p class="corrected">

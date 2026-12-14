@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { afterNavigate, beforeNavigate } from '$app/navigation';
+	import { afterNavigate, beforeNavigate, onNavigate } from '$app/navigation';
 	import { afterListNavigation, rememberScroll } from '$lib/nav-memory.svelte';
 	import { network } from '$lib/online.svelte';
 	import { showToast } from '$lib/toast.svelte';
@@ -17,6 +17,51 @@
 	});
 	afterNavigate(({ from, to }) => {
 		if (to) afterListNavigation(from?.url ?? null, to.url);
+	});
+
+	/**
+	 * Transitions légères entre pages (View Transitions : le navigateur fait un fondu de deux
+	 * captures, rien ne tourne en continu). La couverture touchée « vole » jusqu'à la fiche.
+	 * Pas d'animation si « Réduire les animations » est activé, ni quand seuls les filtres changent.
+	 */
+	let flying: HTMLElement | null = null;
+	$effect(() => {
+		const pick = (e: Event) => {
+			const a = (e.target as Element | null)?.closest?.('a[href^="/livres/"]');
+			const cover = a?.querySelector<HTMLElement>('.cover');
+			if (!cover || !document.startViewTransition) return;
+			if (flying) flying.style.viewTransitionName = '';
+			cover.style.viewTransitionName = 'book-cover';
+			document.documentElement.classList.add('vt-pick'); // une seule couverture « nommée »
+			flying = cover;
+		};
+		document.addEventListener('click', pick, true);
+		return () => document.removeEventListener('click', pick, true);
+	});
+	onNavigate((nav) => {
+		const clear = () => {
+			if (flying) flying.style.viewTransitionName = '';
+			flying = null;
+			document.documentElement.classList.remove('vt-pick');
+		};
+		if (
+			!document.startViewTransition ||
+			matchMedia('(prefers-reduced-motion: reduce)').matches ||
+			nav.from?.url.pathname === nav.to?.url.pathname ||
+			nav.willUnload
+		) {
+			clear();
+			return;
+		}
+		document.documentElement.dataset.nav = nav.type === 'popstate' ? 'back' : 'forward';
+		return new Promise((done) => {
+			const t = document.startViewTransition(async () => {
+				done();
+				await nav.complete;
+				clear();
+			});
+			t.finished.finally(clear);
+		});
 	});
 
 	/**

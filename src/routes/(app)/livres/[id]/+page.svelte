@@ -126,6 +126,33 @@
 		if (navigator.share) await navigator.share({ title: b.title, url }).catch(() => {});
 		else await navigator.clipboard?.writeText(url);
 	}
+
+	/** Couverture en plein écran : l'image déjà affichée d'abord, puis une version plus nette. */
+	let zoom = $state(false);
+	let zoomSrc = $state<string | null>(null);
+	$effect(() => {
+		if (!zoom || !b.coverUrl) return;
+		zoomSrc = b.coverUrl;
+		const esc = (e: KeyboardEvent) => e.key === 'Escape' && (zoom = false);
+		addEventListener('keydown', esc);
+		const big = bigCover(b.coverUrl);
+		if (big !== b.coverUrl && navigator.onLine) {
+			const img = new Image();
+			img.referrerPolicy = 'no-referrer';
+			img.onload = () => {
+				// Google renvoie parfois une image « pas de couverture » minuscule : on garde l'actuelle
+				if (zoom && img.naturalWidth > 200 && img.naturalHeight > img.naturalWidth) zoomSrc = big;
+			};
+			img.src = big;
+		}
+		return () => removeEventListener('keydown', esc);
+	});
+	function bigCover(u: string): string {
+		if (/books\.google|googleusercontent/.test(u))
+			return u.replace(/([?&])fife=w\d+/, '$1fife=w900');
+		if (u.includes('covers.openlibrary.org')) return u.replace(/-[SM]\.jpg/, '-L.jpg');
+		return u;
+	}
 </script>
 
 <svelte:head><title>{b.title} · myBooks</title></svelte:head>
@@ -147,7 +174,16 @@
 	</div>
 
 	<div class="fiche-head">
-		<Cover book={b} width={150} eager />
+		{#if b.coverUrl}
+			<button
+				class="cover-zoom-btn"
+				type="button"
+				aria-label="Voir la couverture en grand"
+				onclick={() => (zoom = true)}><Cover book={b} width={150} eager /></button
+			>
+		{:else}
+			<Cover book={b} width={150} eager />
+		{/if}
 		<h1>{b.title}</h1>
 		{#if b.subtitle}<p class="subtitle">{b.subtitle}</p>{/if}
 		<p class="author">{authorsLabel(b.authors)}</p>
@@ -544,3 +580,20 @@
 	quote={quoteEdit === 'new' ? null : quoteEdit}
 	onclose={() => (quoteEdit = null)}
 />
+
+{#if zoom && zoomSrc}
+	<div
+		class="cover-zoom"
+		role="dialog"
+		aria-modal="true"
+		aria-label="Couverture"
+		tabindex="-1"
+		onclick={() => (zoom = false)}
+		onkeydown={() => {}}
+	>
+		<img src={zoomSrc} alt="Couverture de {b.title}" referrerpolicy="no-referrer" />
+		<button class="glass-btn" type="button" aria-label="Fermer" onclick={() => (zoom = false)}
+			><Icon name="x" /></button
+		>
+	</div>
+{/if}

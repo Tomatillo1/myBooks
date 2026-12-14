@@ -32,7 +32,8 @@ export const actions: Actions = {
 			});
 
 		await createSession(res.userId, cookies);
-		// Lien d'invitation (/u/pseudo) : on y arrive juste après l'inscription
-		redirect(303, safeNext(url.searchParams.get('next')));
+		// Écrans de bienvenue, puis la page demandée (lien d'invitation /u/pseudo…)
+		const next = safeNext(url.searchParams.get('next'));
+		redirect(303, next === '/' ? '/bienvenue' : `/bienvenue?next=${encodeURIComponent(next)}`);
 	}
 };
