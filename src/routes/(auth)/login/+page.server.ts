@@ -2,19 +2,12 @@ import { fail, redirect } from '@sveltejs/kit';
 import { authenticate } from '$lib/server/auth/users';
 import { createSession } from '$lib/server/auth/session';
 import { rateLimit, resetRateLimit } from '$lib/server/rate-limit';
-import { fieldErrors, formToObject, loginSchema } from '$lib/server/validation';
+import { fieldErrors, formToObject, loginSchema, safeNext } from '$lib/server/validation';
 import type { Actions, PageServerLoad } from './$types';
 
 export const load: PageServerLoad = ({ url }) => ({
 	reset: url.searchParams.get('reset') === '1'
 });
-
-/** N'autorise qu'une redirection interne (pas d'open redirect). */
-function safeNext(next: string | null): string {
-	return next && next.startsWith('/') && !next.startsWith('//') && !next.startsWith('/\\')
-		? next
-		: '/';
-}
 
 export const actions: Actions = {
 	default: async ({ request, cookies, url, getClientAddress }) => {

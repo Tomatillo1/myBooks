@@ -31,19 +31,21 @@ model User {
   createdAt       DateTime  @default(now())
   updatedAt       DateTime  @updatedAt
 
-  sessions    Session[]
-  resetTokens PasswordResetToken[]
-  books       UserBook[]
-  folders     Folder[]
-  readings    Reading[]
-  reviews     Review[]
-  quotes      Quote[]
-  challenges  Challenge[]
-  images      Image[]
-  manualBooks Book[]
-  sagas       Saga[]
-  sagaPrefs   UserSaga[]
-  bookSagas   UserBookSaga[]
+  sessions        Session[]
+  resetTokens     PasswordResetToken[]
+  books           UserBook[]
+  folders         Folder[]
+  readings        Reading[]
+  reviews         Review[]
+  quotes          Quote[]
+  challenges      Challenge[]
+  images          Image[]
+  manualBooks     Book[]
+  sagas           Saga[]
+  sagaPrefs       UserSaga[]
+  bookSagas       UserBookSaga[]
+  friendsAsked    Friendship[]         @relation("requester")
+  friendsReceived Friendship[]         @relation("addressee")
 }
 
 // ==============================
@@ -372,4 +374,32 @@ model Image {
   user User @relation(fields: [userId], references: [id], onDelete: Cascade)
 
   @@index([userId, createdAt])
+}
+
+// ==============================
+// AMIS (étape 6)
+// ==============================
+/// PENDING : en attente ; DECLINED : refusée (le demandeur voit toujours « Demande envoyée ») ; ACCEPTED : amis.
+enum FriendStatus {
+  PENDING
+  DECLINED
+  ACCEPTED
+}
+
+/// Une ligne par paire : la demande de requester à addressee (retirer un ami = supprimer la ligne).
+model Friendship {
+  requesterId String
+  addresseeId String
+  status      FriendStatus @default(PENDING)
+  createdAt   DateTime     @default(now())
+  /// Date d'acceptation (« Amis depuis… »)
+  acceptedAt  DateTime?
+  /// Demande reçue déjà vue (pastille de l'onglet Amis)
+  seenAt      DateTime?
+
+  requester User @relation("requester", fields: [requesterId], references: [id], onDelete: Cascade)
+  addressee User @relation("addressee", fields: [addresseeId], references: [id], onDelete: Cascade)
+
+  @@id([requesterId, addresseeId])
+  @@index([addresseeId, status])
 }

@@ -196,6 +196,19 @@ export const sagaAddSchema = z.object({
 	positions: z.array(z.number().int().min(1).max(500)).min(1).max(100),
 	...entryFields
 });
+/** N'autorise qu'une redirection interne (pas d'open redirect). */
+export function safeNext(next: string | null): string {
+	return next && next.startsWith('/') && !next.startsWith('//') && !next.startsWith('/\\')
+		? next
+		: '/';
+}
+
+/** Amis : action sur un pseudo. */
+export const friendActionSchema = z.object({
+	username: z.string().regex(USERNAME_RE),
+	action: z.enum(['send', 'accept', 'decline', 'cancel', 'remove'])
+});
+
 /** Réglages › interrupteurs. */
 export const preferencesSchema = z.object({ sagaEdit: z.boolean() });
 

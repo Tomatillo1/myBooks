@@ -398,11 +398,12 @@ export async function profileSummary(userId: string) {
 }
 
 /** Ma note et la date de ma dernière lecture finie, pour une liste de livres. */
-export async function readingExtras(userId: string, bookIds: string[]) {
+export async function readingExtras(userId: string, bookIds: string[], onlyShared = false) {
 	if (!bookIds.length) return new Map<string, { rating: number | null; finishedAt: Day | null }>();
 	const [reviews, readings] = await Promise.all([
 		prisma.review.findMany({
-			where: { userId, bookId: { in: bookIds } },
+			// Vue par un ami : seulement les notes « visibles par les amis »
+			where: { userId, bookId: { in: bookIds }, ...(onlyShared ? { visibility: 'FRIENDS' } : {}) },
 			select: { bookId: true, rating: true }
 		}),
 		prisma.reading.groupBy({

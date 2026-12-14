@@ -2,11 +2,11 @@ import { fail, redirect } from '@sveltejs/kit';
 import { registerUser } from '$lib/server/auth/users';
 import { createSession } from '$lib/server/auth/session';
 import { rateLimit } from '$lib/server/rate-limit';
-import { fieldErrors, formToObject, registerSchema } from '$lib/server/validation';
+import { fieldErrors, formToObject, registerSchema, safeNext } from '$lib/server/validation';
 import type { Actions } from './$types';
 
 export const actions: Actions = {
-	default: async ({ request, cookies, getClientAddress }) => {
+	default: async ({ request, cookies, url, getClientAddress }) => {
 		const raw = formToObject(await request.formData());
 		const values = { username: raw.username ?? '', email: raw.email ?? '' };
 		if (!(await rateLimit(`register:${getClientAddress()}`, 10, 60 * 60 * 1000))) {
@@ -32,6 +32,7 @@ export const actions: Actions = {
 			});
 
 		await createSession(res.userId, cookies);
-		redirect(303, '/');
+		// Lien d'invitation (/u/pseudo) : on y arrive juste après l'inscription
+		redirect(303, safeNext(url.searchParams.get('next')));
 	}
 };

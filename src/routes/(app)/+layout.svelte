@@ -5,7 +5,7 @@
 	import NavBar from '$lib/components/NavBar.svelte';
 	import Toast from '$lib/components/Toast.svelte';
 
-	let { children } = $props();
+	let { children, data } = $props();
 
 	// Filtres et position de chaque liste gardés en mémoire jusqu'au relancement / rafraîchissement
 	beforeNavigate(({ from }) => {
@@ -19,6 +19,6 @@
 <div class="screen">
 	{@render children()}
 	<Toast />
-	<NavBar />
+	<NavBar notifications={data.friendRequests} />
 	<FinishSheet />
 </div>

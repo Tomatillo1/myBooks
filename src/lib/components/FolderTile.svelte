@@ -3,10 +3,12 @@
 	import type { FolderSummary } from '$lib/books';
 	import Icon from './Icon.svelte';
 
-	let { folder }: { folder: FolderSummary } = $props();
+	/** `href` : dossier d'un ami (sinon mon dossier) */
+	let { folder, href }: { folder: FolderSummary; href?: string } = $props();
 </script>
 
-<a class="folder-tile" href={resolve(`/dossiers/${folder.id}`)} style:--fc={folder.color}>
+<!-- eslint-disable-next-line svelte/no-navigation-without-resolve -- href déjà résolu par l'appelant -->
+<a class="folder-tile" href={href ?? resolve(`/dossiers/${folder.id}`)} style:--fc={folder.color}>
 	{#if folder.imageUrl}
 		<img class="folder-img" src={folder.imageUrl} alt="" loading="lazy" />
 	{:else}

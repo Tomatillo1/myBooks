@@ -287,6 +287,23 @@ export type BytesWithAggregatesFilter<$PrismaModel = never> = {
   _max?: Prisma.NestedBytesFilter<$PrismaModel>
 }
 
+export type EnumFriendStatusFilter<$PrismaModel = never> = {
+  equals?: $Enums.FriendStatus | Prisma.EnumFriendStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.FriendStatus[] | Prisma.ListEnumFriendStatusFieldRefInput<$PrismaModel>
+  notIn?: $Enums.FriendStatus[] | Prisma.ListEnumFriendStatusFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumFriendStatusFilter<$PrismaModel> | $Enums.FriendStatus
+}
+
+export type EnumFriendStatusWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.FriendStatus | Prisma.EnumFriendStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.FriendStatus[] | Prisma.ListEnumFriendStatusFieldRefInput<$PrismaModel>
+  notIn?: $Enums.FriendStatus[] | Prisma.ListEnumFriendStatusFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumFriendStatusWithAggregatesFilter<$PrismaModel> | $Enums.FriendStatus
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumFriendStatusFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumFriendStatusFilter<$PrismaModel>
+}
+
 export type NestedStringFilter<$PrismaModel = never> = {
   equals?: string | Prisma.StringFieldRefInput<$PrismaModel>
   in?: string[] | Prisma.ListStringFieldRefInput<$PrismaModel>
@@ -571,6 +588,23 @@ export type NestedBytesWithAggregatesFilter<$PrismaModel = never> = {
   _count?: Prisma.NestedIntFilter<$PrismaModel>
   _min?: Prisma.NestedBytesFilter<$PrismaModel>
   _max?: Prisma.NestedBytesFilter<$PrismaModel>
+}
+
+export type NestedEnumFriendStatusFilter<$PrismaModel = never> = {
+  equals?: $Enums.FriendStatus | Prisma.EnumFriendStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.FriendStatus[] | Prisma.ListEnumFriendStatusFieldRefInput<$PrismaModel>
+  notIn?: $Enums.FriendStatus[] | Prisma.ListEnumFriendStatusFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumFriendStatusFilter<$PrismaModel> | $Enums.FriendStatus
+}
+
+export type NestedEnumFriendStatusWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.FriendStatus | Prisma.EnumFriendStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.FriendStatus[] | Prisma.ListEnumFriendStatusFieldRefInput<$PrismaModel>
+  notIn?: $Enums.FriendStatus[] | Prisma.ListEnumFriendStatusFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumFriendStatusWithAggregatesFilter<$PrismaModel> | $Enums.FriendStatus
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumFriendStatusFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumFriendStatusFilter<$PrismaModel>
 }
 
 

@@ -34,3 +34,12 @@ export const ImageKind = {
 } as const
 
 export type ImageKind = (typeof ImageKind)[keyof typeof ImageKind]
+
+
+export const FriendStatus = {
+  PENDING: 'PENDING',
+  DECLINED: 'DECLINED',
+  ACCEPTED: 'ACCEPTED'
+} as const
+
+export type FriendStatus = (typeof FriendStatus)[keyof typeof FriendStatus]

@@ -32,8 +32,17 @@
 		/** Page d'un dossier : statut dans les filtres, pas de filtre « dossier » */
 		inFolder?: boolean;
 		placeholder: string;
+		/** Bibliothèque d'un ami : lecture seule (pas de feuille d'ajout) */
+		readonly?: boolean;
 	};
-	let { items, filters: f, facets, inFolder = false, placeholder }: Props = $props();
+	let {
+		items,
+		filters: f,
+		facets,
+		inFolder = false,
+		placeholder,
+		readonly = false
+	}: Props = $props();
 
 	const DISPLAY_KEY = 'mybooks:affichage';
 	const SHELF_KEY = 'mybooks:etagere';
@@ -238,11 +247,15 @@
 		<p>
 			{f.q
 				? 'Essaie un autre mot : la recherche tolère les fautes, mais pas tout !'
-				: inFolder
-					? 'Ajoute des livres à ce dossier depuis Explorer ou la fiche d’un livre.'
-					: 'Ajoute des livres depuis Explorer ou le scanner.'}
+				: readonly
+					? 'Aucun livre ici pour l’instant.'
+					: inFolder
+						? 'Ajoute des livres à ce dossier depuis Explorer ou la fiche d’un livre.'
+						: 'Ajoute des livres depuis Explorer ou le scanner.'}
 		</p>
-		{#if !f.q}<a class="btn btn-primary" href={resolve('/explorer')}>Explorer le catalogue</a>{/if}
+		{#if !f.q && !readonly}<a class="btn btn-primary" href={resolve('/explorer')}
+				>Explorer le catalogue</a
+			>{/if}
 	</div>
 {:else if display === 'grid'}
 	<div class="lib-grid">
@@ -253,7 +266,7 @@
 {:else if display === 'list'}
 	<div>
 		{#each visible as b (b.id)}
-			<BookRow book={b} entry={b} onedit={() => (editing = b)} />
+			<BookRow book={b} entry={b} onedit={readonly ? undefined : () => (editing = b)} />
 		{/each}
 	</div>
 {:else}
@@ -273,7 +286,7 @@
 {/if}
 
 <AddSheet
-	book={editing}
+	book={readonly ? null : editing}
 	entry={editing
 		? {
 				status: editing.status,

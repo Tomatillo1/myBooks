@@ -147,7 +147,12 @@ async function fuzzyIds(userId: string, q: string): Promise<string[]> {
 	return rows.map((r) => r.bookId);
 }
 
-export async function list(userId: string, f: ListFilters) {
+/**
+ * Livres d'une bibliothèque, filtrés et triés.
+ * `friend` : bibliothèque d'un ami vue par moi (seulement ses dossiers « Amis » et ses notes visibles).
+ */
+export async function list(userId: string, f: ListFilters, friend?: { visibleFolders: string[] }) {
+	if (friend && f.folder && !friend.visibleFolders.includes(f.folder)) f = { ...f, folder: null };
 	const where: Prisma.UserBookWhereInput = viewWhere(userId, f.view);
 	const book: Prisma.BookWhereInput = {};
 	if (f.genre) book.categories = { has: f.genre };
@@ -183,8 +188,11 @@ export async function list(userId: string, f: ListFilters) {
 	// Ma note et ma dernière fin de lecture : affichage, filtres « note » / « année », tris
 	const extras = await readingExtras(
 		userId,
-		items.map((b) => b.id)
+		items.map((b) => b.id),
+		!!friend
 	);
+	if (friend)
+		for (const b of items) b.folders = b.folders.filter((id) => friend.visibleFolders.includes(id));
 	for (const b of items) Object.assign(b, extras.get(b.id));
 	if (f.note) items = items.filter((b) => (b.rating ?? 0) >= f.note! * 2);
 	if (f.annee) items = items.filter((b) => b.finishedAt?.startsWith(String(f.annee)));

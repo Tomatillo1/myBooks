@@ -2,6 +2,7 @@ import { error } from '@sveltejs/kit';
 import { getBook, searchMore } from '$lib/server/books/catalog';
 import { googleEnabled } from '$lib/server/books/sources';
 import { entryOf } from '$lib/server/services/library';
+import { friendsWithBook } from '$lib/server/services/friends';
 import { isMyManualBook } from '$lib/server/services/manual';
 import { bookReading } from '$lib/server/services/reading';
 import { bookSagaInfo } from '$lib/server/services/sagas';
@@ -59,6 +60,8 @@ export const load: PageServerLoad = async ({ params, locals }) => {
 		// Promesses non attendues : SvelteKit les envoie dès qu'elles sont prêtes (fiche affichée tout de suite)
 		sameAuthor: sameAuthor(book.authors[0] ?? '', book.id).catch(() => []),
 		editions: params.id.startsWith('m_') ? Promise.resolve([]) : editions(book).catch(() => []),
-		saga: bookSagaInfo(locals.user!.id, book).catch(() => null)
+		saga: bookSagaInfo(locals.user!.id, book).catch(() => null),
+		// « Chez mes amis »
+		friends: friendsWithBook(locals.user!.id, book.id).catch(() => [])
 	};
 };

@@ -93,12 +93,32 @@ export async function purgeOrphans(userId: string, hours = 24) {
 		  AND NOT EXISTS (SELECT 1 FROM "Quote" q WHERE q."imageId" = i.id)`;
 }
 
-/** Lecture : couvertures pour tout utilisateur connecté, le reste pour son auteur seulement. */
+/**
+ * Lecture : couvertures pour tout utilisateur connecté ; image d'un dossier « Amis » pour les amis
+ * de son auteur ; le reste (pages de citation, dossiers privés) pour son auteur seulement.
+ */
 export async function readImage(userId: string, id: string) {
 	const row = await prisma.image.findUnique({
 		where: { id },
 		select: { userId: true, kind: true, data: true, mime: true }
 	});
-	if (!row || (row.kind !== 'COVER' && row.userId !== userId)) return null;
-	return row;
+	if (!row) return null;
+	if (row.kind === 'COVER' || row.userId === userId) return row;
+	if (row.kind === 'FOLDER') {
+		const owner = row.userId;
+		const [folder, friends] = await Promise.all([
+			prisma.folder.count({ where: { userId: owner, imageId: id, visibility: 'FRIENDS' } }),
+			prisma.friendship.count({
+				where: {
+					status: 'ACCEPTED',
+					OR: [
+						{ requesterId: userId, addresseeId: owner },
+						{ requesterId: owner, addresseeId: userId }
+					]
+				}
+			})
+		]);
+		if (folder && friends) return row;
+	}
+	return null;
 }

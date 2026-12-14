@@ -136,3 +136,8 @@ export type Challenge = Prisma.ChallengeModel
  * Couvertures : visibles par tout utilisateur connecté ; les autres : par leur auteur seulement.
  */
 export type Image = Prisma.ImageModel
+/**
+ * Model Friendship
+ * Une ligne par paire : la demande de requester à addressee (retirer un ami = supprimer la ligne).
+ */
+export type Friendship = Prisma.FriendshipModel

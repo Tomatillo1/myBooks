@@ -243,6 +243,8 @@ export type UserWhereInput = {
   sagas?: Prisma.SagaListRelationFilter
   sagaPrefs?: Prisma.UserSagaListRelationFilter
   bookSagas?: Prisma.UserBookSagaListRelationFilter
+  friendsAsked?: Prisma.FriendshipListRelationFilter
+  friendsReceived?: Prisma.FriendshipListRelationFilter
 }
 
 export type UserOrderByWithRelationInput = {
@@ -270,6 +272,8 @@ export type UserOrderByWithRelationInput = {
   sagas?: Prisma.SagaOrderByRelationAggregateInput
   sagaPrefs?: Prisma.UserSagaOrderByRelationAggregateInput
   bookSagas?: Prisma.UserBookSagaOrderByRelationAggregateInput
+  friendsAsked?: Prisma.FriendshipOrderByRelationAggregateInput
+  friendsReceived?: Prisma.FriendshipOrderByRelationAggregateInput
 }
 
 export type UserWhereUniqueInput = Prisma.AtLeast<{
@@ -300,6 +304,8 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   sagas?: Prisma.SagaListRelationFilter
   sagaPrefs?: Prisma.UserSagaListRelationFilter
   bookSagas?: Prisma.UserBookSagaListRelationFilter
+  friendsAsked?: Prisma.FriendshipListRelationFilter
+  friendsReceived?: Prisma.FriendshipListRelationFilter
 }, "id" | "email" | "username">
 
 export type UserOrderByWithAggregationInput = {
@@ -361,6 +367,8 @@ export type UserCreateInput = {
   sagas?: Prisma.SagaCreateNestedManyWithoutOwnerInput
   sagaPrefs?: Prisma.UserSagaCreateNestedManyWithoutUserInput
   bookSagas?: Prisma.UserBookSagaCreateNestedManyWithoutUserInput
+  friendsAsked?: Prisma.FriendshipCreateNestedManyWithoutRequesterInput
+  friendsReceived?: Prisma.FriendshipCreateNestedManyWithoutAddresseeInput
 }
 
 export type UserUncheckedCreateInput = {
@@ -388,6 +396,8 @@ export type UserUncheckedCreateInput = {
   sagas?: Prisma.SagaUncheckedCreateNestedManyWithoutOwnerInput
   sagaPrefs?: Prisma.UserSagaUncheckedCreateNestedManyWithoutUserInput
   bookSagas?: Prisma.UserBookSagaUncheckedCreateNestedManyWithoutUserInput
+  friendsAsked?: Prisma.FriendshipUncheckedCreateNestedManyWithoutRequesterInput
+  friendsReceived?: Prisma.FriendshipUncheckedCreateNestedManyWithoutAddresseeInput
 }
 
 export type UserUpdateInput = {
@@ -415,6 +425,8 @@ export type UserUpdateInput = {
   sagas?: Prisma.SagaUpdateManyWithoutOwnerNestedInput
   sagaPrefs?: Prisma.UserSagaUpdateManyWithoutUserNestedInput
   bookSagas?: Prisma.UserBookSagaUpdateManyWithoutUserNestedInput
+  friendsAsked?: Prisma.FriendshipUpdateManyWithoutRequesterNestedInput
+  friendsReceived?: Prisma.FriendshipUpdateManyWithoutAddresseeNestedInput
 }
 
 export type UserUncheckedUpdateInput = {
@@ -442,6 +454,8 @@ export type UserUncheckedUpdateInput = {
   sagas?: Prisma.SagaUncheckedUpdateManyWithoutOwnerNestedInput
   sagaPrefs?: Prisma.UserSagaUncheckedUpdateManyWithoutUserNestedInput
   bookSagas?: Prisma.UserBookSagaUncheckedUpdateManyWithoutUserNestedInput
+  friendsAsked?: Prisma.FriendshipUncheckedUpdateManyWithoutRequesterNestedInput
+  friendsReceived?: Prisma.FriendshipUncheckedUpdateManyWithoutAddresseeNestedInput
 }
 
 export type UserCreateManyInput = {
@@ -748,6 +762,34 @@ export type UserUpdateOneRequiredWithoutImagesNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutImagesInput, Prisma.UserUpdateWithoutImagesInput>, Prisma.UserUncheckedUpdateWithoutImagesInput>
 }
 
+export type UserCreateNestedOneWithoutFriendsAskedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutFriendsAskedInput, Prisma.UserUncheckedCreateWithoutFriendsAskedInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutFriendsAskedInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserCreateNestedOneWithoutFriendsReceivedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutFriendsReceivedInput, Prisma.UserUncheckedCreateWithoutFriendsReceivedInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutFriendsReceivedInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutFriendsAskedNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutFriendsAskedInput, Prisma.UserUncheckedCreateWithoutFriendsAskedInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutFriendsAskedInput
+  upsert?: Prisma.UserUpsertWithoutFriendsAskedInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutFriendsAskedInput, Prisma.UserUpdateWithoutFriendsAskedInput>, Prisma.UserUncheckedUpdateWithoutFriendsAskedInput>
+}
+
+export type UserUpdateOneRequiredWithoutFriendsReceivedNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutFriendsReceivedInput, Prisma.UserUncheckedCreateWithoutFriendsReceivedInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutFriendsReceivedInput
+  upsert?: Prisma.UserUpsertWithoutFriendsReceivedInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutFriendsReceivedInput, Prisma.UserUpdateWithoutFriendsReceivedInput>, Prisma.UserUncheckedUpdateWithoutFriendsReceivedInput>
+}
+
 export type UserCreateWithoutSessionsInput = {
   id?: string
   email: string
@@ -772,6 +814,8 @@ export type UserCreateWithoutSessionsInput = {
   sagas?: Prisma.SagaCreateNestedManyWithoutOwnerInput
   sagaPrefs?: Prisma.UserSagaCreateNestedManyWithoutUserInput
   bookSagas?: Prisma.UserBookSagaCreateNestedManyWithoutUserInput
+  friendsAsked?: Prisma.FriendshipCreateNestedManyWithoutRequesterInput
+  friendsReceived?: Prisma.FriendshipCreateNestedManyWithoutAddresseeInput
 }
 
 export type UserUncheckedCreateWithoutSessionsInput = {
@@ -798,6 +842,8 @@ export type UserUncheckedCreateWithoutSessionsInput = {
   sagas?: Prisma.SagaUncheckedCreateNestedManyWithoutOwnerInput
   sagaPrefs?: Prisma.UserSagaUncheckedCreateNestedManyWithoutUserInput
   bookSagas?: Prisma.UserBookSagaUncheckedCreateNestedManyWithoutUserInput
+  friendsAsked?: Prisma.FriendshipUncheckedCreateNestedManyWithoutRequesterInput
+  friendsReceived?: Prisma.FriendshipUncheckedCreateNestedManyWithoutAddresseeInput
 }
 
 export type UserCreateOrConnectWithoutSessionsInput = {
@@ -840,6 +886,8 @@ export type UserUpdateWithoutSessionsInput = {
   sagas?: Prisma.SagaUpdateManyWithoutOwnerNestedInput
   sagaPrefs?: Prisma.UserSagaUpdateManyWithoutUserNestedInput
   bookSagas?: Prisma.UserBookSagaUpdateManyWithoutUserNestedInput
+  friendsAsked?: Prisma.FriendshipUpdateManyWithoutRequesterNestedInput
+  friendsReceived?: Prisma.FriendshipUpdateManyWithoutAddresseeNestedInput
 }
 
 export type UserUncheckedUpdateWithoutSessionsInput = {
@@ -866,6 +914,8 @@ export type UserUncheckedUpdateWithoutSessionsInput = {
   sagas?: Prisma.SagaUncheckedUpdateManyWithoutOwnerNestedInput
   sagaPrefs?: Prisma.UserSagaUncheckedUpdateManyWithoutUserNestedInput
   bookSagas?: Prisma.UserBookSagaUncheckedUpdateManyWithoutUserNestedInput
+  friendsAsked?: Prisma.FriendshipUncheckedUpdateManyWithoutRequesterNestedInput
+  friendsReceived?: Prisma.FriendshipUncheckedUpdateManyWithoutAddresseeNestedInput
 }
 
 export type UserCreateWithoutResetTokensInput = {
@@ -892,6 +942,8 @@ export type UserCreateWithoutResetTokensInput = {
   sagas?: Prisma.SagaCreateNestedManyWithoutOwnerInput
   sagaPrefs?: Prisma.UserSagaCreateNestedManyWithoutUserInput
   bookSagas?: Prisma.UserBookSagaCreateNestedManyWithoutUserInput
+  friendsAsked?: Prisma.FriendshipCreateNestedManyWithoutRequesterInput
+  friendsReceived?: Prisma.FriendshipCreateNestedManyWithoutAddresseeInput
 }
 
 export type UserUncheckedCreateWithoutResetTokensInput = {
@@ -918,6 +970,8 @@ export type UserUncheckedCreateWithoutResetTokensInput = {
   sagas?: Prisma.SagaUncheckedCreateNestedManyWithoutOwnerInput
   sagaPrefs?: Prisma.UserSagaUncheckedCreateNestedManyWithoutUserInput
   bookSagas?: Prisma.UserBookSagaUncheckedCreateNestedManyWithoutUserInput
+  friendsAsked?: Prisma.FriendshipUncheckedCreateNestedManyWithoutRequesterInput
+  friendsReceived?: Prisma.FriendshipUncheckedCreateNestedManyWithoutAddresseeInput
 }
 
 export type UserCreateOrConnectWithoutResetTokensInput = {
@@ -960,6 +1014,8 @@ export type UserUpdateWithoutResetTokensInput = {
   sagas?: Prisma.SagaUpdateManyWithoutOwnerNestedInput
   sagaPrefs?: Prisma.UserSagaUpdateManyWithoutUserNestedInput
   bookSagas?: Prisma.UserBookSagaUpdateManyWithoutUserNestedInput
+  friendsAsked?: Prisma.FriendshipUpdateManyWithoutRequesterNestedInput
+  friendsReceived?: Prisma.FriendshipUpdateManyWithoutAddresseeNestedInput
 }
 
 export type UserUncheckedUpdateWithoutResetTokensInput = {
@@ -986,6 +1042,8 @@ export type UserUncheckedUpdateWithoutResetTokensInput = {
   sagas?: Prisma.SagaUncheckedUpdateManyWithoutOwnerNestedInput
   sagaPrefs?: Prisma.UserSagaUncheckedUpdateManyWithoutUserNestedInput
   bookSagas?: Prisma.UserBookSagaUncheckedUpdateManyWithoutUserNestedInput
+  friendsAsked?: Prisma.FriendshipUncheckedUpdateManyWithoutRequesterNestedInput
+  friendsReceived?: Prisma.FriendshipUncheckedUpdateManyWithoutAddresseeNestedInput
 }
 
 export type UserCreateWithoutManualBooksInput = {
@@ -1012,6 +1070,8 @@ export type UserCreateWithoutManualBooksInput = {
   sagas?: Prisma.SagaCreateNestedManyWithoutOwnerInput
   sagaPrefs?: Prisma.UserSagaCreateNestedManyWithoutUserInput
   bookSagas?: Prisma.UserBookSagaCreateNestedManyWithoutUserInput
+  friendsAsked?: Prisma.FriendshipCreateNestedManyWithoutRequesterInput
+  friendsReceived?: Prisma.FriendshipCreateNestedManyWithoutAddresseeInput
 }
 
 export type UserUncheckedCreateWithoutManualBooksInput = {
@@ -1038,6 +1098,8 @@ export type UserUncheckedCreateWithoutManualBooksInput = {
   sagas?: Prisma.SagaUncheckedCreateNestedManyWithoutOwnerInput
   sagaPrefs?: Prisma.UserSagaUncheckedCreateNestedManyWithoutUserInput
   bookSagas?: Prisma.UserBookSagaUncheckedCreateNestedManyWithoutUserInput
+  friendsAsked?: Prisma.FriendshipUncheckedCreateNestedManyWithoutRequesterInput
+  friendsReceived?: Prisma.FriendshipUncheckedCreateNestedManyWithoutAddresseeInput
 }
 
 export type UserCreateOrConnectWithoutManualBooksInput = {
@@ -1080,6 +1142,8 @@ export type UserUpdateWithoutManualBooksInput = {
   sagas?: Prisma.SagaUpdateManyWithoutOwnerNestedInput
   sagaPrefs?: Prisma.UserSagaUpdateManyWithoutUserNestedInput
   bookSagas?: Prisma.UserBookSagaUpdateManyWithoutUserNestedInput
+  friendsAsked?: Prisma.FriendshipUpdateManyWithoutRequesterNestedInput
+  friendsReceived?: Prisma.FriendshipUpdateManyWithoutAddresseeNestedInput
 }
 
 export type UserUncheckedUpdateWithoutManualBooksInput = {
@@ -1106,6 +1170,8 @@ export type UserUncheckedUpdateWithoutManualBooksInput = {
   sagas?: Prisma.SagaUncheckedUpdateManyWithoutOwnerNestedInput
   sagaPrefs?: Prisma.UserSagaUncheckedUpdateManyWithoutUserNestedInput
   bookSagas?: Prisma.UserBookSagaUncheckedUpdateManyWithoutUserNestedInput
+  friendsAsked?: Prisma.FriendshipUncheckedUpdateManyWithoutRequesterNestedInput
+  friendsReceived?: Prisma.FriendshipUncheckedUpdateManyWithoutAddresseeNestedInput
 }
 
 export type UserCreateWithoutBooksInput = {
@@ -1132,6 +1198,8 @@ export type UserCreateWithoutBooksInput = {
   sagas?: Prisma.SagaCreateNestedManyWithoutOwnerInput
   sagaPrefs?: Prisma.UserSagaCreateNestedManyWithoutUserInput
   bookSagas?: Prisma.UserBookSagaCreateNestedManyWithoutUserInput
+  friendsAsked?: Prisma.FriendshipCreateNestedManyWithoutRequesterInput
+  friendsReceived?: Prisma.FriendshipCreateNestedManyWithoutAddresseeInput
 }
 
 export type UserUncheckedCreateWithoutBooksInput = {
@@ -1158,6 +1226,8 @@ export type UserUncheckedCreateWithoutBooksInput = {
   sagas?: Prisma.SagaUncheckedCreateNestedManyWithoutOwnerInput
   sagaPrefs?: Prisma.UserSagaUncheckedCreateNestedManyWithoutUserInput
   bookSagas?: Prisma.UserBookSagaUncheckedCreateNestedManyWithoutUserInput
+  friendsAsked?: Prisma.FriendshipUncheckedCreateNestedManyWithoutRequesterInput
+  friendsReceived?: Prisma.FriendshipUncheckedCreateNestedManyWithoutAddresseeInput
 }
 
 export type UserCreateOrConnectWithoutBooksInput = {
@@ -1200,6 +1270,8 @@ export type UserUpdateWithoutBooksInput = {
   sagas?: Prisma.SagaUpdateManyWithoutOwnerNestedInput
   sagaPrefs?: Prisma.UserSagaUpdateManyWithoutUserNestedInput
   bookSagas?: Prisma.UserBookSagaUpdateManyWithoutUserNestedInput
+  friendsAsked?: Prisma.FriendshipUpdateManyWithoutRequesterNestedInput
+  friendsReceived?: Prisma.FriendshipUpdateManyWithoutAddresseeNestedInput
 }
 
 export type UserUncheckedUpdateWithoutBooksInput = {
@@ -1226,6 +1298,8 @@ export type UserUncheckedUpdateWithoutBooksInput = {
   sagas?: Prisma.SagaUncheckedUpdateManyWithoutOwnerNestedInput
   sagaPrefs?: Prisma.UserSagaUncheckedUpdateManyWithoutUserNestedInput
   bookSagas?: Prisma.UserBookSagaUncheckedUpdateManyWithoutUserNestedInput
+  friendsAsked?: Prisma.FriendshipUncheckedUpdateManyWithoutRequesterNestedInput
+  friendsReceived?: Prisma.FriendshipUncheckedUpdateManyWithoutAddresseeNestedInput
 }
 
 export type UserCreateWithoutFoldersInput = {
@@ -1252,6 +1326,8 @@ export type UserCreateWithoutFoldersInput = {
   sagas?: Prisma.SagaCreateNestedManyWithoutOwnerInput
   sagaPrefs?: Prisma.UserSagaCreateNestedManyWithoutUserInput
   bookSagas?: Prisma.UserBookSagaCreateNestedManyWithoutUserInput
+  friendsAsked?: Prisma.FriendshipCreateNestedManyWithoutRequesterInput
+  friendsReceived?: Prisma.FriendshipCreateNestedManyWithoutAddresseeInput
 }
 
 export type UserUncheckedCreateWithoutFoldersInput = {
@@ -1278,6 +1354,8 @@ export type UserUncheckedCreateWithoutFoldersInput = {
   sagas?: Prisma.SagaUncheckedCreateNestedManyWithoutOwnerInput
   sagaPrefs?: Prisma.UserSagaUncheckedCreateNestedManyWithoutUserInput
   bookSagas?: Prisma.UserBookSagaUncheckedCreateNestedManyWithoutUserInput
+  friendsAsked?: Prisma.FriendshipUncheckedCreateNestedManyWithoutRequesterInput
+  friendsReceived?: Prisma.FriendshipUncheckedCreateNestedManyWithoutAddresseeInput
 }
 
 export type UserCreateOrConnectWithoutFoldersInput = {
@@ -1320,6 +1398,8 @@ export type UserUpdateWithoutFoldersInput = {
   sagas?: Prisma.SagaUpdateManyWithoutOwnerNestedInput
   sagaPrefs?: Prisma.UserSagaUpdateManyWithoutUserNestedInput
   bookSagas?: Prisma.UserBookSagaUpdateManyWithoutUserNestedInput
+  friendsAsked?: Prisma.FriendshipUpdateManyWithoutRequesterNestedInput
+  friendsReceived?: Prisma.FriendshipUpdateManyWithoutAddresseeNestedInput
 }
 
 export type UserUncheckedUpdateWithoutFoldersInput = {
@@ -1346,6 +1426,8 @@ export type UserUncheckedUpdateWithoutFoldersInput = {
   sagas?: Prisma.SagaUncheckedUpdateManyWithoutOwnerNestedInput
   sagaPrefs?: Prisma.UserSagaUncheckedUpdateManyWithoutUserNestedInput
   bookSagas?: Prisma.UserBookSagaUncheckedUpdateManyWithoutUserNestedInput
+  friendsAsked?: Prisma.FriendshipUncheckedUpdateManyWithoutRequesterNestedInput
+  friendsReceived?: Prisma.FriendshipUncheckedUpdateManyWithoutAddresseeNestedInput
 }
 
 export type UserCreateWithoutSagasInput = {
@@ -1372,6 +1454,8 @@ export type UserCreateWithoutSagasInput = {
   manualBooks?: Prisma.BookCreateNestedManyWithoutCreatedByInput
   sagaPrefs?: Prisma.UserSagaCreateNestedManyWithoutUserInput
   bookSagas?: Prisma.UserBookSagaCreateNestedManyWithoutUserInput
+  friendsAsked?: Prisma.FriendshipCreateNestedManyWithoutRequesterInput
+  friendsReceived?: Prisma.FriendshipCreateNestedManyWithoutAddresseeInput
 }
 
 export type UserUncheckedCreateWithoutSagasInput = {
@@ -1398,6 +1482,8 @@ export type UserUncheckedCreateWithoutSagasInput = {
   manualBooks?: Prisma.BookUncheckedCreateNestedManyWithoutCreatedByInput
   sagaPrefs?: Prisma.UserSagaUncheckedCreateNestedManyWithoutUserInput
   bookSagas?: Prisma.UserBookSagaUncheckedCreateNestedManyWithoutUserInput
+  friendsAsked?: Prisma.FriendshipUncheckedCreateNestedManyWithoutRequesterInput
+  friendsReceived?: Prisma.FriendshipUncheckedCreateNestedManyWithoutAddresseeInput
 }
 
 export type UserCreateOrConnectWithoutSagasInput = {
@@ -1440,6 +1526,8 @@ export type UserUpdateWithoutSagasInput = {
   manualBooks?: Prisma.BookUpdateManyWithoutCreatedByNestedInput
   sagaPrefs?: Prisma.UserSagaUpdateManyWithoutUserNestedInput
   bookSagas?: Prisma.UserBookSagaUpdateManyWithoutUserNestedInput
+  friendsAsked?: Prisma.FriendshipUpdateManyWithoutRequesterNestedInput
+  friendsReceived?: Prisma.FriendshipUpdateManyWithoutAddresseeNestedInput
 }
 
 export type UserUncheckedUpdateWithoutSagasInput = {
@@ -1466,6 +1554,8 @@ export type UserUncheckedUpdateWithoutSagasInput = {
   manualBooks?: Prisma.BookUncheckedUpdateManyWithoutCreatedByNestedInput
   sagaPrefs?: Prisma.UserSagaUncheckedUpdateManyWithoutUserNestedInput
   bookSagas?: Prisma.UserBookSagaUncheckedUpdateManyWithoutUserNestedInput
+  friendsAsked?: Prisma.FriendshipUncheckedUpdateManyWithoutRequesterNestedInput
+  friendsReceived?: Prisma.FriendshipUncheckedUpdateManyWithoutAddresseeNestedInput
 }
 
 export type UserCreateWithoutSagaPrefsInput = {
@@ -1492,6 +1582,8 @@ export type UserCreateWithoutSagaPrefsInput = {
   manualBooks?: Prisma.BookCreateNestedManyWithoutCreatedByInput
   sagas?: Prisma.SagaCreateNestedManyWithoutOwnerInput
   bookSagas?: Prisma.UserBookSagaCreateNestedManyWithoutUserInput
+  friendsAsked?: Prisma.FriendshipCreateNestedManyWithoutRequesterInput
+  friendsReceived?: Prisma.FriendshipCreateNestedManyWithoutAddresseeInput
 }
 
 export type UserUncheckedCreateWithoutSagaPrefsInput = {
@@ -1518,6 +1610,8 @@ export type UserUncheckedCreateWithoutSagaPrefsInput = {
   manualBooks?: Prisma.BookUncheckedCreateNestedManyWithoutCreatedByInput
   sagas?: Prisma.SagaUncheckedCreateNestedManyWithoutOwnerInput
   bookSagas?: Prisma.UserBookSagaUncheckedCreateNestedManyWithoutUserInput
+  friendsAsked?: Prisma.FriendshipUncheckedCreateNestedManyWithoutRequesterInput
+  friendsReceived?: Prisma.FriendshipUncheckedCreateNestedManyWithoutAddresseeInput
 }
 
 export type UserCreateOrConnectWithoutSagaPrefsInput = {
@@ -1560,6 +1654,8 @@ export type UserUpdateWithoutSagaPrefsInput = {
   manualBooks?: Prisma.BookUpdateManyWithoutCreatedByNestedInput
   sagas?: Prisma.SagaUpdateManyWithoutOwnerNestedInput
   bookSagas?: Prisma.UserBookSagaUpdateManyWithoutUserNestedInput
+  friendsAsked?: Prisma.FriendshipUpdateManyWithoutRequesterNestedInput
+  friendsReceived?: Prisma.FriendshipUpdateManyWithoutAddresseeNestedInput
 }
 
 export type UserUncheckedUpdateWithoutSagaPrefsInput = {
@@ -1586,6 +1682,8 @@ export type UserUncheckedUpdateWithoutSagaPrefsInput = {
   manualBooks?: Prisma.BookUncheckedUpdateManyWithoutCreatedByNestedInput
   sagas?: Prisma.SagaUncheckedUpdateManyWithoutOwnerNestedInput
   bookSagas?: Prisma.UserBookSagaUncheckedUpdateManyWithoutUserNestedInput
+  friendsAsked?: Prisma.FriendshipUncheckedUpdateManyWithoutRequesterNestedInput
+  friendsReceived?: Prisma.FriendshipUncheckedUpdateManyWithoutAddresseeNestedInput
 }
 
 export type UserCreateWithoutBookSagasInput = {
@@ -1612,6 +1710,8 @@ export type UserCreateWithoutBookSagasInput = {
   manualBooks?: Prisma.BookCreateNestedManyWithoutCreatedByInput
   sagas?: Prisma.SagaCreateNestedManyWithoutOwnerInput
   sagaPrefs?: Prisma.UserSagaCreateNestedManyWithoutUserInput
+  friendsAsked?: Prisma.FriendshipCreateNestedManyWithoutRequesterInput
+  friendsReceived?: Prisma.FriendshipCreateNestedManyWithoutAddresseeInput
 }
 
 export type UserUncheckedCreateWithoutBookSagasInput = {
@@ -1638,6 +1738,8 @@ export type UserUncheckedCreateWithoutBookSagasInput = {
   manualBooks?: Prisma.BookUncheckedCreateNestedManyWithoutCreatedByInput
   sagas?: Prisma.SagaUncheckedCreateNestedManyWithoutOwnerInput
   sagaPrefs?: Prisma.UserSagaUncheckedCreateNestedManyWithoutUserInput
+  friendsAsked?: Prisma.FriendshipUncheckedCreateNestedManyWithoutRequesterInput
+  friendsReceived?: Prisma.FriendshipUncheckedCreateNestedManyWithoutAddresseeInput
 }
 
 export type UserCreateOrConnectWithoutBookSagasInput = {
@@ -1680,6 +1782,8 @@ export type UserUpdateWithoutBookSagasInput = {
   manualBooks?: Prisma.BookUpdateManyWithoutCreatedByNestedInput
   sagas?: Prisma.SagaUpdateManyWithoutOwnerNestedInput
   sagaPrefs?: Prisma.UserSagaUpdateManyWithoutUserNestedInput
+  friendsAsked?: Prisma.FriendshipUpdateManyWithoutRequesterNestedInput
+  friendsReceived?: Prisma.FriendshipUpdateManyWithoutAddresseeNestedInput
 }
 
 export type UserUncheckedUpdateWithoutBookSagasInput = {
@@ -1706,6 +1810,8 @@ export type UserUncheckedUpdateWithoutBookSagasInput = {
   manualBooks?: Prisma.BookUncheckedUpdateManyWithoutCreatedByNestedInput
   sagas?: Prisma.SagaUncheckedUpdateManyWithoutOwnerNestedInput
   sagaPrefs?: Prisma.UserSagaUncheckedUpdateManyWithoutUserNestedInput
+  friendsAsked?: Prisma.FriendshipUncheckedUpdateManyWithoutRequesterNestedInput
+  friendsReceived?: Prisma.FriendshipUncheckedUpdateManyWithoutAddresseeNestedInput
 }
 
 export type UserCreateWithoutReadingsInput = {
@@ -1732,6 +1838,8 @@ export type UserCreateWithoutReadingsInput = {
   sagas?: Prisma.SagaCreateNestedManyWithoutOwnerInput
   sagaPrefs?: Prisma.UserSagaCreateNestedManyWithoutUserInput
   bookSagas?: Prisma.UserBookSagaCreateNestedManyWithoutUserInput
+  friendsAsked?: Prisma.FriendshipCreateNestedManyWithoutRequesterInput
+  friendsReceived?: Prisma.FriendshipCreateNestedManyWithoutAddresseeInput
 }
 
 export type UserUncheckedCreateWithoutReadingsInput = {
@@ -1758,6 +1866,8 @@ export type UserUncheckedCreateWithoutReadingsInput = {
   sagas?: Prisma.SagaUncheckedCreateNestedManyWithoutOwnerInput
   sagaPrefs?: Prisma.UserSagaUncheckedCreateNestedManyWithoutUserInput
   bookSagas?: Prisma.UserBookSagaUncheckedCreateNestedManyWithoutUserInput
+  friendsAsked?: Prisma.FriendshipUncheckedCreateNestedManyWithoutRequesterInput
+  friendsReceived?: Prisma.FriendshipUncheckedCreateNestedManyWithoutAddresseeInput
 }
 
 export type UserCreateOrConnectWithoutReadingsInput = {
@@ -1800,6 +1910,8 @@ export type UserUpdateWithoutReadingsInput = {
   sagas?: Prisma.SagaUpdateManyWithoutOwnerNestedInput
   sagaPrefs?: Prisma.UserSagaUpdateManyWithoutUserNestedInput
   bookSagas?: Prisma.UserBookSagaUpdateManyWithoutUserNestedInput
+  friendsAsked?: Prisma.FriendshipUpdateManyWithoutRequesterNestedInput
+  friendsReceived?: Prisma.FriendshipUpdateManyWithoutAddresseeNestedInput
 }
 
 export type UserUncheckedUpdateWithoutReadingsInput = {
@@ -1826,6 +1938,8 @@ export type UserUncheckedUpdateWithoutReadingsInput = {
   sagas?: Prisma.SagaUncheckedUpdateManyWithoutOwnerNestedInput
   sagaPrefs?: Prisma.UserSagaUncheckedUpdateManyWithoutUserNestedInput
   bookSagas?: Prisma.UserBookSagaUncheckedUpdateManyWithoutUserNestedInput
+  friendsAsked?: Prisma.FriendshipUncheckedUpdateManyWithoutRequesterNestedInput
+  friendsReceived?: Prisma.FriendshipUncheckedUpdateManyWithoutAddresseeNestedInput
 }
 
 export type UserCreateWithoutReviewsInput = {
@@ -1852,6 +1966,8 @@ export type UserCreateWithoutReviewsInput = {
   sagas?: Prisma.SagaCreateNestedManyWithoutOwnerInput
   sagaPrefs?: Prisma.UserSagaCreateNestedManyWithoutUserInput
   bookSagas?: Prisma.UserBookSagaCreateNestedManyWithoutUserInput
+  friendsAsked?: Prisma.FriendshipCreateNestedManyWithoutRequesterInput
+  friendsReceived?: Prisma.FriendshipCreateNestedManyWithoutAddresseeInput
 }
 
 export type UserUncheckedCreateWithoutReviewsInput = {
@@ -1878,6 +1994,8 @@ export type UserUncheckedCreateWithoutReviewsInput = {
   sagas?: Prisma.SagaUncheckedCreateNestedManyWithoutOwnerInput
   sagaPrefs?: Prisma.UserSagaUncheckedCreateNestedManyWithoutUserInput
   bookSagas?: Prisma.UserBookSagaUncheckedCreateNestedManyWithoutUserInput
+  friendsAsked?: Prisma.FriendshipUncheckedCreateNestedManyWithoutRequesterInput
+  friendsReceived?: Prisma.FriendshipUncheckedCreateNestedManyWithoutAddresseeInput
 }
 
 export type UserCreateOrConnectWithoutReviewsInput = {
@@ -1920,6 +2038,8 @@ export type UserUpdateWithoutReviewsInput = {
   sagas?: Prisma.SagaUpdateManyWithoutOwnerNestedInput
   sagaPrefs?: Prisma.UserSagaUpdateManyWithoutUserNestedInput
   bookSagas?: Prisma.UserBookSagaUpdateManyWithoutUserNestedInput
+  friendsAsked?: Prisma.FriendshipUpdateManyWithoutRequesterNestedInput
+  friendsReceived?: Prisma.FriendshipUpdateManyWithoutAddresseeNestedInput
 }
 
 export type UserUncheckedUpdateWithoutReviewsInput = {
@@ -1946,6 +2066,8 @@ export type UserUncheckedUpdateWithoutReviewsInput = {
   sagas?: Prisma.SagaUncheckedUpdateManyWithoutOwnerNestedInput
   sagaPrefs?: Prisma.UserSagaUncheckedUpdateManyWithoutUserNestedInput
   bookSagas?: Prisma.UserBookSagaUncheckedUpdateManyWithoutUserNestedInput
+  friendsAsked?: Prisma.FriendshipUncheckedUpdateManyWithoutRequesterNestedInput
+  friendsReceived?: Prisma.FriendshipUncheckedUpdateManyWithoutAddresseeNestedInput
 }
 
 export type UserCreateWithoutQuotesInput = {
@@ -1972,6 +2094,8 @@ export type UserCreateWithoutQuotesInput = {
   sagas?: Prisma.SagaCreateNestedManyWithoutOwnerInput
   sagaPrefs?: Prisma.UserSagaCreateNestedManyWithoutUserInput
   bookSagas?: Prisma.UserBookSagaCreateNestedManyWithoutUserInput
+  friendsAsked?: Prisma.FriendshipCreateNestedManyWithoutRequesterInput
+  friendsReceived?: Prisma.FriendshipCreateNestedManyWithoutAddresseeInput
 }
 
 export type UserUncheckedCreateWithoutQuotesInput = {
@@ -1998,6 +2122,8 @@ export type UserUncheckedCreateWithoutQuotesInput = {
   sagas?: Prisma.SagaUncheckedCreateNestedManyWithoutOwnerInput
   sagaPrefs?: Prisma.UserSagaUncheckedCreateNestedManyWithoutUserInput
   bookSagas?: Prisma.UserBookSagaUncheckedCreateNestedManyWithoutUserInput
+  friendsAsked?: Prisma.FriendshipUncheckedCreateNestedManyWithoutRequesterInput
+  friendsReceived?: Prisma.FriendshipUncheckedCreateNestedManyWithoutAddresseeInput
 }
 
 export type UserCreateOrConnectWithoutQuotesInput = {
@@ -2040,6 +2166,8 @@ export type UserUpdateWithoutQuotesInput = {
   sagas?: Prisma.SagaUpdateManyWithoutOwnerNestedInput
   sagaPrefs?: Prisma.UserSagaUpdateManyWithoutUserNestedInput
   bookSagas?: Prisma.UserBookSagaUpdateManyWithoutUserNestedInput
+  friendsAsked?: Prisma.FriendshipUpdateManyWithoutRequesterNestedInput
+  friendsReceived?: Prisma.FriendshipUpdateManyWithoutAddresseeNestedInput
 }
 
 export type UserUncheckedUpdateWithoutQuotesInput = {
@@ -2066,6 +2194,8 @@ export type UserUncheckedUpdateWithoutQuotesInput = {
   sagas?: Prisma.SagaUncheckedUpdateManyWithoutOwnerNestedInput
   sagaPrefs?: Prisma.UserSagaUncheckedUpdateManyWithoutUserNestedInput
   bookSagas?: Prisma.UserBookSagaUncheckedUpdateManyWithoutUserNestedInput
+  friendsAsked?: Prisma.FriendshipUncheckedUpdateManyWithoutRequesterNestedInput
+  friendsReceived?: Prisma.FriendshipUncheckedUpdateManyWithoutAddresseeNestedInput
 }
 
 export type UserCreateWithoutChallengesInput = {
@@ -2092,6 +2222,8 @@ export type UserCreateWithoutChallengesInput = {
   sagas?: Prisma.SagaCreateNestedManyWithoutOwnerInput
   sagaPrefs?: Prisma.UserSagaCreateNestedManyWithoutUserInput
   bookSagas?: Prisma.UserBookSagaCreateNestedManyWithoutUserInput
+  friendsAsked?: Prisma.FriendshipCreateNestedManyWithoutRequesterInput
+  friendsReceived?: Prisma.FriendshipCreateNestedManyWithoutAddresseeInput
 }
 
 export type UserUncheckedCreateWithoutChallengesInput = {
@@ -2118,6 +2250,8 @@ export type UserUncheckedCreateWithoutChallengesInput = {
   sagas?: Prisma.SagaUncheckedCreateNestedManyWithoutOwnerInput
   sagaPrefs?: Prisma.UserSagaUncheckedCreateNestedManyWithoutUserInput
   bookSagas?: Prisma.UserBookSagaUncheckedCreateNestedManyWithoutUserInput
+  friendsAsked?: Prisma.FriendshipUncheckedCreateNestedManyWithoutRequesterInput
+  friendsReceived?: Prisma.FriendshipUncheckedCreateNestedManyWithoutAddresseeInput
 }
 
 export type UserCreateOrConnectWithoutChallengesInput = {
@@ -2160,6 +2294,8 @@ export type UserUpdateWithoutChallengesInput = {
   sagas?: Prisma.SagaUpdateManyWithoutOwnerNestedInput
   sagaPrefs?: Prisma.UserSagaUpdateManyWithoutUserNestedInput
   bookSagas?: Prisma.UserBookSagaUpdateManyWithoutUserNestedInput
+  friendsAsked?: Prisma.FriendshipUpdateManyWithoutRequesterNestedInput
+  friendsReceived?: Prisma.FriendshipUpdateManyWithoutAddresseeNestedInput
 }
 
 export type UserUncheckedUpdateWithoutChallengesInput = {
@@ -2186,6 +2322,8 @@ export type UserUncheckedUpdateWithoutChallengesInput = {
   sagas?: Prisma.SagaUncheckedUpdateManyWithoutOwnerNestedInput
   sagaPrefs?: Prisma.UserSagaUncheckedUpdateManyWithoutUserNestedInput
   bookSagas?: Prisma.UserBookSagaUncheckedUpdateManyWithoutUserNestedInput
+  friendsAsked?: Prisma.FriendshipUncheckedUpdateManyWithoutRequesterNestedInput
+  friendsReceived?: Prisma.FriendshipUncheckedUpdateManyWithoutAddresseeNestedInput
 }
 
 export type UserCreateWithoutImagesInput = {
@@ -2212,6 +2350,8 @@ export type UserCreateWithoutImagesInput = {
   sagas?: Prisma.SagaCreateNestedManyWithoutOwnerInput
   sagaPrefs?: Prisma.UserSagaCreateNestedManyWithoutUserInput
   bookSagas?: Prisma.UserBookSagaCreateNestedManyWithoutUserInput
+  friendsAsked?: Prisma.FriendshipCreateNestedManyWithoutRequesterInput
+  friendsReceived?: Prisma.FriendshipCreateNestedManyWithoutAddresseeInput
 }
 
 export type UserUncheckedCreateWithoutImagesInput = {
@@ -2238,6 +2378,8 @@ export type UserUncheckedCreateWithoutImagesInput = {
   sagas?: Prisma.SagaUncheckedCreateNestedManyWithoutOwnerInput
   sagaPrefs?: Prisma.UserSagaUncheckedCreateNestedManyWithoutUserInput
   bookSagas?: Prisma.UserBookSagaUncheckedCreateNestedManyWithoutUserInput
+  friendsAsked?: Prisma.FriendshipUncheckedCreateNestedManyWithoutRequesterInput
+  friendsReceived?: Prisma.FriendshipUncheckedCreateNestedManyWithoutAddresseeInput
 }
 
 export type UserCreateOrConnectWithoutImagesInput = {
@@ -2280,6 +2422,8 @@ export type UserUpdateWithoutImagesInput = {
   sagas?: Prisma.SagaUpdateManyWithoutOwnerNestedInput
   sagaPrefs?: Prisma.UserSagaUpdateManyWithoutUserNestedInput
   bookSagas?: Prisma.UserBookSagaUpdateManyWithoutUserNestedInput
+  friendsAsked?: Prisma.FriendshipUpdateManyWithoutRequesterNestedInput
+  friendsReceived?: Prisma.FriendshipUpdateManyWithoutAddresseeNestedInput
 }
 
 export type UserUncheckedUpdateWithoutImagesInput = {
@@ -2306,6 +2450,264 @@ export type UserUncheckedUpdateWithoutImagesInput = {
   sagas?: Prisma.SagaUncheckedUpdateManyWithoutOwnerNestedInput
   sagaPrefs?: Prisma.UserSagaUncheckedUpdateManyWithoutUserNestedInput
   bookSagas?: Prisma.UserBookSagaUncheckedUpdateManyWithoutUserNestedInput
+  friendsAsked?: Prisma.FriendshipUncheckedUpdateManyWithoutRequesterNestedInput
+  friendsReceived?: Prisma.FriendshipUncheckedUpdateManyWithoutAddresseeNestedInput
+}
+
+export type UserCreateWithoutFriendsAskedInput = {
+  id?: string
+  email: string
+  username: string
+  passwordHash: string
+  avatar?: runtime.Bytes | null
+  avatarMime?: string | null
+  avatarUpdatedAt?: Date | string | null
+  termsAcceptedAt?: Date | string | null
+  sagaEdit?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
+  resetTokens?: Prisma.PasswordResetTokenCreateNestedManyWithoutUserInput
+  books?: Prisma.UserBookCreateNestedManyWithoutUserInput
+  folders?: Prisma.FolderCreateNestedManyWithoutUserInput
+  readings?: Prisma.ReadingCreateNestedManyWithoutUserInput
+  reviews?: Prisma.ReviewCreateNestedManyWithoutUserInput
+  quotes?: Prisma.QuoteCreateNestedManyWithoutUserInput
+  challenges?: Prisma.ChallengeCreateNestedManyWithoutUserInput
+  images?: Prisma.ImageCreateNestedManyWithoutUserInput
+  manualBooks?: Prisma.BookCreateNestedManyWithoutCreatedByInput
+  sagas?: Prisma.SagaCreateNestedManyWithoutOwnerInput
+  sagaPrefs?: Prisma.UserSagaCreateNestedManyWithoutUserInput
+  bookSagas?: Prisma.UserBookSagaCreateNestedManyWithoutUserInput
+  friendsReceived?: Prisma.FriendshipCreateNestedManyWithoutAddresseeInput
+}
+
+export type UserUncheckedCreateWithoutFriendsAskedInput = {
+  id?: string
+  email: string
+  username: string
+  passwordHash: string
+  avatar?: runtime.Bytes | null
+  avatarMime?: string | null
+  avatarUpdatedAt?: Date | string | null
+  termsAcceptedAt?: Date | string | null
+  sagaEdit?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
+  resetTokens?: Prisma.PasswordResetTokenUncheckedCreateNestedManyWithoutUserInput
+  books?: Prisma.UserBookUncheckedCreateNestedManyWithoutUserInput
+  folders?: Prisma.FolderUncheckedCreateNestedManyWithoutUserInput
+  readings?: Prisma.ReadingUncheckedCreateNestedManyWithoutUserInput
+  reviews?: Prisma.ReviewUncheckedCreateNestedManyWithoutUserInput
+  quotes?: Prisma.QuoteUncheckedCreateNestedManyWithoutUserInput
+  challenges?: Prisma.ChallengeUncheckedCreateNestedManyWithoutUserInput
+  images?: Prisma.ImageUncheckedCreateNestedManyWithoutUserInput
+  manualBooks?: Prisma.BookUncheckedCreateNestedManyWithoutCreatedByInput
+  sagas?: Prisma.SagaUncheckedCreateNestedManyWithoutOwnerInput
+  sagaPrefs?: Prisma.UserSagaUncheckedCreateNestedManyWithoutUserInput
+  bookSagas?: Prisma.UserBookSagaUncheckedCreateNestedManyWithoutUserInput
+  friendsReceived?: Prisma.FriendshipUncheckedCreateNestedManyWithoutAddresseeInput
+}
+
+export type UserCreateOrConnectWithoutFriendsAskedInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutFriendsAskedInput, Prisma.UserUncheckedCreateWithoutFriendsAskedInput>
+}
+
+export type UserCreateWithoutFriendsReceivedInput = {
+  id?: string
+  email: string
+  username: string
+  passwordHash: string
+  avatar?: runtime.Bytes | null
+  avatarMime?: string | null
+  avatarUpdatedAt?: Date | string | null
+  termsAcceptedAt?: Date | string | null
+  sagaEdit?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
+  resetTokens?: Prisma.PasswordResetTokenCreateNestedManyWithoutUserInput
+  books?: Prisma.UserBookCreateNestedManyWithoutUserInput
+  folders?: Prisma.FolderCreateNestedManyWithoutUserInput
+  readings?: Prisma.ReadingCreateNestedManyWithoutUserInput
+  reviews?: Prisma.ReviewCreateNestedManyWithoutUserInput
+  quotes?: Prisma.QuoteCreateNestedManyWithoutUserInput
+  challenges?: Prisma.ChallengeCreateNestedManyWithoutUserInput
+  images?: Prisma.ImageCreateNestedManyWithoutUserInput
+  manualBooks?: Prisma.BookCreateNestedManyWithoutCreatedByInput
+  sagas?: Prisma.SagaCreateNestedManyWithoutOwnerInput
+  sagaPrefs?: Prisma.UserSagaCreateNestedManyWithoutUserInput
+  bookSagas?: Prisma.UserBookSagaCreateNestedManyWithoutUserInput
+  friendsAsked?: Prisma.FriendshipCreateNestedManyWithoutRequesterInput
+}
+
+export type UserUncheckedCreateWithoutFriendsReceivedInput = {
+  id?: string
+  email: string
+  username: string
+  passwordHash: string
+  avatar?: runtime.Bytes | null
+  avatarMime?: string | null
+  avatarUpdatedAt?: Date | string | null
+  termsAcceptedAt?: Date | string | null
+  sagaEdit?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
+  resetTokens?: Prisma.PasswordResetTokenUncheckedCreateNestedManyWithoutUserInput
+  books?: Prisma.UserBookUncheckedCreateNestedManyWithoutUserInput
+  folders?: Prisma.FolderUncheckedCreateNestedManyWithoutUserInput
+  readings?: Prisma.ReadingUncheckedCreateNestedManyWithoutUserInput
+  reviews?: Prisma.ReviewUncheckedCreateNestedManyWithoutUserInput
+  quotes?: Prisma.QuoteUncheckedCreateNestedManyWithoutUserInput
+  challenges?: Prisma.ChallengeUncheckedCreateNestedManyWithoutUserInput
+  images?: Prisma.ImageUncheckedCreateNestedManyWithoutUserInput
+  manualBooks?: Prisma.BookUncheckedCreateNestedManyWithoutCreatedByInput
+  sagas?: Prisma.SagaUncheckedCreateNestedManyWithoutOwnerInput
+  sagaPrefs?: Prisma.UserSagaUncheckedCreateNestedManyWithoutUserInput
+  bookSagas?: Prisma.UserBookSagaUncheckedCreateNestedManyWithoutUserInput
+  friendsAsked?: Prisma.FriendshipUncheckedCreateNestedManyWithoutRequesterInput
+}
+
+export type UserCreateOrConnectWithoutFriendsReceivedInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutFriendsReceivedInput, Prisma.UserUncheckedCreateWithoutFriendsReceivedInput>
+}
+
+export type UserUpsertWithoutFriendsAskedInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutFriendsAskedInput, Prisma.UserUncheckedUpdateWithoutFriendsAskedInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutFriendsAskedInput, Prisma.UserUncheckedCreateWithoutFriendsAskedInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutFriendsAskedInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutFriendsAskedInput, Prisma.UserUncheckedUpdateWithoutFriendsAskedInput>
+}
+
+export type UserUpdateWithoutFriendsAskedInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  avatar?: Prisma.NullableBytesFieldUpdateOperationsInput | runtime.Bytes | null
+  avatarMime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  avatarUpdatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  termsAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  sagaEdit?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
+  resetTokens?: Prisma.PasswordResetTokenUpdateManyWithoutUserNestedInput
+  books?: Prisma.UserBookUpdateManyWithoutUserNestedInput
+  folders?: Prisma.FolderUpdateManyWithoutUserNestedInput
+  readings?: Prisma.ReadingUpdateManyWithoutUserNestedInput
+  reviews?: Prisma.ReviewUpdateManyWithoutUserNestedInput
+  quotes?: Prisma.QuoteUpdateManyWithoutUserNestedInput
+  challenges?: Prisma.ChallengeUpdateManyWithoutUserNestedInput
+  images?: Prisma.ImageUpdateManyWithoutUserNestedInput
+  manualBooks?: Prisma.BookUpdateManyWithoutCreatedByNestedInput
+  sagas?: Prisma.SagaUpdateManyWithoutOwnerNestedInput
+  sagaPrefs?: Prisma.UserSagaUpdateManyWithoutUserNestedInput
+  bookSagas?: Prisma.UserBookSagaUpdateManyWithoutUserNestedInput
+  friendsReceived?: Prisma.FriendshipUpdateManyWithoutAddresseeNestedInput
+}
+
+export type UserUncheckedUpdateWithoutFriendsAskedInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  avatar?: Prisma.NullableBytesFieldUpdateOperationsInput | runtime.Bytes | null
+  avatarMime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  avatarUpdatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  termsAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  sagaEdit?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
+  resetTokens?: Prisma.PasswordResetTokenUncheckedUpdateManyWithoutUserNestedInput
+  books?: Prisma.UserBookUncheckedUpdateManyWithoutUserNestedInput
+  folders?: Prisma.FolderUncheckedUpdateManyWithoutUserNestedInput
+  readings?: Prisma.ReadingUncheckedUpdateManyWithoutUserNestedInput
+  reviews?: Prisma.ReviewUncheckedUpdateManyWithoutUserNestedInput
+  quotes?: Prisma.QuoteUncheckedUpdateManyWithoutUserNestedInput
+  challenges?: Prisma.ChallengeUncheckedUpdateManyWithoutUserNestedInput
+  images?: Prisma.ImageUncheckedUpdateManyWithoutUserNestedInput
+  manualBooks?: Prisma.BookUncheckedUpdateManyWithoutCreatedByNestedInput
+  sagas?: Prisma.SagaUncheckedUpdateManyWithoutOwnerNestedInput
+  sagaPrefs?: Prisma.UserSagaUncheckedUpdateManyWithoutUserNestedInput
+  bookSagas?: Prisma.UserBookSagaUncheckedUpdateManyWithoutUserNestedInput
+  friendsReceived?: Prisma.FriendshipUncheckedUpdateManyWithoutAddresseeNestedInput
+}
+
+export type UserUpsertWithoutFriendsReceivedInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutFriendsReceivedInput, Prisma.UserUncheckedUpdateWithoutFriendsReceivedInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutFriendsReceivedInput, Prisma.UserUncheckedCreateWithoutFriendsReceivedInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutFriendsReceivedInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutFriendsReceivedInput, Prisma.UserUncheckedUpdateWithoutFriendsReceivedInput>
+}
+
+export type UserUpdateWithoutFriendsReceivedInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  avatar?: Prisma.NullableBytesFieldUpdateOperationsInput | runtime.Bytes | null
+  avatarMime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  avatarUpdatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  termsAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  sagaEdit?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
+  resetTokens?: Prisma.PasswordResetTokenUpdateManyWithoutUserNestedInput
+  books?: Prisma.UserBookUpdateManyWithoutUserNestedInput
+  folders?: Prisma.FolderUpdateManyWithoutUserNestedInput
+  readings?: Prisma.ReadingUpdateManyWithoutUserNestedInput
+  reviews?: Prisma.ReviewUpdateManyWithoutUserNestedInput
+  quotes?: Prisma.QuoteUpdateManyWithoutUserNestedInput
+  challenges?: Prisma.ChallengeUpdateManyWithoutUserNestedInput
+  images?: Prisma.ImageUpdateManyWithoutUserNestedInput
+  manualBooks?: Prisma.BookUpdateManyWithoutCreatedByNestedInput
+  sagas?: Prisma.SagaUpdateManyWithoutOwnerNestedInput
+  sagaPrefs?: Prisma.UserSagaUpdateManyWithoutUserNestedInput
+  bookSagas?: Prisma.UserBookSagaUpdateManyWithoutUserNestedInput
+  friendsAsked?: Prisma.FriendshipUpdateManyWithoutRequesterNestedInput
+}
+
+export type UserUncheckedUpdateWithoutFriendsReceivedInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  avatar?: Prisma.NullableBytesFieldUpdateOperationsInput | runtime.Bytes | null
+  avatarMime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  avatarUpdatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  termsAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  sagaEdit?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
+  resetTokens?: Prisma.PasswordResetTokenUncheckedUpdateManyWithoutUserNestedInput
+  books?: Prisma.UserBookUncheckedUpdateManyWithoutUserNestedInput
+  folders?: Prisma.FolderUncheckedUpdateManyWithoutUserNestedInput
+  readings?: Prisma.ReadingUncheckedUpdateManyWithoutUserNestedInput
+  reviews?: Prisma.ReviewUncheckedUpdateManyWithoutUserNestedInput
+  quotes?: Prisma.QuoteUncheckedUpdateManyWithoutUserNestedInput
+  challenges?: Prisma.ChallengeUncheckedUpdateManyWithoutUserNestedInput
+  images?: Prisma.ImageUncheckedUpdateManyWithoutUserNestedInput
+  manualBooks?: Prisma.BookUncheckedUpdateManyWithoutCreatedByNestedInput
+  sagas?: Prisma.SagaUncheckedUpdateManyWithoutOwnerNestedInput
+  sagaPrefs?: Prisma.UserSagaUncheckedUpdateManyWithoutUserNestedInput
+  bookSagas?: Prisma.UserBookSagaUncheckedUpdateManyWithoutUserNestedInput
+  friendsAsked?: Prisma.FriendshipUncheckedUpdateManyWithoutRequesterNestedInput
 }
 
 
@@ -2327,6 +2729,8 @@ export type UserCountOutputType = {
   sagas: number
   sagaPrefs: number
   bookSagas: number
+  friendsAsked: number
+  friendsReceived: number
 }
 
 export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -2343,6 +2747,8 @@ export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.I
   sagas?: boolean | UserCountOutputTypeCountSagasArgs
   sagaPrefs?: boolean | UserCountOutputTypeCountSagaPrefsArgs
   bookSagas?: boolean | UserCountOutputTypeCountBookSagasArgs
+  friendsAsked?: boolean | UserCountOutputTypeCountFriendsAskedArgs
+  friendsReceived?: boolean | UserCountOutputTypeCountFriendsReceivedArgs
 }
 
 /**
@@ -2446,6 +2852,20 @@ export type UserCountOutputTypeCountBookSagasArgs<ExtArgs extends runtime.Types.
   where?: Prisma.UserBookSagaWhereInput
 }
 
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountFriendsAskedArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.FriendshipWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountFriendsReceivedArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.FriendshipWhereInput
+}
+
 
 export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -2472,6 +2892,8 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   sagas?: boolean | Prisma.User$sagasArgs<ExtArgs>
   sagaPrefs?: boolean | Prisma.User$sagaPrefsArgs<ExtArgs>
   bookSagas?: boolean | Prisma.User$bookSagasArgs<ExtArgs>
+  friendsAsked?: boolean | Prisma.User$friendsAskedArgs<ExtArgs>
+  friendsReceived?: boolean | Prisma.User$friendsReceivedArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["user"]>
 
@@ -2532,6 +2954,8 @@ export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   sagas?: boolean | Prisma.User$sagasArgs<ExtArgs>
   sagaPrefs?: boolean | Prisma.User$sagaPrefsArgs<ExtArgs>
   bookSagas?: boolean | Prisma.User$bookSagasArgs<ExtArgs>
+  friendsAsked?: boolean | Prisma.User$friendsAskedArgs<ExtArgs>
+  friendsReceived?: boolean | Prisma.User$friendsReceivedArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type UserIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
@@ -2553,6 +2977,8 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     sagas: Prisma.$SagaPayload<ExtArgs>[]
     sagaPrefs: Prisma.$UserSagaPayload<ExtArgs>[]
     bookSagas: Prisma.$UserBookSagaPayload<ExtArgs>[]
+    friendsAsked: Prisma.$FriendshipPayload<ExtArgs>[]
+    friendsReceived: Prisma.$FriendshipPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -2979,6 +3405,8 @@ export interface Prisma__UserClient<T, Null = never, ExtArgs extends runtime.Typ
   sagas<T extends Prisma.User$sagasArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$sagasArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$SagaPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   sagaPrefs<T extends Prisma.User$sagaPrefsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$sagaPrefsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$UserSagaPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   bookSagas<T extends Prisma.User$bookSagasArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$bookSagasArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$UserBookSagaPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  friendsAsked<T extends Prisma.User$friendsAskedArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$friendsAskedArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$FriendshipPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  friendsReceived<T extends Prisma.User$friendsReceivedArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$friendsReceivedArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$FriendshipPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -3716,6 +4144,54 @@ export type User$bookSagasArgs<ExtArgs extends runtime.Types.Extensions.Internal
   take?: number
   skip?: number
   distinct?: Prisma.UserBookSagaScalarFieldEnum | Prisma.UserBookSagaScalarFieldEnum[]
+}
+
+/**
+ * User.friendsAsked
+ */
+export type User$friendsAskedArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Friendship
+   */
+  select?: Prisma.FriendshipSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Friendship
+   */
+  omit?: Prisma.FriendshipOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.FriendshipInclude<ExtArgs> | null
+  where?: Prisma.FriendshipWhereInput
+  orderBy?: Prisma.FriendshipOrderByWithRelationInput | Prisma.FriendshipOrderByWithRelationInput[]
+  cursor?: Prisma.FriendshipWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.FriendshipScalarFieldEnum | Prisma.FriendshipScalarFieldEnum[]
+}
+
+/**
+ * User.friendsReceived
+ */
+export type User$friendsReceivedArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Friendship
+   */
+  select?: Prisma.FriendshipSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Friendship
+   */
+  omit?: Prisma.FriendshipOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.FriendshipInclude<ExtArgs> | null
+  where?: Prisma.FriendshipWhereInput
+  orderBy?: Prisma.FriendshipOrderByWithRelationInput | Prisma.FriendshipOrderByWithRelationInput[]
+  cursor?: Prisma.FriendshipWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.FriendshipScalarFieldEnum | Prisma.FriendshipScalarFieldEnum[]
 }
 
 /**

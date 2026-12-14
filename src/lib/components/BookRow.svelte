@@ -10,7 +10,8 @@
 	type Props = {
 		book: BookSummary & { rating?: number | null };
 		entry: Entry | null;
-		onedit: () => void;
+		/** Absent : lecture seule (bibliothèque d'un ami) */
+		onedit?: () => void;
 	};
 	let { book, entry, onedit }: Props = $props();
 </script>
@@ -26,7 +27,9 @@
 			{#if book.rating}<Stars value={book.rating} size={12} />{/if}
 		</span>
 	</a>
-	{#if entry?.status}
+	{#if !onedit}
+		{#if entry?.status}<StatusPill status={entry.status} small />{/if}
+	{:else if entry?.status}
 		<button class="pill-btn" type="button" onclick={onedit} aria-label="Modifier"
 			><StatusPill status={entry.status} small /></button
 		>

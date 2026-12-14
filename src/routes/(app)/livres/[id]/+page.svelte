@@ -25,6 +25,9 @@
 	import ReadingSheet from '$lib/components/ReadingSheet.svelte';
 	import ReviewSheet from '$lib/components/ReviewSheet.svelte';
 	import Stars from '$lib/components/Stars.svelte';
+	import Avatar from '$lib/components/Avatar.svelte';
+	import StatusPill from '$lib/components/StatusPill.svelte';
+	import { avatarUrl } from '$lib/friends';
 	import {
 		formatRating,
 		formatSpan,
@@ -35,6 +38,10 @@
 	import type { PageProps } from './$types';
 
 	let { data }: PageProps = $props();
+
+	// « Chez mes amis » : replié au-delà de 4 amis (lisible même avec beaucoup d'amis)
+	const FRIENDS_SHOWN = 4;
+	let friendsAll = $state(false);
 
 	let entry = $state<Entry | null>(null);
 	let adding = $state<BookSummary | null>(null);
@@ -354,6 +361,39 @@
 					</div>
 				{/each}
 			</div>
+		{/if}
+	{/await}
+
+	{#await data.friends then friends}
+		{#if friends.length}
+			<div class="section-head">
+				<h2>Chez mes amis <small class="count" style="display:inline">{friends.length}</small></h2>
+			</div>
+			{#each friendsAll ? friends : friends.slice(0, FRIENDS_SHOWN) as fr (fr.username)}
+				<a class="friend-book" href={resolve(`/u/${fr.username}`)}>
+					<span class="person-avatar"
+						><Avatar username={fr.username} version={fr.avatarVersion} url={avatarUrl(fr)} /></span
+					>
+					<span class="friend-book-txt">
+						<span class="friend-book-head">
+							<b>{fr.username}</b>
+							{#if fr.status}<StatusPill status={fr.status} small />{:else if fr.wishlist}<small
+									class="friend-wish"><Icon name="heart" fill />Wishlist</small
+								>{:else if fr.owned}<small class="friend-wish">Possédé</small>{/if}
+						</span>
+						{#if fr.rating}<span class="review-stars"
+								><Stars value={fr.rating} size={13} /><small>{formatRating(fr.rating)}/5</small
+								></span
+							>{/if}
+						{#if fr.review}<p>{fr.review}</p>{/if}
+					</span>
+				</a>
+			{/each}
+			{#if friends.length > FRIENDS_SHOWN}
+				<button class="more-link" type="button" onclick={() => (friendsAll = !friendsAll)}
+					>{friendsAll ? 'Réduire' : `Voir les ${friends.length}`}</button
+				>
+			{/if}
 		{/if}
 	{/await}
 

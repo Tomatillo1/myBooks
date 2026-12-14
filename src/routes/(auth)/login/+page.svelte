@@ -8,6 +8,12 @@
 
 	let { data, form }: PageProps = $props();
 	let busy = $state(false);
+	// Lien d'invitation : garder la destination si on crée un compte
+	const nextQs = $derived(
+		page.url.searchParams.has('next')
+			? `?next=${encodeURIComponent(page.url.searchParams.get('next') ?? '')}`
+			: ''
+	);
 </script>
 
 <svelte:head><title>Connexion · myBooks</title></svelte:head>
@@ -58,5 +64,6 @@
 	<button class="btn btn-primary" type="submit" disabled={busy}>Se connecter</button>
 </form>
 <p class="auth-foot">
-	Pas encore de compte ? <a class="link" href={resolve('/register')}>Créer un compte</a>
+	Pas encore de compte ? <!-- eslint-disable-next-line svelte/no-navigation-without-resolve -- chemin résolu + lien d'invitation -->
+	<a class="link" href={resolve('/register') + nextQs}>Créer un compte</a>
 </p>
