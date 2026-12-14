@@ -19,6 +19,6 @@
 <div class="screen">
 	{@render children()}
 	<Toast />
-	<NavBar notifications={data.friendRequests} />
+	<NavBar notifications={data.friendRequests + data.newRecos} />
 	<FinishSheet />
 </div>

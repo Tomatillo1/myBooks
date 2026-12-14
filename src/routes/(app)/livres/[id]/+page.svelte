@@ -26,6 +26,7 @@
 	import ReviewSheet from '$lib/components/ReviewSheet.svelte';
 	import Stars from '$lib/components/Stars.svelte';
 	import Avatar from '$lib/components/Avatar.svelte';
+	import RecommendSheet from '$lib/components/RecommendSheet.svelte';
 	import StatusPill from '$lib/components/StatusPill.svelte';
 	import { avatarUrl } from '$lib/friends';
 	import {
@@ -42,6 +43,7 @@
 	// « Chez mes amis » : replié au-delà de 4 amis (lisible même avec beaucoup d'amis)
 	const FRIENDS_SHOWN = 4;
 	let friendsAll = $state(false);
+	let recoOpen = $state(false);
 
 	let entry = $state<Entry | null>(null);
 	let adding = $state<BookSummary | null>(null);
@@ -368,6 +370,7 @@
 		{#if friends.length}
 			<div class="section-head">
 				<h2>Chez mes amis <small class="count" style="display:inline">{friends.length}</small></h2>
+				<button type="button" onclick={() => (recoOpen = true)}>Recommander</button>
 			</div>
 			{#each friendsAll ? friends : friends.slice(0, FRIENDS_SHOWN) as fr (fr.username)}
 				<a class="friend-book" href={resolve(`/u/${fr.username}`)}>
@@ -464,8 +467,12 @@
 		<button type="button" onclick={share}
 			><span>Partager le lien</span><Icon name="paper-plane" /></button
 		>
-		<button type="button" disabled title="Étape 6"
-			><span style="opacity:.5">Recommander à un ami · étape 6</span><Icon name="users" /></button
+		<button
+			type="button"
+			onclick={() => {
+				menu = false;
+				recoOpen = true;
+			}}><span>Recommander à un ami</span><Icon name="users" /></button
 		>
 		{#if entry}
 			<button
@@ -503,6 +510,8 @@
 		>
 	</div>
 </Sheet>
+
+<RecommendSheet open={recoOpen} bookId={b.id} title={b.title} onclose={() => (recoOpen = false)} />
 
 <SagaSheet sagaId={sagaOpen} onclose={() => (sagaOpen = null)} onadded={refreshSaga} />
 <BookSagaSheet

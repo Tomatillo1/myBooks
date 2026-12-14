@@ -203,6 +203,13 @@ export function safeNext(next: string | null): string {
 		: '/';
 }
 
+/** Recommander un livre à des amis. */
+export const recommendSchema = z.object({
+	usernames: z.array(z.string().regex(USERNAME_RE)).min(1, 'Choisis au moins un ami').max(50),
+	message: z.string().max(300, '300 caractères maximum').nullable().optional()
+});
+export const recoActionSchema = z.object({ action: z.enum(['wishlist', 'hide', 'restore']) });
+
 /** Amis : action sur un pseudo. */
 export const friendActionSchema = z.object({
 	username: z.string().regex(USERNAME_RE),

@@ -18,6 +18,7 @@ import { ownFolderIds } from './folders';
 import { readingExtras, syncReadings } from './reading';
 import type { Prisma } from '../../../../generated/client';
 import { myLinksSql } from './saga-links';
+import { onEntrySaved } from './activity';
 
 export type LibraryBook = BookSummary &
 	Entry & {
@@ -299,6 +300,7 @@ export async function saveEntry(
 		await prisma.userBook.deleteMany({ where: { userId, bookId } });
 		await syncReadings(userId, bookId, before?.status ?? null, null);
 		if (before) await refreshManualSaga(bookId);
+		await onEntrySaved(userId, bookId, before, null);
 		return null;
 	}
 	if (!(await ensureBook(bookId)))
@@ -321,6 +323,7 @@ export async function saveEntry(
 	});
 	await syncReadings(userId, bookId, before?.status ?? null, e.status);
 	if (!before) await refreshManualSaga(bookId);
+	await onEntrySaved(userId, bookId, before, e);
 	return e;
 }
 

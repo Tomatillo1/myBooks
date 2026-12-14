@@ -137,6 +137,16 @@
 			</a>
 		{/if}
 
+		<a class="common-banner" href={resolve(`/u/${p.username}/commun`)}>
+			<Icon name="books" />
+			<span
+				><b>{formatBooks(data.common)} en commun</b><small
+					>{data.common ? 'Compare vos notes' : 'Pas encore de livre en commun'}</small
+				></span
+			>
+			<Icon name="chev" class="chev" />
+		</a>
+
 		{#if pr.reading.length}
 			<div class="section-head"><h2>En ce moment</h2></div>
 			<div class="rail">

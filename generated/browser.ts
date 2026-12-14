@@ -119,3 +119,13 @@ export type Image = Prisma.ImageModel
  * Une ligne par paire : la demande de requester à addressee (retirer un ami = supprimer la ligne).
  */
 export type Friendship = Prisma.FriendshipModel
+/**
+ * Model Activity
+ * 
+ */
+export type Activity = Prisma.ActivityModel
+/**
+ * Model Recommendation
+ * 
+ */
+export type Recommendation = Prisma.RecommendationModel

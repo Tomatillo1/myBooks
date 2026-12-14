@@ -1,6 +1,7 @@
 import { error, redirect } from '@sveltejs/kit';
 import { DomainError } from '$lib/server/errors';
 import { friendProfile, personOf } from '$lib/server/services/friends';
+import { commonCount } from '$lib/server/services/social';
 import { USERNAME_RE } from '$lib/server/validation';
 import type { PageServerLoad } from './$types';
 
@@ -12,7 +13,11 @@ export const load: PageServerLoad = async ({ params, locals }) => {
 		const p = await personOf(me, params.pseudo);
 		if (p.relation === 'self') redirect(303, '/profil');
 		const { id, ...rest } = p;
-		return { ...rest, profile: p.relation === 'friends' ? await friendProfile(id) : null };
+		const friends = p.relation === 'friends';
+		const [profile, common] = friends
+			? await Promise.all([friendProfile(id), commonCount(me, id)])
+			: [null, 0];
+		return { ...rest, profile, common };
 	} catch (e) {
 		if (e instanceof DomainError) error(e.status, e.message);
 		throw e;

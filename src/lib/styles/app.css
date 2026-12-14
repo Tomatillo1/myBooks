@@ -4864,3 +4864,228 @@
 		margin-bottom: 10px;
 	}
 }
+
+@layer components {
+	/* Livres en commun */
+	.common-banner {
+		display: flex;
+		align-items: center;
+		gap: 12px;
+		margin-top: 14px;
+		padding: 14px 16px;
+		border-radius: var(--radius-md);
+		background: var(--surface);
+		color: inherit;
+	}
+	.common-banner > .ico:first-child {
+		color: var(--gold);
+		width: 24px;
+		height: 24px;
+	}
+	.common-banner span {
+		flex: 1;
+		display: flex;
+		flex-direction: column;
+	}
+	.common-banner b {
+		font-size: 15.5px;
+	}
+	.common-banner small {
+		font-size: 13px;
+		color: var(--text-muted);
+	}
+	.common-banner .chev {
+		color: var(--text-muted);
+	}
+	.common-row {
+		display: flex;
+		align-items: center;
+		gap: 12px;
+		padding: 10px 0;
+		border-bottom: 1px solid var(--border);
+		color: inherit;
+	}
+	.common-txt {
+		flex: 1;
+		min-width: 0;
+		display: flex;
+		flex-direction: column;
+	}
+	.common-txt b {
+		font-size: 14.5px;
+		font-weight: 600;
+		overflow: hidden;
+		text-overflow: ellipsis;
+		white-space: nowrap;
+	}
+	.common-txt small {
+		font-size: 12.5px;
+		color: var(--text-muted);
+	}
+	.common-notes {
+		flex: none;
+		display: flex;
+		gap: 10px;
+	}
+	.common-side {
+		width: 62px;
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		gap: 2px;
+		text-align: center;
+	}
+	.common-side > small {
+		max-width: 62px;
+		overflow: hidden;
+		text-overflow: ellipsis;
+		white-space: nowrap;
+		font-size: 11px;
+		color: var(--text-muted);
+	}
+	.common-rating {
+		display: inline-flex;
+		align-items: center;
+		gap: 3px;
+		font-size: 14px;
+		color: var(--gold);
+	}
+	.common-rating .ico {
+		width: 13px;
+		height: 13px;
+	}
+}
+
+@layer components {
+	/* Fil d'activité et recommandations */
+	.tab {
+		position: relative;
+	}
+	.tab-dot {
+		position: absolute;
+		top: 0;
+		right: -9px;
+		width: 7px;
+		height: 7px;
+		border-radius: 50%;
+		background: var(--danger);
+	}
+	.feed {
+		margin-top: 6px;
+	}
+	.feed-item {
+		display: flex;
+		gap: 12px;
+		padding: 14px 0;
+		border-bottom: 1px solid var(--border);
+	}
+	.feed-item > .person-avatar {
+		width: 40px;
+		height: 40px;
+		font-size: 15px;
+	}
+	.feed-body {
+		flex: 1;
+		min-width: 0;
+	}
+	.feed-line {
+		font-size: 14.5px;
+		line-height: 1.35;
+		color: var(--text);
+	}
+	.feed-line a {
+		color: inherit;
+	}
+	.feed-line small {
+		font-size: 12.5px;
+		color: var(--text-muted);
+	}
+	.feed-body .book-row {
+		margin-top: 6px;
+	}
+	.feed-review {
+		margin-top: 4px;
+		padding-left: 10px;
+		border-left: 2px solid var(--gold);
+		font-size: 14px;
+		font-style: italic;
+		line-height: 1.45;
+		color: var(--text);
+		display: -webkit-box;
+		-webkit-line-clamp: 4;
+		line-clamp: 4;
+		-webkit-box-orient: vertical;
+		overflow: hidden;
+		white-space: pre-line;
+	}
+	.feed-rail {
+		margin-top: 8px;
+	}
+	.reco-card {
+		padding: 14px 0;
+		border-bottom: 1px solid var(--border);
+	}
+	.reco-card.dim {
+		opacity: 0.6;
+	}
+	.reco-card .book-row {
+		margin-top: 6px;
+	}
+	.reco-actions {
+		display: flex;
+		align-items: center;
+		gap: 8px;
+		margin-top: 10px;
+	}
+	.reco-state {
+		display: inline-flex;
+		align-items: center;
+		gap: 5px;
+		font-size: 13.5px;
+		font-weight: 600;
+		color: var(--gold);
+	}
+	.feed-line .reco-state {
+		margin-left: 6px;
+		font-size: 12.5px;
+	}
+	.reco-state .ico {
+		width: 15px;
+		height: 15px;
+		color: var(--danger);
+	}
+	.reco-state.muted {
+		color: var(--text-muted);
+	}
+	/* Feuille « Recommander » */
+	.sheet-sub {
+		margin: -6px 0 10px;
+		font-size: 14px;
+		color: var(--text-muted);
+	}
+	.reco-pick {
+		max-height: 300px;
+		overflow-y: auto;
+	}
+	.reco-friend {
+		display: flex;
+		align-items: center;
+		gap: 12px;
+		width: 100%;
+		padding: 8px 0;
+		background: none;
+		text-align: left;
+		color: inherit;
+	}
+	.reco-friend .person-txt {
+		flex: 1;
+	}
+	.reco-friend > .ico {
+		width: 24px;
+		height: 24px;
+		color: var(--text-muted);
+	}
+	.reco-friend.on > .ico {
+		color: var(--gold);
+	}
+}

@@ -46,6 +46,9 @@ model User {
   bookSagas       UserBookSaga[]
   friendsAsked    Friendship[]         @relation("requester")
   friendsReceived Friendship[]         @relation("addressee")
+  activities      Activity[]
+  recoSent        Recommendation[]     @relation("recoFrom")
+  recoReceived    Recommendation[]     @relation("recoTo")
 }
 
 // ==============================
@@ -124,12 +127,14 @@ model Book {
   createdAt     DateTime @default(now())
   updatedAt     DateTime @updatedAt
 
-  createdBy User?          @relation(fields: [createdById], references: [id], onDelete: SetNull)
-  entries   UserBook[]
-  readings  Reading[]
-  reviews   Review[]
-  quotes    Quote[]
-  userSagas UserBookSaga[]
+  createdBy  User?            @relation(fields: [createdById], references: [id], onDelete: SetNull)
+  entries    UserBook[]
+  readings   Reading[]
+  reviews    Review[]
+  quotes     Quote[]
+  userSagas  UserBookSaga[]
+  activities Activity[]
+  recos      Recommendation[]
 
   @@index([isbn13])
 }
@@ -402,4 +407,53 @@ model Friendship {
 
   @@id([requesterId, addresseeId])
   @@index([addresseeId, status])
+}
+
+/// Fil d'activité des amis (écrit au moment de l'action ; l'import Babelio n'en crée pas).
+enum ActivityKind {
+  ADDED
+  STARTED
+  FINISHED
+  REVIEWED
+}
+
+model Activity {
+  id        String       @id @default(cuid())
+  userId    String
+  bookId    String
+  kind      ActivityKind
+  createdAt DateTime     @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  book Book @relation(fields: [bookId], references: [id], onDelete: Cascade)
+
+  @@index([userId, createdAt])
+  @@index([userId, bookId])
+}
+
+/// Recommandation d'un livre à un ami. NEW : à voir ; ADDED : ajoutée à ma wishlist ; HIDDEN : ignorée (gardée dans l'historique).
+enum RecoStatus {
+  NEW
+  ADDED
+  HIDDEN
+}
+
+model Recommendation {
+  id        String     @id @default(cuid())
+  fromId    String
+  toId      String
+  bookId    String
+  message   String?
+  status    RecoStatus @default(NEW)
+  /// Vue dans l'onglet Recommandations (pastille)
+  seenAt    DateTime?
+  createdAt DateTime   @default(now())
+  updatedAt DateTime   @updatedAt
+
+  from User @relation("recoFrom", fields: [fromId], references: [id], onDelete: Cascade)
+  to   User @relation("recoTo", fields: [toId], references: [id], onDelete: Cascade)
+  book Book @relation(fields: [bookId], references: [id], onDelete: Cascade)
+
+  @@unique([fromId, toId, bookId])
+  @@index([toId, createdAt])
 }

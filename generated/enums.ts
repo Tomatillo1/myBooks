@@ -43,3 +43,22 @@ export const FriendStatus = {
 } as const
 
 export type FriendStatus = (typeof FriendStatus)[keyof typeof FriendStatus]
+
+
+export const ActivityKind = {
+  ADDED: 'ADDED',
+  STARTED: 'STARTED',
+  FINISHED: 'FINISHED',
+  REVIEWED: 'REVIEWED'
+} as const
+
+export type ActivityKind = (typeof ActivityKind)[keyof typeof ActivityKind]
+
+
+export const RecoStatus = {
+  NEW: 'NEW',
+  ADDED: 'ADDED',
+  HIDDEN: 'HIDDEN'
+} as const
+
+export type RecoStatus = (typeof RecoStatus)[keyof typeof RecoStatus]
