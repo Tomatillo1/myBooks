@@ -6,7 +6,14 @@ import type { PageServerLoad } from './$types';
 export const load: PageServerLoad = async ({ locals, url }) => {
 	const me = locals.user!.id;
 	const [people, f, r] = await Promise.all([friendsPage(me), feed(me, null), recos(me)]);
-	const tab = url.searchParams.get('onglet');
+	// Sans « ?onglet= » : on ouvre là où la pastille nous appelle (demande, puis recommandation), sinon le fil
+	const tab =
+		url.searchParams.get('onglet') ??
+		(people.received.length
+			? 'amis'
+			: r.received.some((x) => !x.seen && x.status === 'NEW')
+				? 'recos'
+				: 'fil');
 	return {
 		...people,
 		feed: f,

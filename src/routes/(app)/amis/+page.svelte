@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { invalidateAll } from '$app/navigation';
 	import { resolve } from '$app/paths';
-	import { untrack } from 'svelte';
+	import { onMount, untrack } from 'svelte';
 	import type { BookSummary, Entry } from '$lib/books';
 	import {
 		avatarUrl,
@@ -74,6 +74,10 @@
 		await fetch('/amis/recos/vu', { method: 'POST' });
 		await invalidateAll();
 	}
+	// Arrivé directement sur les recommandations : elles sont vues
+	onMount(() => {
+		if (tab === 'recos') openRecos();
+	});
 	async function recoDo(r: RecoItem, action: 'wishlist' | 'hide' | 'restore') {
 		busy = r.id;
 		try {
