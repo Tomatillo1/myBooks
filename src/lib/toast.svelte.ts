@@ -2,6 +2,8 @@ export type ToastData = {
 	id: number;
 	title: string;
 	sub?: string;
+	/** Erreur : icône rouge (« wifi » barré si `offline`) au lieu de la coche verte. */
+	tone?: 'error' | 'offline';
 	action?: { label: string; run: () => void };
 };
 

@@ -86,7 +86,11 @@
 			onadded?.();
 			onclose();
 		} catch {
-			showToast({ title: 'Échec de l’ajout', sub: 'Vérifie ta connexion et réessaie.' });
+			showToast({
+				tone: 'error',
+				title: 'Échec de l’ajout',
+				sub: 'Vérifie ta connexion et réessaie.'
+			});
 		} finally {
 			busy = false;
 		}

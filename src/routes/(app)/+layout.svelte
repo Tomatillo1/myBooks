@@ -57,7 +57,11 @@
 			if (!el) return;
 			e.preventDefault();
 			e.stopPropagation();
-			showToast({ title: 'Pas de connexion', sub: 'Cette action a besoin d’internet' });
+			showToast({
+				title: 'Pas de connexion',
+				sub: 'Cette action a besoin d’internet',
+				tone: 'offline'
+			});
 		};
 		document.addEventListener('click', block, true);
 		return () => document.removeEventListener('click', block, true);

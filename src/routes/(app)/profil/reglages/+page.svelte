@@ -72,7 +72,7 @@
 			await invalidateAll();
 		} catch {
 			sagaEdit = !on;
-			showToast({ title: 'Erreur, réessaie' });
+			showToast({ tone: 'error', title: 'Erreur, réessaie' });
 		} finally {
 			prefBusy = false;
 		}

@@ -215,14 +215,6 @@
 				</div>
 			{/each}
 		{/if}
-		<div class="soon" style="margin-top:22px">
-			<Icon name="users" />
-			<div>
-				<b>Recommandés par tes amis · Ils lisent en ce moment</b>
-				<p>Les suggestions de tes amis apparaîtront ici.</p>
-				<span class="step">Étape 6</span>
-			</div>
-		</div>
 	{:else if data.result}
 		<p class="corrected">
 			{#if pending}<span class="searching">Recherche…</span>

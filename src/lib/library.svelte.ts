@@ -66,7 +66,11 @@ export async function saveWithUndo(
 			});
 		return true;
 	} catch {
-		showToast({ title: 'Échec de l’enregistrement', sub: 'Vérifie ta connexion et réessaie.' });
+		showToast({
+			tone: 'error',
+			title: 'Échec de l’enregistrement',
+			sub: 'Vérifie ta connexion et réessaie.'
+		});
 		return false;
 	}
 }

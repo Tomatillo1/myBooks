@@ -176,7 +176,7 @@
 			if (hit) current = hit;
 			else unknown = isbn;
 		} catch (e) {
-			showToast({ title: 'Recherche impossible', sub: (e as Error).message });
+			showToast({ tone: 'error', title: 'Recherche impossible', sub: (e as Error).message });
 			paused = false;
 		} finally {
 			looking = false;
@@ -264,7 +264,7 @@
 			last = null;
 			if (!items.length) recap = false;
 		} catch (e) {
-			showToast({ title: 'Échec de l’enregistrement', sub: (e as Error).message });
+			showToast({ tone: 'error', title: 'Échec de l’enregistrement', sub: (e as Error).message });
 		} finally {
 			saving = false;
 		}

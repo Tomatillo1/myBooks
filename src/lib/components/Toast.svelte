@@ -12,8 +12,16 @@
 
 {#if toast.current}
 	{#key toast.current.id}
-		<div class="toast" role="status" aria-live="polite">
-			<span class="toast-ico"><Icon name="check" /></span>
+		<div class="toast" class:error={toast.current.tone} role="status" aria-live="polite">
+			<span class="toast-ico"
+				><Icon
+					name={toast.current.tone === 'offline'
+						? 'wifi-off'
+						: toast.current.tone
+							? 'warning'
+							: 'check'}
+				/></span
+			>
 			<span class="toast-txt"
 				><b>{toast.current.title}</b>{#if toast.current.sub}<span>{toast.current.sub}</span
 					>{/if}</span

@@ -107,9 +107,9 @@
 		--sheet-bg: var(--night-surface);
 		--sheet-border: 0 solid transparent;
 		--scrim: rgba(5, 8, 14, 0.6);
-		--toast-bg: var(--cream);
-		--toast-text: var(--night);
-		--toast-action: #8a6a1f;
+		--toast-bg: var(--night-soft);
+		--toast-text: var(--cream);
+		--toast-action: var(--gold);
 		--skel-a: var(--night-surface);
 		--skel-b: var(--night-soft);
 
@@ -1420,9 +1420,10 @@
 		padding: 12px 10px 14px 14px;
 		overflow: hidden;
 		border-radius: var(--radius-md);
+		border: 1px solid var(--border-strong);
 		background: var(--toast-bg);
 		color: var(--toast-text);
-		box-shadow: 0 16px 30px -12px rgba(0, 0, 0, 0.5);
+		box-shadow: 0 16px 30px -12px rgba(0, 0, 0, 0.7);
 		animation: toastIn 0.7s var(--ease-bounce) 0.4s backwards;
 	}
 	.toast-ico {
@@ -1451,7 +1452,15 @@
 		font-size: 14px;
 	}
 	.toast-txt span {
-		opacity: 0.75;
+		color: var(--text-muted);
+	}
+	/* Erreur / pas de connexion : icône rouge, pas de coche verte */
+	.toast.error .toast-ico {
+		background: rgba(224, 100, 90, 0.16);
+		color: var(--danger);
+	}
+	.toast.error .toast-ico .ico {
+		stroke-width: 2;
 	}
 	.toast button {
 		padding: 8px 10px;

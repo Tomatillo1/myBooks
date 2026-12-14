@@ -49,7 +49,11 @@
 			showToast({ title: 'Dossier supprimé', sub: f.name });
 			await goto(resolve('/'), { invalidateAll: true });
 		} catch {
-			showToast({ title: 'Échec de la suppression', sub: 'Réessaie dans un instant.' });
+			showToast({
+				tone: 'error',
+				title: 'Échec de la suppression',
+				sub: 'Réessaie dans un instant.'
+			});
 		} finally {
 			busy = false;
 			confirmDelete = false;

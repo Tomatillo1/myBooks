@@ -25,7 +25,7 @@
 			onclose();
 			await invalidateAll();
 		} catch (x) {
-			showToast({ title: 'Échec de l’enregistrement', sub: (x as Error).message });
+			showToast({ tone: 'error', title: 'Échec de l’enregistrement', sub: (x as Error).message });
 		} finally {
 			busy = false;
 		}
