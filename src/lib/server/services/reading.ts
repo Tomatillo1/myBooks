@@ -327,7 +327,7 @@ export async function setChallenge(userId: string, year: number, goal: number | 
 }
 
 /** Livres finis dans l'année (relectures comprises). */
-async function readCount(userId: string, year: number) {
+export async function readCount(userId: string, year: number) {
 	return prisma.reading.count({
 		where: {
 			userId,

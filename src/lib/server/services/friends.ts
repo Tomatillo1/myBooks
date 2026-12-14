@@ -12,7 +12,7 @@ import type { Friend, FriendOfBook, FriendReview, Person, PersonRow, Relation } 
 import { prisma } from '$lib/server/prisma';
 import { DomainError } from '$lib/server/errors';
 import { listFolders } from './folders';
-import { challengeOf } from './reading';
+import { challengeOf, readCount } from './reading';
 
 const PERSON = { id: true, username: true, avatarUpdatedAt: true, createdAt: true } as const;
 type UserRow = { id: string; username: string; avatarUpdatedAt: Date | null; createdAt: Date };
@@ -230,37 +230,58 @@ export async function friendIdOf(me: string, username: string): Promise<string> 
 
 /** Profil d'un ami : chiffres, en cours, wishlist, dossiers « Amis », derniers avis visibles. */
 export async function friendProfile(friendId: string) {
-	const [total, challenge, reading, wishCount, wishlist, folders, reviews] = await Promise.all([
-		prisma.userBook.count({ where: { userId: friendId } }),
-		challengeOf(friendId),
-		prisma.userBook.findMany({
-			where: { userId: friendId, status: 'EN_COURS' },
-			orderBy: { statusChangedAt: 'desc' },
-			take: 10,
-			select: { book: { select: BOOK } }
-		}),
-		prisma.userBook.count({ where: { userId: friendId, wishlist: true } }),
-		prisma.userBook.findMany({
-			where: { userId: friendId, wishlist: true },
-			orderBy: { addedAt: 'desc' },
-			take: 12,
-			select: { book: { select: BOOK } }
-		}),
-		listFolders(friendId),
-		prisma.review.findMany({
-			where: {
-				userId: friendId,
-				visibility: 'FRIENDS',
-				OR: [{ rating: { not: null } }, { text: { not: null } }]
-			},
-			orderBy: { updatedAt: 'desc' },
-			take: 5,
-			select: { rating: true, text: true, visibility: true, book: { select: BOOK } }
-		})
+	const [total, challenge, reading, wishCount, wishlist, folders, reviews, reviewCount] =
+		await Promise.all([
+			prisma.userBook.count({ where: { userId: friendId } }),
+			challengeOf(friendId),
+			prisma.userBook.findMany({
+				where: { userId: friendId, status: 'EN_COURS' },
+				orderBy: { statusChangedAt: 'desc' },
+				take: 10,
+				select: { book: { select: BOOK } }
+			}),
+			prisma.userBook.count({ where: { userId: friendId, wishlist: true } }),
+			prisma.userBook.findMany({
+				where: { userId: friendId, wishlist: true },
+				orderBy: { addedAt: 'desc' },
+				take: 12,
+				select: { book: { select: BOOK } }
+			}),
+			listFolders(friendId),
+			prisma.review.findMany({
+				where: {
+					userId: friendId,
+					visibility: 'FRIENDS',
+					OR: [{ rating: { not: null } }, { text: { not: null } }]
+				},
+				orderBy: { updatedAt: 'desc' },
+				take: 60,
+				select: { rating: true, text: true, visibility: true, book: { select: BOOK } }
+			}),
+			prisma.review.count({
+				where: {
+					userId: friendId,
+					visibility: 'FRIENDS',
+					OR: [{ rating: { not: null } }, { text: { not: null } }]
+				}
+			})
+		]);
+	// Livres lus et défi des 3 dernières années (l'année courante change toute seule au 1er janvier)
+	const years = [challenge.year, challenge.year - 1, challenge.year - 2];
+	const [counts, goals] = await Promise.all([
+		Promise.all(years.map((y) => readCount(friendId, y))),
+		prisma.challenge.findMany({ where: { userId: friendId, year: { in: years } } })
 	]);
+	const byYear = years.map((year, i) => ({
+		year,
+		read: counts[i],
+		goal: goals.find((g) => g.year === year)?.goal ?? null
+	}));
 	return {
 		total,
 		challenge,
+		byYear,
+		reviewCount,
 		reading: reading.map((r) => toSummary(r.book)),
 		wishCount,
 		wishlist: wishlist.map((r) => toSummary(r.book)),

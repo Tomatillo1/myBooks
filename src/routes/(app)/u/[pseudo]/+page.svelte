@@ -22,6 +22,11 @@
 	const base = $derived(resolve(`/u/${data.person.username}/livres`));
 
 	let menu = $state(false);
+	// Année des chiffres (3 dernières années) ; avis et dossiers repliés
+	let yi = $state(0);
+	const yr = $derived(pr?.byYear[yi] ?? null);
+	let reviewsShown = $state(3);
+	let foldersAll = $state(false);
 	let confirmRemove = $state(false);
 	let busy = $state(false);
 
@@ -107,20 +112,30 @@
 			</p>
 		</div>
 	{:else}
-		<!-- eslint-disable-next-line svelte/no-navigation-without-resolve -- chemin résolu -->
-		<a class="stat-trio" href={base}>
-			<div><b>{pr.total}</b><span>{pr.total > 1 ? 'livres' : 'livre'}</span></div>
-			<div>
-				<b>{pr.challenge.read}</b><span
-					>{pr.challenge.read > 1 ? 'lus' : 'lu'} en {pr.challenge.year}</span
+		<div class="year-chips" role="tablist" aria-label="Année">
+			{#each pr.byYear as y, i (y.year)}
+				<button
+					type="button"
+					role="tab"
+					class="select-chip"
+					class:on={yi === i}
+					aria-selected={yi === i}
+					onclick={() => (yi = i)}>{y.year}</button
 				>
-			</div>
-			<div>
-				<b>{pr.challenge.goal ? `${pr.challenge.read}/${pr.challenge.goal}` : '–'}</b><span
-					>défi {pr.challenge.year}</span
-				>
-			</div>
-		</a>
+			{/each}
+		</div>
+		{#if yr}
+			<!-- eslint-disable-next-line svelte/no-navigation-without-resolve -- chemin résolu -->
+			<a class="stat-trio" href={base}>
+				<div><b>{pr.total}</b><span>{pr.total > 1 ? 'livres' : 'livre'}</span></div>
+				<div>
+					<b>{yr.read}</b><span>{yr.read > 1 ? 'lus' : 'lu'} en {yr.year}</span>
+				</div>
+				<div>
+					<b>{yr.goal ? `${yr.read}/${yr.goal}` : '–'}</b><span>défi {yr.year}</span>
+				</div>
+			</a>
+		{/if}
 
 		{#if pr.reading.length}
 			<div class="section-head"><h2>En ce moment</h2></div>
@@ -147,8 +162,15 @@
 		{/if}
 
 		{#if pr.folders.length}
-			<div class="section-head"><h2>Ses dossiers</h2></div>
-			<div class="rail folder-rail">
+			<div class="section-head">
+				<h2>
+					Ses dossiers <small class="count" style="display:inline">{pr.folders.length}</small>
+				</h2>
+				{#if pr.folders.length > 3}<button type="button" onclick={() => (foldersAll = !foldersAll)}
+						>{foldersAll ? 'Réduire' : 'Voir tout'}</button
+					>{/if}
+			</div>
+			<div class={foldersAll ? 'folder-grid' : 'rail folder-rail'}>
 				{#each pr.folders as f (f.id)}
 					<FolderTile folder={f} href={`${base}?dossier=${f.id}`} />
 				{/each}
@@ -156,8 +178,10 @@
 		{/if}
 
 		{#if pr.reviews.length}
-			<div class="section-head"><h2>Ses derniers avis</h2></div>
-			{#each pr.reviews as r (r.book.id)}
+			<div class="section-head">
+				<h2>Ses avis <small class="count" style="display:inline">{pr.reviewCount}</small></h2>
+			</div>
+			{#each pr.reviews.slice(0, reviewsShown) as r (r.book.id)}
 				<a class="friend-review" href={resolve(`/livres/${r.book.id}`)}>
 					<Cover book={r.book} width={50} />
 					<span>
@@ -169,6 +193,15 @@
 					</span>
 				</a>
 			{/each}
+			{#if pr.reviews.length > reviewsShown}
+				<button class="more-link" type="button" onclick={() => (reviewsShown += 5)}
+					>Voir plus · {pr.reviews.length - reviewsShown} autre{pr.reviews.length - reviewsShown > 1
+						? 's'
+						: ''}</button
+				>
+			{:else if reviewsShown > 3}
+				<button class="more-link" type="button" onclick={() => (reviewsShown = 3)}>Réduire</button>
+			{/if}
 		{/if}
 
 		<!-- eslint-disable-next-line svelte/no-navigation-without-resolve -- chemin résolu -->

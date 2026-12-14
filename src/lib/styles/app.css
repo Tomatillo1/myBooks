@@ -4854,3 +4854,12 @@
 		color: var(--danger);
 	}
 }
+
+@layer components {
+	/* Profil d'un ami : choix de l'année des chiffres */
+	.year-chips {
+		display: flex;
+		gap: 8px;
+		margin-bottom: 10px;
+	}
+}
