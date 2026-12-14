@@ -460,7 +460,7 @@
 <Sheet open={menu} label="Actions" onclose={() => (menu = false)}>
 	<div class="option-list">
 		{#if data.editable}
-			<a href={resolve(`/livres/${b.id}/modifier`)} onclick={() => (menu = false)}
+			<a href={resolve(`/livres/${b.id}/modifier`)} data-net onclick={() => (menu = false)}
 				><span>Modifier la fiche</span><Icon name="edit" /></a
 			>
 		{/if}
@@ -469,6 +469,7 @@
 		>
 		<button
 			type="button"
+			data-net
 			onclick={() => {
 				menu = false;
 				recoOpen = true;
@@ -478,6 +479,7 @@
 			<button
 				type="button"
 				style="color:var(--danger)"
+				data-net
 				onclick={() => {
 					menu = false;
 					confirmRemove = true;

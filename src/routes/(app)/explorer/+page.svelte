@@ -8,7 +8,6 @@
 	import AddSheet from '$lib/components/AddSheet.svelte';
 	import BookRow from '$lib/components/BookRow.svelte';
 	import Icon from '$lib/components/Icon.svelte';
-	import OfflineBanner from '$lib/components/OfflineBanner.svelte';
 	import type { PageProps } from './$types';
 
 	let { data }: PageProps = $props();
@@ -158,7 +157,6 @@
 <svelte:head><title>Explorer · myBooks</title></svelte:head>
 
 <main class="content">
-	<OfflineBanner />
 	<header class="lib-head"><h1>Explorer</h1></header>
 
 	<form

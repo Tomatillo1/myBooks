@@ -43,7 +43,9 @@ async function editions(book: BookDetail): Promise<BookSummary[]> {
 		.slice(0, 10);
 }
 
-export const load: PageServerLoad = async ({ params, locals }) => {
+export const load: PageServerLoad = async ({ params, locals, url }) => {
+	// Copie hors ligne (service worker) : fiche sans les recherches externes (Google, Wikidata)
+	const light = url.searchParams.has('hors-ligne');
 	if (!bookIdSchema.safeParse(params.id).success) error(404, 'Livre introuvable');
 	const [book, entry, reading, editable] = await Promise.all([
 		getBook(params.id),
@@ -58,9 +60,12 @@ export const load: PageServerLoad = async ({ params, locals }) => {
 		reading,
 		editable,
 		// Promesses non attendues : SvelteKit les envoie dès qu'elles sont prêtes (fiche affichée tout de suite)
-		sameAuthor: sameAuthor(book.authors[0] ?? '', book.id).catch(() => []),
-		editions: params.id.startsWith('m_') ? Promise.resolve([]) : editions(book).catch(() => []),
-		saga: bookSagaInfo(locals.user!.id, book).catch(() => null),
+		sameAuthor: light
+			? Promise.resolve([])
+			: sameAuthor(book.authors[0] ?? '', book.id).catch(() => []),
+		editions:
+			light || params.id.startsWith('m_') ? Promise.resolve([]) : editions(book).catch(() => []),
+		saga: bookSagaInfo(locals.user!.id, book, light).catch(() => null),
 		// « Chez mes amis »
 		friends: friendsWithBook(locals.user!.id, book.id).catch(() => [])
 	};

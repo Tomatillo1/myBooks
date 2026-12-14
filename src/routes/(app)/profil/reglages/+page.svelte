@@ -5,7 +5,6 @@
 	import { showToast } from '$lib/toast.svelte';
 	import Field from '$lib/components/Field.svelte';
 	import Icon from '$lib/components/Icon.svelte';
-	import OfflineBanner from '$lib/components/OfflineBanner.svelte';
 	import PasswordRules from '$lib/components/PasswordRules.svelte';
 	import Sheet from '$lib/components/Sheet.svelte';
 	import Topbar from '$lib/components/Topbar.svelte';
@@ -84,7 +83,6 @@
 
 <Topbar title="Réglages" back={resolve('/profil')} />
 <main class="content">
-	<OfflineBanner />
 	<form
 		bind:this={profileForm}
 		method="POST"

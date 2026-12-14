@@ -4,7 +4,6 @@
 	import { showToast } from '$lib/toast.svelte';
 	import Avatar from '$lib/components/Avatar.svelte';
 	import Icon from '$lib/components/Icon.svelte';
-	import OfflineBanner from '$lib/components/OfflineBanner.svelte';
 	import ChallengeRing from '$lib/components/ChallengeRing.svelte';
 	import ChallengeSheet from '$lib/components/ChallengeSheet.svelte';
 	import { formatBooks } from '$lib/domain';
@@ -42,7 +41,6 @@
 <svelte:head><title>Profil · myBooks</title></svelte:head>
 
 <main class="content">
-	<OfflineBanner />
 	<header class="lib-head">
 		<h1>Profil</h1>
 		<div class="head-actions">

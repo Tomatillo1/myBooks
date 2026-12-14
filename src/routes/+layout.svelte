@@ -1,20 +1,13 @@
 <script lang="ts">
 	import './layout.css';
 	import IconSprite from '$lib/components/IconSprite.svelte';
-	import { beforeNavigate } from '$app/navigation';
+	import Icon from '$lib/components/Icon.svelte';
 	import { onMount } from 'svelte';
 
 	let { children } = $props();
 
-	// Hors ligne, une navigation interne ne chargerait que les données de la page (__data.json),
-	// rarement en cache. On force un chargement complet : le service worker sert alors la page
-	// enregistrée, ou la page « Pas disponible hors ligne ».
-	beforeNavigate((nav) => {
-		if (navigator.onLine || !nav.to || nav.willUnload || nav.type === 'form') return;
-		if (nav.to.url.origin !== location.origin) return;
-		nav.cancel();
-		location.assign(nav.to.url.href);
-	});
+	// Hors ligne, les navigations restent dans l'appli : le service worker sert les données
+	// gardées (pages de la bibliothèque, fiches de mes livres), sinon la page « Pas de connexion ».
 
 	// iOS ignore user-scalable=no : on bloque le pincement (gestes propriétaires de Safari).
 	onMount(() => {
@@ -29,3 +22,10 @@
 
 <IconSprite />
 {@render children()}
+
+<!-- Téléphone à l'horizontale : myBooks s'utilise à la verticale (iOS ignore l'orientation du manifest) -->
+<div class="rotate-hint" aria-hidden="true">
+	<span class="rotate-phone"><Icon name="book-open" /></span>
+	<b>Tourne ton téléphone</b>
+	<p>myBooks s’utilise à la verticale.</p>
+</div>

@@ -15,8 +15,8 @@
 		{#if offline}
 			<EmptyState
 				title="Pas de connexion"
-				text="Cette page n’est pas disponible hors ligne. Reconnecte-toi puis réessaie."
-				cta={{ label: 'Réessayer', href: page.url.pathname + page.url.search }}
+				text="Cette page n’est pas disponible hors ligne. Ta bibliothèque, elle, reste consultable."
+				cta={{ label: 'Retour à ma bibliothèque', href: resolve('/') }}
 			/>
 		{:else}
 			<EmptyState

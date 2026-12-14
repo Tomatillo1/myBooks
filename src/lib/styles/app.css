@@ -5105,3 +5105,120 @@
 		max-height: none;
 	}
 }
+
+@layer components {
+	/* Hors ligne : ce qui a besoin d'internet est grisé (un toucher l'explique) */
+	.is-offline
+		:is(
+			.navbar a[href='/explorer'],
+			.navbar a[href='/scanner'],
+			.navbar a[href='/amis'],
+			.plus-btn,
+			.pill-btn,
+			.round-edit,
+			.toggle-tile,
+			.finish-btn,
+			.saga-btn,
+			.head-link,
+			.head-edit,
+			.saga-edit-btn,
+			.saga-badge.ghost,
+			.write-card,
+			.folder-tile.new,
+			.avatar-edit,
+			.add-books,
+			.option-list [data-net],
+			button[type='submit'],
+			.sheet .btn-primary,
+			.btn-danger
+		) {
+		opacity: 0.4;
+	}
+
+	/* Tirer pour actualiser */
+	.ptr {
+		position: fixed;
+		top: calc(env(safe-area-inset-top) + 8px);
+		left: 50%;
+		z-index: 60;
+		width: 40px;
+		height: 40px;
+		display: grid;
+		place-items: center;
+		border-radius: 50%;
+		background: var(--surface);
+		color: var(--text-muted);
+		box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
+		pointer-events: none;
+	}
+	.ptr.ready {
+		color: var(--gold);
+	}
+	.ptr span {
+		display: grid;
+	}
+	.ptr .ico {
+		width: 20px;
+		height: 20px;
+	}
+	.ptr.spin span {
+		animation: ptrSpin 0.8s linear infinite;
+	}
+	@keyframes ptrSpin {
+		to {
+			transform: rotate(-360deg);
+		}
+	}
+
+	/* Téléphone à l'horizontale : myBooks s'utilise à la verticale */
+	.rotate-hint {
+		display: none;
+	}
+	@media (orientation: landscape) and (max-height: 500px) {
+		.rotate-hint {
+			position: fixed;
+			inset: 0;
+			z-index: 1000;
+			display: flex;
+			flex-direction: column;
+			align-items: center;
+			justify-content: center;
+			gap: 8px;
+			background: var(--bg);
+			color: var(--text);
+			text-align: center;
+		}
+		.rotate-hint b {
+			font-size: 18px;
+		}
+		.rotate-hint p {
+			font-size: 14px;
+			color: var(--text-muted);
+		}
+		.rotate-phone {
+			width: 46px;
+			height: 74px;
+			margin-bottom: 10px;
+			display: grid;
+			place-items: center;
+			border: 2.5px solid var(--gold);
+			border-radius: 10px;
+			color: var(--gold);
+			animation: rotatePhone 2.4s var(--ease) infinite;
+		}
+		.rotate-phone .ico {
+			width: 22px;
+			height: 22px;
+		}
+	}
+	@keyframes rotatePhone {
+		0%,
+		30% {
+			transform: rotate(-90deg);
+		}
+		60%,
+		100% {
+			transform: rotate(0deg);
+		}
+	}
+}

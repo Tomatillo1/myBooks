@@ -103,17 +103,19 @@
 <Sheet open={menu} label="Actions du dossier" onclose={() => (menu = false)}>
 	<div class="option-list">
 		<button
+			data-net
 			type="button"
 			onclick={() => {
 				menu = false;
 				editing = true;
 			}}><span>Modifier</span><Icon name="edit" /></button
 		>
-		<button type="button" onclick={toggleVisibility}
+		<button data-net type="button" onclick={toggleVisibility}
 			><span>{f.visibility === 'PRIVATE' ? 'Rendre visible par mes amis' : 'Rendre privé'}</span
 			><Icon name={f.visibility === 'PRIVATE' ? 'users' : 'lock'} /></button
 		>
 		<button
+			data-net
 			type="button"
 			style="color:var(--danger)"
 			onclick={() => {

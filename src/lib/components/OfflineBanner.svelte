@@ -5,6 +5,6 @@
 
 {#if !network.online}
 	<div class="offline" role="status">
-		<Icon name="wifi-off" />Hors ligne — affichage de ta dernière synchronisation
+		<Icon name="wifi-off" />Hors ligne · ta bibliothèque reste consultable
 	</div>
 {/if}

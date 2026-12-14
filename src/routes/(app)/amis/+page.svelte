@@ -20,7 +20,6 @@
 	import BookRow from '$lib/components/BookRow.svelte';
 	import BookTile from '$lib/components/BookTile.svelte';
 	import Icon from '$lib/components/Icon.svelte';
-	import OfflineBanner from '$lib/components/OfflineBanner.svelte';
 	import type { PageProps } from './$types';
 
 	let { data }: PageProps = $props();
@@ -219,7 +218,6 @@
 {/snippet}
 
 <main class="content">
-	<OfflineBanner />
 	<header class="lib-head"><h1>Amis</h1></header>
 	<nav class="tabs" aria-label="Amis">
 		<button type="button" class="tab" class:active={tab === 'fil'} onclick={() => (tab = 'fil')}

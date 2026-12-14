@@ -9,7 +9,6 @@
 	import FolderSheet from '$lib/components/FolderSheet.svelte';
 	import FolderTile from '$lib/components/FolderTile.svelte';
 	import Icon from '$lib/components/Icon.svelte';
-	import OfflineBanner from '$lib/components/OfflineBanner.svelte';
 	import SagaCard from '$lib/components/SagaCard.svelte';
 	import type { PageProps } from './$types';
 
@@ -35,7 +34,6 @@
 <svelte:head><title>{view ? `${viewLabel} · ` : ''}Bibliothèque · myBooks</title></svelte:head>
 
 <main class="content">
-	<OfflineBanner />
 	<header class="lib-head">
 		<div>
 			<h1>Bibliothèque</h1>

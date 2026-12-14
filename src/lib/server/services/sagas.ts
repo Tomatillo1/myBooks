@@ -161,16 +161,27 @@ async function userPositions(userId: string, sagaId: string) {
 	return { have, read, owned, mine: links };
 }
 
-/** Saga d'un livre pour moi : ma correction, sinon la détection automatique. */
-async function mySagaOf(userId: string, book: BookRef) {
+/**
+ * Saga d'un livre pour moi : ma correction, sinon la détection automatique.
+ * `known` : seulement ce qui est déjà en base (pas de recherche Wikidata, copie hors ligne).
+ */
+async function mySagaOf(userId: string, book: BookRef, known = false) {
 	const o = await myOverride(userId, book.id);
 	if (o !== undefined) return o.sagaId ? { sagaId: o.sagaId, position: o.position } : null;
+	if (known) {
+		const row = await prisma.bookSaga.findUnique({ where: { bookId: book.id } });
+		return row?.sagaId ? { sagaId: row.sagaId, position: row.position } : null;
+	}
 	return resolveBookSaga(book);
 }
 
 /** Badge saga de la fiche livre (« Harry Potter · tome 5 sur 7 », « 3 tomes manquants »). */
-export async function bookSagaInfo(userId: string, book: BookRef): Promise<BookSagaInfo | null> {
-	const r = await mySagaOf(userId, book);
+export async function bookSagaInfo(
+	userId: string,
+	book: BookRef,
+	known = false
+): Promise<BookSagaInfo | null> {
+	const r = await mySagaOf(userId, book, known);
 	if (!r) return null;
 	const [{ have, mine }, volumes] = await Promise.all([
 		userPositions(userId, r.sagaId),
