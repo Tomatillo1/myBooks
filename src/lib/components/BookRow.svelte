@@ -32,7 +32,10 @@
 		>
 	{:else if entry}
 		<button class="round-edit" type="button" onclick={onedit} aria-label="Modifier"
-			><Icon name={entry.owned ? 'books' : 'heart'} fill /></button
+			><Icon
+				name={entry.owned ? 'books' : entry.wishlist ? 'heart' : 'folder'}
+				fill={entry.owned || entry.wishlist}
+			/></button
 		>
 	{:else}
 		<PlusButton onclick={onedit} />

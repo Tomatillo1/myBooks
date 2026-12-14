@@ -2099,6 +2099,7 @@
 		inset: -30px;
 		width: calc(100% + 60px);
 		height: calc(100% + 60px);
+		max-width: none; /* sinon Tailwind limite à 100 % : bande sur la droite */
 		object-fit: cover;
 		filter: blur(22px) brightness(0.55);
 	}
@@ -2386,13 +2387,18 @@
 		overflow: hidden;
 		pointer-events: none;
 	}
+	/* Image bien plus grande que le cadre : les bords du flou (qui s'estompent) restent hors écran,
+	   sinon une bande plus sombre apparaît sur les côtés (surtout sur Safari). */
 	.fiche-bg img {
 		position: absolute;
-		inset: -40px;
-		width: calc(100% + 80px);
-		height: calc(100% + 80px);
+		top: -120px;
+		left: -120px;
+		width: calc(100% + 240px);
+		height: calc(100% + 240px);
+		max-width: none;
 		object-fit: cover;
 		filter: blur(30px) brightness(0.55) saturate(1.2);
+		transform: translateZ(0);
 	}
 	.fiche-bg::after {
 		content: '';

@@ -114,6 +114,8 @@
 			} else {
 				const r = await api('POST', '/livres/manuel', { book, entry });
 				showToast({ title: 'Livre ajouté à ta bibliothèque', sub: title });
+				// Bibliothèque, dossiers, sagas : rechargés au prochain affichage
+				await invalidateAll();
 				// Venu du scanner : on y retourne pour continuer à scanner (sans doubler l'historique)
 				if (fromScanner && navMemory.inApp) history.back();
 				else if (fromScanner) await goto(resolve('/scanner'), { replaceState: true });
