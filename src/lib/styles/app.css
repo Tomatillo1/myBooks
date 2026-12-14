@@ -4859,6 +4859,7 @@
 	/* Profil d'un ami : choix de l'année des chiffres */
 	.year-chips {
 		display: flex;
+		flex-wrap: wrap;
 		gap: 8px;
 		margin-bottom: 10px;
 	}

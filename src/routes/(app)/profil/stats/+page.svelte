@@ -11,15 +11,13 @@
 
 	let { data }: PageProps = $props();
 	const s = $derived(data.stats);
-	const years = $derived(
-		[...new Set([data.current, ...s.years])].sort((a, b) => b - a) as number[]
-	);
+	// Même choix que sur le profil d'un ami : les 3 dernières années, plus « Depuis toujours »
+	const years = $derived([data.current, data.current - 1, data.current - 2]);
 	const maxBar = $derived(Math.max(1, ...s.bars.map((b) => b.count)));
 	const maxRating = $derived(Math.max(1, ...s.ratings.map((r) => r.count)));
 	let bar = $state<{ title: string; books: BookSummary[] } | null>(null);
 
-	function pick(e: Event) {
-		const v = (e.currentTarget as HTMLSelectElement).value;
+	function pick(v: string) {
 		// eslint-disable-next-line svelte/no-navigation-without-resolve -- même page + année
 		goto(resolve('/profil/stats') + (v === String(data.current) ? '' : `?annee=${v}`), {
 			replaceState: true,
@@ -43,15 +41,27 @@
 			><Icon name="back" /></a
 		>
 		<h1>Statistiques</h1>
-		<label class="year-select">
-			<span class="sr-only">Période</span>
-			<select value={s.year === null ? 'tout' : String(s.year)} onchange={pick}>
-				{#each years as y (y)}<option value={String(y)}>{y}</option>{/each}
-				<option value="tout">Depuis toujours</option>
-			</select>
-			<Icon name="down" />
-		</label>
 	</header>
+	<div class="year-chips" role="tablist" aria-label="Période">
+		{#each years as y (y)}
+			<button
+				type="button"
+				role="tab"
+				class="select-chip"
+				class:on={s.year === y}
+				aria-selected={s.year === y}
+				onclick={() => pick(String(y))}>{y}</button
+			>
+		{/each}
+		<button
+			type="button"
+			role="tab"
+			class="select-chip"
+			class:on={s.year === null}
+			aria-selected={s.year === null}
+			onclick={() => pick('tout')}>Depuis toujours</button
+		>
+	</div>
 
 	{#if !s.count}
 		<div class="empty">
