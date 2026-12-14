@@ -20,7 +20,6 @@
 
 	let track: HTMLDivElement | undefined = $state();
 	let step = $state(0);
-	const LAST = 2;
 
 	function onScroll() {
 		if (track) step = Math.round(track.scrollLeft / track.clientWidth);
@@ -33,12 +32,11 @@
 		goto(to, { replaceState: true });
 	}
 
-	// Défi de l'année (facultatif)
-	const PRESETS = [12, 20, 24, 30, 52];
-	let goal = $state<number | null>(null);
+	// Défi de l'année (facultatif) : curseur de 1 à « 99+ » (100 ; plus haut depuis le profil)
+	const MAX = 100;
+	let goal = $state(20);
 	let saving = $state(false);
 	async function saveGoal() {
-		if (!goal) return goStep(2);
 		saving = true;
 		try {
 			await api('PUT', '/profil/defi', { year, goal });
@@ -83,15 +81,28 @@
 			<span class="welcome-art"><Icon name="target" /></span>
 			<h1>Ton défi {year}</h1>
 			<p>Combien de livres veux-tu lire cette année ? Tu pourras le changer depuis ton profil.</p>
-			<div class="chips-wrap" style="justify-content:center">
-				{#each PRESETS as p (p)}
-					<button
-						type="button"
-						class="select-chip"
-						class:on={goal === p}
-						onclick={() => (goal = goal === p ? null : p)}>{p} livres</button
-					>
-				{/each}
+			<div class="goal-slider">
+				<output for="goal-range"
+					><b>{goal >= MAX ? '99+' : goal}</b> livre{goal > 1 ? 's' : ''}</output
+				>
+				<input
+					id="goal-range"
+					type="range"
+					min="1"
+					max={MAX}
+					step="1"
+					bind:value={goal}
+					aria-label="Nombre de livres"
+					style:--fill="{((goal - 1) / (MAX - 1)) * 100}%"
+				/>
+				<span class="goal-scale"><span>1</span><span>99+</span></span>
+				<small
+					>Soit environ {(goal / 12).toLocaleString('fr-FR', { maximumFractionDigits: 1 })} livre{goal /
+						12 >=
+					2
+						? 's'
+						: ''} par mois.</small
+				>
 			</div>
 			<div class="welcome-actions">
 				<button class="btn btn-primary" type="button" disabled={!goal || saving} onclick={saveGoal}
@@ -119,13 +130,4 @@
 			</div>
 		</section>
 	</div>
-
-	{#if step < LAST}
-		<button
-			class="welcome-next"
-			type="button"
-			aria-label="Écran suivant"
-			onclick={() => goStep(step + 1)}><Icon name="chev" /></button
-		>
-	{/if}
 </div>
